@@ -9,6 +9,7 @@ abyss-1 | Lucent-Abyss | tone=1 lume=1 | time=21:40:17 tilt=4:2:8 lean=-9:-9
 abyss-0 | Lucent-Abyss | |
 horizon-0 | Lucent-Horizon | | time=17:32:10
 horizon-3 | Lucent-Horizon | | time=22:40:10 date=2026-06-24
+horizon-6 | Lucent-Horizon | | time=19:40:10 date=2026-06-19
 gt-0 | Lucent-GT | |
 gt-1 | Lucent-GT | tone=1 | time=16:25:50
 gt-2 | Lucent-GT | tone=2 | time=13:52:10
