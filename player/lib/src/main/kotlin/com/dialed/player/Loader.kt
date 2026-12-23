@@ -189,7 +189,13 @@ internal class Loader(private val source: FaceSource, private val pics: Pics, pr
         val y = f.y.get(NO_ENV)
         slots.add(FaceSlot(id, title(el["displayName"] ?: el["name"]), RectF(x, y, x + f.w.get(NO_ENV), y + f.h.get(NO_ENV)),
             (el["supportedTypes"] ?: "").split(' ').filter { it.isNotBlank() }, provider, type, !el["isCustomizable"].equals("FALSE", true)))
-        return Slot(f, id, provider, type, el.kids().filter { it.tag == "Complication" }.associate { (it["type"] ?: "") to kids(it) })
+        val edge = el.kids().firstOrNull { it.tag.startsWith("Bounding") }?.let { b ->
+            fun v(k: String) = b[k]?.toFloatOrNull() ?: 0f
+            val left = if (b.tag == "BoundingArc") v("centerX") - v("width") / 2 else v("x")
+            val top = if (b.tag == "BoundingArc") v("centerY") - v("height") / 2 else v("y")
+            RectF(left, top, left + v("width"), top + v("height"))
+        }
+        return Slot(f, id, provider, type, el.kids().filter { it.tag == "Complication" }.associate { (it["type"] ?: "") to kids(it) }, edge)
     }
 
     private fun image(el: El): Node? {

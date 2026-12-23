@@ -28,7 +28,7 @@ class FaceTest {
     private val photos = File("src/test/photos")
     private val size = 454
 
-    private class Shot(val name: String, val face: String, val choices: Map<String, String>, val time: String, val tilt: List<Float>, val lean: List<Float>? = null)
+    private class Shot(val name: String, val face: String, val choices: Map<String, String>, val time: String, val tilt: List<Float>, val lean: List<Float>? = null, val date: String = "2026-06-17")
 
     private fun faces() = root.listFiles()!!.filter { File(it, "app/src/main/res/raw/watchface.xml").exists() }.map { it.name }.sorted()
     private fun player(face: String) = FacePlayer(FolderFaceSource(File(root, "$face/app/src/main/res")))
@@ -38,7 +38,7 @@ class FaceTest {
             val p = ln.split('|').map { it.trim() }
             fun map(s: String) = s.split(' ').filter { '=' in it }.associate { it.substringBefore('=') to it.substringAfter('=') }
             val o = map(p.getOrElse(3) { "" })
-            Shot(p[0], p[1], map(p.getOrElse(2) { "" }), o["time"] ?: "10:08:36", (o["tilt"] ?: "0:0:9.81").split(':').map { it.toFloat() }, o["lean"]?.split(':')?.map { it.toFloat() })
+            Shot(p[0], p[1], map(p.getOrElse(2) { "" }), o["time"] ?: "10:08:36", (o["tilt"] ?: "0:0:9.81").split(':').map { it.toFloat() }, o["lean"]?.split(':')?.map { it.toFloat() }, o["date"] ?: "2026-06-17")
         }
         return faces().filter { File(photos, "$it.png").exists() }.map { Shot(it, it, emptyMap(), "10:08:36", listOf(0f, 0f, 9.81f)) } + extra
     }
@@ -61,8 +61,8 @@ class FaceTest {
 
     private fun state(p: FacePlayer, s: Shot, late: Float, steps: Int, ambient: Float): FaceState {
         val (x, y, z) = s.tilt
-        return FaceState(Instant.parse("2026-06-17T${s.time}Z").toEpochMilli() + (late * 1000).toLong(), TimeZone.getTimeZone("UTC"), s.lean?.get(0) ?: tiltAngle(x, x, y, z), s.lean?.get(1) ?: tiltAngle(y, x, y, z),
-            s.choices, ambient, battery = 78, steps = steps, notifications = 0, weather = null, slots = labSlots(p, steps), locale = Locale.US)
+        return FaceState(Instant.parse("${s.date}T${s.time}Z").toEpochMilli() + (late * 1000).toLong(), TimeZone.getTimeZone("UTC"), s.lean?.get(0) ?: tiltAngle(x, x, y, z), s.lean?.get(1) ?: tiltAngle(y, x, y, z),
+            s.choices, ambient, battery = 78, steps = steps, notifications = 0, heartRate = 0, weather = null, slots = labSlots(p, steps), locale = Locale.US)
     }
 
     private val shot = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
@@ -125,8 +125,8 @@ class FaceTest {
                 if (!f.exists()) continue
                 val photo = BitmapFactory.decodeFile(f.path)
                 val want = IntArray(size * size).also { photo.getPixels(it, 0, size, 0, 0, size, size) }
-                // The new faces' slots are left out: on the watch their text was cut by white space in the XML.
-                val skip = s.face.startsWith("Lucent")
+                // The first Lucent photos had a fault in their slots, mended since: leave those slots out.
+                val skip = s.name in FIRST
                 val amb = if (mode == "") 0f else 1f
                 dim = amb == 1f
                 fun err(l: Float, n: Int): Float { render(p, state(p, s, l, n, amb)); return error(want, p, skip) }
@@ -226,6 +226,7 @@ class FaceTest {
 
     private companion object {
         // Mean difference per channel, 0..255. Edges of text and lines alone give 0.5 to 1.8 between two font renderers.
+        val FIRST = setOf("soleil-0", "soleil-5", "soleil-9", "abyss-1")
         const val LIMIT_AWAKE = 2.1f
         const val LIMIT_AMBIENT = 1f
         val LIMITS = mapOf(

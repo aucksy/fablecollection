@@ -5,14 +5,7 @@ warm-c | Zz-Probe | | aod=0
 warm-d | Zz-Probe | | aod=0
 warm-e | Zz-Probe | | aod=0
 warm-f | Zz-Probe | | aod=0
-overprint-0 | Lucent-Overprint | |
-overprint-1 | Lucent-Overprint | inks=2 | time=21:36:20 aod=0
-overprint-2 | Lucent-Overprint | inks=1 dots=FALSE sheet=2 | time=14:47:20 aod=0
-pulse-1 | Lucent-Pulse | effort=FALSE look=1 | time=17:47:20
-gt-1 | Lucent-GT | tone=2 | time=13:52:10
-poise-3 | Lucent-Poise | room=3 seconds=FALSE | time=08:21:40
-bloc-3 | Lucent-Bloc | paint=2 traffic=FALSE | time=16:36:40
-selene-1 | Lucent-Selene | side=1 | date=2026-06-26 aod=0
-soleil-1 | Lucent-Soleil | tone=6 finish=1 | time=13:52:10 aod=0
-tourbillon-1 | Lucent-Tourbillon | tone=2 | time=07:22:10 aod=0
-filament-1 | Lucent-Filament | gas=2 | time=21:45:10 aod=0
+overprint-4 | Lucent-Overprint | dots=1 | aod=0
+overprint-5 | Lucent-Overprint | dots=2 inks=4 | time=11:26:20 aod=0
+bloc-3 | Lucent-Bloc | paint=2 traffic=FALSE | time=16:36:40 aod=0
+bloc-4 | Lucent-Bloc | paint=0 | time=09:14:40 aod=0

@@ -5,3 +5,19 @@ soleil-0 | Lucent-Soleil | |
 soleil-5 | Lucent-Soleil | tone=5 | time=19:22:48 tilt=4:2:8 lean=-9:-9
 soleil-9 | Lucent-Soleil | tone=9 finish=2 | time=13:52:20
 abyss-1 | Lucent-Abyss | tone=1 lume=1 | time=21:40:17 tilt=4:2:8 lean=-9:-9
+# The rest of the Lucent line, photographed on 23 Dec 2026 with their slots right.
+abyss-0 | Lucent-Abyss | |
+horizon-0 | Lucent-Horizon | | time=17:32:10
+horizon-3 | Lucent-Horizon | | time=22:40:10 date=2026-06-24
+gt-0 | Lucent-GT | |
+gt-1 | Lucent-GT | tone=1 | time=16:25:50
+gt-2 | Lucent-GT | tone=2 | time=13:52:10
+selene-1 | Lucent-Selene | side=1 | date=2026-06-26
+soleil-1 | Lucent-Soleil | tone=6 finish=1 | time=13:52:10
+tourbillon-1 | Lucent-Tourbillon | tone=2 | time=07:22:10
+filament-1 | Lucent-Filament | gas=2 | time=21:45:10
+pulse-1 | Lucent-Pulse | effort=FALSE look=1 | time=17:47:20
+poise-3 | Lucent-Poise | room=3 seconds=FALSE | time=08:21:40
+bloc-0 | Lucent-Bloc | |
+overprint-0 | Lucent-Overprint | |
+overprint-1 | Lucent-Overprint | inks=2 | time=21:36:20

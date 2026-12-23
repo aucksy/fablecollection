@@ -79,7 +79,7 @@ sw = [art(f, f'swatch_{i}', q, ink(q, q.aa(circle(q.x, q.y, 6.5, 226 * math.cos(
 # ---------- settings ----------
 f.colors('inks', 'Inks', [(n, argbs(*c)) for n, *c in INKS])
 f.choice('sheet', 'Paper', ['Follows the day', 'Light', 'Dark'])
-f.toggle('dots', 'Moving dots')
+f.choice('dots', 'Dots', ['Go round', 'Stand still', 'Off'])
 
 # ---------- scene ----------
 HR = '([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])'
@@ -104,10 +104,11 @@ def plate(which, X, Y, slip, col, day, how):
 
 def sheet_of(pap, how, small, day):
     show = lambda: transform('alpha', f'{day} ? 255 : 0')
-    orbit = [transform('x', f'{240 - RD} + 112 * sin(rad({S} * 6))'), transform('y', f'{240 - RD} - 112 * cos(rad({S} * 6))')]
+    turn = f'rad([CONFIGURATION.dots] == 0 ? {S} * 6 : 236)'
+    orbit = [transform('x', f'{240 - RD} + 112 * sin({turn})'), transform('y', f'{240 - RD} - 112 * cos({turn})')]
     return [
         sprite(pap, show()),
-        cond('[CONFIGURATION.dots]', image(dots['res'], 240 - RD, 128 - RD, dots['w'], dots['h'], show(), *orbit, tintColor=C, blendMode=how), name='dots'),
+        image(dots['res'], 240 - RD, 128 - RD, dots['w'], dots['h'], transform('alpha', f'({day} &amp;&amp; [CONFIGURATION.dots] != 2) ? 255 : 0'), *orbit, tintColor=C, blendMode=how),
         *plate(0, HX, HY, 0.13, A, day, how), *plate(2, MX, MY, -0.13, B, day, how),
         sprite(marks, show(), tintColor=small), *[sprite(s, show(), tintColor=t) for s, t in zip(sw, (A, B, C))],
     ]

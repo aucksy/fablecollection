@@ -12,7 +12,10 @@
     <string name="sheet_0">Follows the day</string>
     <string name="sheet_1">Light</string>
     <string name="sheet_2">Dark</string>
-    <string name="cfg_dots">Moving dots</string>
+    <string name="cfg_dots">Dots</string>
+    <string name="dots_0">Go round</string>
+    <string name="dots_1">Stand still</string>
+    <string name="dots_2">Off</string>
     <string name="slot_1">Top edge</string>
     <string name="slot_2">Bottom edge</string>
 </resources>

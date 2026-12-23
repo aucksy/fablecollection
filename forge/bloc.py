@@ -80,12 +80,12 @@ lower = at('lower', None, f'{TOP} + {BAND}',
            at('l3b', L2, None, at('l3c', None, LM, rect(0, 0, 300, 240, P1), hbar(0, 300))),
            at('lb1', L1, None, vbar(0, 240)), at('lb2', L2, None, vbar(0, 240)))
 bars = [at('hb1', None, TOP, hbar(-10, 490)), at('hb2', None, f'{TOP} + {BAND}', hbar(-10, 490))]
-traffic = cond('[CONFIGURATION.traffic]', group(
+traffic = Face.when('traffic', group(
     'traffic',
     at('t1', None, TOP, at('t1x', run('a', 'x', 15, 0.2, -12, 492), None, spot(P3)), at('t2x', run('b', 'x', 20, 0.7, -12, 492, True), None, spot(P1))),
     at('t3', None, f'{TOP} + {BAND}', at('t3x', run('c', 'x', 12, 0.5, -12, 492, True), None, spot(P3)), at('t4x', run('d', 'x', 30, 0.1, -12, 492), None, spot(P2))),
     at('t5', U1, None, at('t5y', None, run('e', 'y', 10, 0.3, -12, 130), spot(P2))),
-    at('t6', L2, None, at('t6y', None, run('g', 'y', 12, 0.6, 330, 492, True), spot(P3)))), name='go')
+    at('t6', L2, None, at('t6y', None, run('g', 'y', 12, 0.6, 330, 492, True), spot(P3)))))
 
 HR = '([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])'
 TIME = template('%d:%s', HR, '[MINUTE_Z]')

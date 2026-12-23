@@ -155,7 +155,9 @@ internal class Group(f: Frame, all: List<Node>) : Framed(f) {
     private val masks = all.filter { it is Framed && it.f.mask }.toTypedArray()
     private val kids = all.filter { !(it is Framed && it.f.mask) }.toTypedArray()
     override val leaves = if (masks.isEmpty()) kids.sumOf { it.leaves } else 1
-    override val blends = masks.isEmpty() && kids.any { it.blends }
+
+    /** On the watch a group is a sheet of its own: a blend inside it never reaches what lies below the group. */
+    private val sheet = kids.any { it.blends }
 
     /** One plain picture as mask: it can cut the layer itself, so a second layer is not needed. */
     private val stencil = (masks.singleOrNull() as? ImageNode)?.takeIf { it.f.straight }
@@ -177,7 +179,7 @@ internal class Group(f: Frame, all: List<Node>) : Framed(f) {
                 for (k in masks) k.draw(c, p, 1f, -1)
                 c.restoreToCount(n)
             }
-        } else if (a < 0.997f && leaves > 1 && !blends) {
+        } else if (sheet || a < 0.997f && leaves > 1) {
             layered(c, p, a, null) { for (k in kids) k.draw(c, p, 1f, t) }
         } else {
             for (k in kids) k.draw(c, p, a, t)
@@ -207,15 +209,16 @@ internal class Condition(private val tests: Array<Ex>, private val branches: Arr
     }
 }
 
-internal class Slot(f: Frame, private val id: String, private val provider: String, private val type: String, private val blocks: Map<String, Array<Node>>) : Framed(f) {
+internal class Slot(f: Frame, private val id: String, private val provider: String, private val type: String, private val blocks: Map<String, Array<Node>>, private val edge: RectF?) : Framed(f) {
     override val leaves = blocks.values.maxOfOrNull { b -> b.sumOf { it.leaves } } ?: 0
-    override val blends = blocks.values.any { b -> b.any { it.blends } }
+    private val sheet = blocks.values.any { b -> b.any { it.blends } }
     override fun paint(c: Canvas, p: Pen, a: Float, t: Int) {
         val e = p.env
         val d = e.state.slots[id] ?: e.samples.get(provider, e)
         val b = blocks[d.type ?: type] ?: (if (d.type == "EMPTY") null else FALLBACK.firstNotNullOfOrNull { blocks[it] }) ?: return
         e.comp = d
-        if (a < 0.997f && leaves > 1 && !blends) layered(c, p, a, null) { for (k in b) k.draw(c, p, 1f, t) }
+        if (edge != null) c.clipRect(edge) // the watch cuts a slot off at the box round its bounding shape
+        if (sheet || a < 0.997f && leaves > 1) layered(c, p, a, null) { for (k in b) k.draw(c, p, 1f, t) }
         else for (k in b) k.draw(c, p, a, t)
         e.comp = null
     }

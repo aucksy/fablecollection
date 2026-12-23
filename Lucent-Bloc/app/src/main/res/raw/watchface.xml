@@ -116,11 +116,8 @@
           <Rectangle x="0" y="0" width="500" height="13"><Fill color="[CONFIGURATION.paint.4]"/></Rectangle>
         </PartDraw>
       </Group>
-      <Condition>
-        <Expressions>
-          <Expression name="go">[CONFIGURATION.traffic]</Expression>
-        </Expressions>
-        <Compare expression="go">
+      <BooleanConfiguration id="traffic">
+        <BooleanOption id="TRUE">
           <Group name="traffic" x="0" y="0" width="480" height="480">
             <Group name="t1" x="0" y="0" width="480" height="480">
               <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
@@ -171,8 +168,8 @@
               </Group>
             </Group>
           </Group>
-        </Compare>
-      </Condition>
+        </BooleanOption>
+      </BooleanConfiguration>
       <PartImage x="0" y="0" width="480" height="480" blendMode="MULTIPLY">
         <Image resource="canvas"/>
       </PartImage>
