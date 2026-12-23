@@ -1,0 +1,6 @@
+# photo | face folder | settings | time=.. tilt=x:y:z (m/s2)
+# Photos named after their folder need no line: defaults, 10:08:36, flat.
+soleil-0 | Lucent-Soleil | |
+soleil-5 | Lucent-Soleil | tone=5 | time=19:22:48 tilt=4:2:8
+soleil-9 | Lucent-Soleil | tone=9 finish=2 | time=13:52:20
+abyss-1 | Lucent-Abyss | tone=1 lume=1 | time=21:40:17 tilt=4:2:8

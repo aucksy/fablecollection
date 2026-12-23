@@ -1,0 +1,30 @@
+# Builds and tests the phone face player. Pictures and numbers are in the "player" artifact.
+name: player
+on:
+  push:
+    branches: [player]
+    paths: ['player/**', '.github/workflows/player.yml', '*/app/src/main/res/**']
+concurrency:
+  group: player-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.4.1' }
+      - name: Test and build
+        working-directory: player
+        run: gradle :lib:testDebugUnitTest :lib:assembleRelease --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player
+          path: |
+            player/lib/build/shots
+            player/lib/build/reports/tests
+            player/lib/build/outputs/aar
