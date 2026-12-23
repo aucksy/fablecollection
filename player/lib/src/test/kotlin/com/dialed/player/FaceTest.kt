@@ -232,6 +232,8 @@ class FaceTest {
         val LIMITS = mapOf(
             // The lab watch had no heart or step data, so two gauge needles are missing in these photos.
             "Vakt-GT" to 3f, "Vakt-NightWatch" to 3f, "Vakt-One" to 3f, "Vakt-Meridian" to 3f,
+            // These two never stand still: the light in the glass turns, the dots go round. The delay is found to half a second.
+            "pulse-1" to 5f, "overprint-1" to 5f,
             // The new faces, held tighter. What is left is the second hand.
             "soleil-0" to 1.3f, "soleil-5" to 1.3f, "soleil-9" to 1.3f, "abyss-1" to 1.3f,
             "soleil-0~aod" to 0.4f, "soleil-5~aod" to 0.4f, "abyss-1~aod" to 0.4f,

@@ -160,6 +160,11 @@ class Face:
             if box:
                 img = img.crop(box)
                 x, y = x + box[0], y + box[1]
+        if webp and img.mode == 'RGBA' and img.size == (480, 480) and img.getpixel((240, 3))[3] == img.getpixel((3, 240))[3] == 255:
+            # A whole dial: the face is cut round anyway, and Google's push validator fails on a round alpha in a WebP.
+            flat = Image.new('RGB', img.size, img.getpixel((240, 3))[:3])
+            flat.paste(img, mask=img.getchannel('A'))
+            img = flat
         self.images[res] = img
         if webp:  # photo-like art: a tenth of the size
             self.webp[res] = webp

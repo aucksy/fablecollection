@@ -332,7 +332,9 @@ internal class Loader(private val source: FaceSource, private val pics: Pics, pr
         val italic = el["slant"] == "ITALIC"
         return fonts.getOrPut("$family|$weight|$italic") {
             val base = if (family == "SYNC_TO_DEVICE") null else source.typeface(family) ?: run { warn("missing font $family"); null }
-            Typeface.create(base ?: Typeface.DEFAULT, weight, italic)
+            // Typeface.create remembers its answers by the font's memory address, so a font that was freed can come back as
+            // another one. A face's font file is one weight already: use it as it is.
+            if (base != null && weight == 400 && !italic) base else Typeface.create((base ?: Typeface.DEFAULT).also { KEPT.add(it) }, weight, italic)
         }
     }
 
@@ -385,6 +387,7 @@ internal class Loader(private val source: FaceSource, private val pics: Pics, pr
         val DECOS = setOf("Outline", "Shadow", "OutGlow", "Underline", "StrikeThrough")
         val QUIET = setOf("Variant", "Transform", "Gyro", "Localization", "Reference", "Metadata", "ScreenReader", "Launch", "AnimationController", "Thumbnail",
             "ImageFilters", "DefaultProviderPolicy", "BoundingBox", "BoundingOval", "BoundingArc", "BoundingRoundBox", "Complication", "Expressions")
+        val KEPT: MutableSet<Typeface> = java.util.Collections.synchronizedSet(HashSet())
         val WEIGHTS = mapOf("THIN" to 100, "ULTRA_LIGHT" to 200, "EXTRA_LIGHT" to 200, "LIGHT" to 300, "NORMAL" to 400, "MEDIUM" to 500, "SEMI_BOLD" to 600,
             "BOLD" to 700, "ULTRA_BOLD" to 800, "EXTRA_BOLD" to 800, "BLACK" to 900, "EXTRA_BLACK" to 950)
     }
