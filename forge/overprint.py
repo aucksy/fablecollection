@@ -28,7 +28,7 @@ sheet = cv.blank()
 lum = 0.86 * (1 + fib)
 sheet[..., 0], sheet[..., 1], sheet[..., 2], sheet[..., 3] = lum, lum * 0.945, lum * 0.835, 1
 paper = f.art('paper', finish(sheet, tonemap=False), cv, webp=92)
-sheet[..., 0], sheet[..., 1], sheet[..., 2] = 0.0045 * (1 + 6 * fib), 0.0045 * (1 + 6 * fib), 0.0060 * (1 + 6 * fib)
+sheet[..., 0], sheet[..., 1], sheet[..., 2] = 0.0026 * (1 + 6 * fib), 0.0026 * (1 + 6 * fib), 0.0036 * (1 + 6 * fib)
 black = f.art('paper_night', finish(sheet, tonemap=False), cv, webp=92)
 
 # ---------- the plates ----------
@@ -65,8 +65,8 @@ u, w_ = (q.x * math.cos(a15) + q.y * math.sin(a15)) / P, (-q.x * math.sin(a15) +
 du, dv = u - np.round(u), w_ - np.round(w_)
 cxx, cyy = (np.round(u) * math.cos(a15) - np.round(w_) * math.sin(a15)) * P, (np.round(u) * math.sin(a15) + np.round(w_) * math.cos(a15)) * P
 tone_ = np.clip(0.5 + (cxx * 0.55 + cyy * 0.85) / (2 * RD), 0, 1)  # light at the top, full at the foot
-dot = np.hypot(du, dv) * P - P * (0.12 + 0.66 * tone_)
-m = q.aa(dot) * (np.hypot(cxx, cyy) < RD - 2)
+dot = np.hypot(du, dv) * P - P * (0.14 + 0.62 * tone_)
+m = np.minimum(q.aa(dot), q.aa(q.r - RD + 1))
 dots = f.art('dots', finish(ink(q, m, 77), tonemap=False), q)
 
 # ---------- printer's marks ----------
@@ -100,46 +100,45 @@ def number(which, X, Y, sprites, slip, *kids, **kw):
     return group(n + 'Plate', transform('x', SLIP('X', slip)), transform('y', SLIP('Y', slip)), digit(0), digit(1))
 
 
+IS_DAY = '([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))'
+SHOW_DOTS = '[CONFIGURATION.dots]'
+
+
 def sheet_of(pap, how, small):
     out = lambda s: ambient('alpha', 0, s)
     orbit = [transform('x', f'{240 - RD} + 112 * sin(rad({S} * 6))'), transform('y', f'{240 - RD} - 112 * cos(rad({S} * 6))')]
     return '\n'.join([
         sprite(pap, out(1.0)),
-        Face.when('dots', image(dots['res'], 240 - RD, 128 - RD, dots['w'], dots['h'], *orbit, out(0.3), tintColor=C, blendMode=how)),
+        cond(SHOW_DOTS, image(dots['res'], 240 - RD, 128 - RD, dots['w'], dots['h'], *orbit, out(0.3), tintColor=C, blendMode=how), name='dots'),
         number(0, HX, HY, fill_, 0.13, out(0.5), tintColor=A, blendMode=how),
         number(2, MX, MY, fill_, -0.13, out(0.7), tintColor=B, blendMode=how),
         sprite(marks, out(1.0), tintColor=small),
         *[sprite(s, out(1.0), tintColor=t, blendMode=how) for s, t in zip(sw, (A, B, C))],
-        *rims(small),
     ])
-
-
-RINGT = 219
 
 
 def ring_text(body, top, ink_, size=17):
     ang = a(startAngle=-60, endAngle=60, direction='CLOCKWISE') if top else a(startAngle=240, endAngle=120, direction='COUNTER_CLOCKWISE')
-    R_ = RINGT if top else RINGT + 11.5
     return tag('PartText', a(x=0, y=0, width=480, height=480),
-               tag('TextCircular', a(centerX=240, centerY=240, width=2 * R_, height=2 * R_, align='CENTER') + ang,
+               tag('TextCircular', a(centerX=240, centerY=240, width=2 * 222, height=2 * 222, align='CENTER') + ang,
                    tag('Font', a(family=SMALL, size=size, color=ink_, letterSpacing=0.12), tag('Upper', '', body))))
 
 
-def rims(ink_):
-    full = lambda top: ring_text(template('%s  %s', '[COMPLICATION.TITLE]', '[COMPLICATION.TEXT]'), top, ink_)
-    bare = lambda top: ring_text(template('%s', '[COMPLICATION.TEXT]'), top, ink_)
-    other = lambda top: tag('Complication', a(type='SHORT_TEXT'), cond(NULL('TITLE'), full(top), bare(top)))
-    arc = lambda s, e: f'<BoundingArc centerX="240" centerY="240" width="450" height="450" thickness="30" startAngle="{s}" endAngle="{e}"/>'
-    today = ring_text(template('%s %d %s', '[DAY_OF_WEEK_F]', '[DAY]', '[MONTH_F]'), True, ink_)
-    mine = ring_text(template('%d steps  %d%%', '[STEP_COUNT]', '[BATTERY_PERCENT]'), False, ink_)
-    return [f.slot(1, 'Top edge', 0, 0, 480, 480, ['SHORT_TEXT', 'EMPTY'], 'EMPTY', 'EMPTY', [tag('Complication', a(type='EMPTY'), today), other(True)], ambient('alpha', 0), bounds=arc(-50, 50), isCustomizable='TRUE'),
-            f.slot(2, 'Bottom edge', 0, 0, 480, 480, ['SHORT_TEXT', 'EMPTY'], 'EMPTY', 'EMPTY', [tag('Complication', a(type='EMPTY'), mine), other(False)], ambient('alpha', 0), bounds=arc(130, 230), isCustomizable='TRUE')]
+def rim(sid, title, top, mine):
+    """Small print on the edge of the sheet. It is a slot, so it reads the paper colour by itself."""
+    two = lambda body: cond(IS_DAY, ring_text(body, top, DAY_INK), ring_text(body, top, NIGHT_INK), 'paper')
+    s_, e_ = (-50, 50) if top else (130, 230)
+    return f.slot(sid, title, 0, 0, 480, 480, ['SHORT_TEXT', 'EMPTY'], 'EMPTY', 'EMPTY', [
+        tag('Complication', a(type='EMPTY'), two(mine)),
+        tag('Complication', a(type='SHORT_TEXT'), cond(NULL('TITLE'), two(template('%s  %s', '[COMPLICATION.TITLE]', '[COMPLICATION.TEXT]')), two(template('%s', '[COMPLICATION.TEXT]')))),
+    ], ambient('alpha', 0), bounds=f'<BoundingArc centerX="240" centerY="240" width="444" height="444" thickness="34" startAngle="{s_}" endAngle="{e_}"/>', isCustomizable='TRUE')
 
 
-light, dark = sheet_of(paper, 'MULTIPLY', DAY_INK), sheet_of(black, 'SCREEN', NIGHT_INK)
 aod = lambda which, X, Y, t: '\n'.join(switch(DIG[which + i], [image(s['res'], X - 8 + CW * i, Y - 8, s['w'], s['h'], ambient('alpha', 230, 1.0), tintColor=t, alpha=0) for s in line_]) for i in (0, 1))
 scene = [
-    Face.pick('sheet', [cond('[HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19', light, dark, 'isDay'), light, dark]),
+    cond(IS_DAY, sheet_of(paper, 'MULTIPLY', DAY_INK), sheet_of(black, 'SCREEN', NIGHT_INK), 'isDay'),
+    rim(1, 'Top edge', True, template('%s %d %s', '[DAY_OF_WEEK_F]', '[DAY]', '[MONTH_F]')),
+    rim(2, 'Bottom edge', False, template('%d steps  %d%%', '[STEP_COUNT]', '[BATTERY_PERCENT]')),
     aod(0, HX, HY, A), aod(2, MX, MY, B),
 ]
 f.write('\n'.join(scene), inks=0)

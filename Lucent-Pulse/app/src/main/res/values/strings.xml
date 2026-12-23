@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Pulse</string>
+    <string name="cfg_effort">Colour follows your heart</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Ocean</string>
+    <string name="look_1">Aurora</string>
+    <string name="look_2">Ember</string>
+    <string name="look_3">Orchid</string>
+    <string name="look_4">Pearl</string>
+    <string name="slot_1">Left arc</string>
+    <string name="slot_2">Right arc</string>
+</resources>

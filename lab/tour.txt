@@ -5,13 +5,11 @@ warm-c | Zz-Probe | | aod=0
 warm-d | Zz-Probe | | aod=0
 warm-e | Zz-Probe | | aod=0
 warm-f | Zz-Probe | | aod=0
-aska-0 | Zz-AskA | sheet=0 |
-aska-1 | Zz-AskA | sheet=1 dots=FALSE | aod=0
-askb-0 | Zz-AskB | sheet=0 | aod=0
-askb-1 | Zz-AskB | sheet=1 dots=FALSE | aod=0
-askc-0 | Zz-AskC | sheet=0 | aod=0
-askc-1 | Zz-AskC | sheet=1 dots=FALSE | aod=0
-gt-0 | Lucent-GT | |
-gt-1 | Lucent-GT | tone=1 | time=16:25:50 aod=0
-gt-2 | Lucent-GT | tone=3 | time=13:52:10 aod=0
-selene-0 | Lucent-Selene | | aod=0
+overprint-0 | Lucent-Overprint | |
+overprint-1 | Lucent-Overprint | inks=1 | time=14:47:20 aod=0
+overprint-2 | Lucent-Overprint | inks=2 sheet=2 dots=FALSE | time=14:36:20 aod=0
+overprint-3 | Lucent-Overprint | inks=3 | time=22:25:40 aod=0
+pulse-0 | Lucent-Pulse | |
+pulse-1 | Lucent-Pulse | effort=FALSE look=2 | time=17:47:20 aod=0
+pulse-2 | Lucent-Pulse | effort=FALSE look=4 | time=12:36:40 aod=0
+gt-3 | Lucent-GT | tone=4 | time=08:19:30 aod=0

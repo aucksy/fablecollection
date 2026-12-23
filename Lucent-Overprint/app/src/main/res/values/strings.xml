@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Overprint</string>
+    <string name="cfg_inks">Inks</string>
+    <string name="inks_0">Candy</string>
+    <string name="inks_1">Citrus</string>
+    <string name="inks_2">Signal</string>
+    <string name="inks_3">Garden</string>
+    <string name="inks_4">Grape</string>
+    <string name="inks_5">Press</string>
+    <string name="cfg_sheet">Paper</string>
+    <string name="sheet_0">Follows the day</string>
+    <string name="sheet_1">Light</string>
+    <string name="sheet_2">Dark</string>
+    <string name="cfg_dots">Moving dots</string>
+    <string name="slot_1">Top edge</string>
+    <string name="slot_2">Bottom edge</string>
+</resources>

@@ -161,7 +161,7 @@ class Env:
             v = self.conf.get(p[1])
             if isinstance(v, list):
                 return v[min(int(p[2]) if len(p) > 2 else 0, len(v) - 1)]
-            return v
+            return {'TRUE': 1, 'FALSE': 0}.get(v, int(v) if str(v).isdigit() else v)  # the watch reads settings as numbers too
         if k.startswith('COMPLICATION.'):
             return (self.comp or {}).get(k[13:], '')
         if k not in self.v:
@@ -434,7 +434,7 @@ class Look:
         self.put(np.dstack([a * col[:3], a]), m, dst, w, h)
 
     def arc_type(self, t, fn, m, dst, w, h):
-        """Letters on a ring, in the middle of their arc. The ring runs through the foot of the letters."""
+        """Letters on a ring, in the middle of their arc. The ring runs through the middle of the line, as on the watch."""
         q, s = 3, self.words(fn)
         size, col = float(fn.get('size')), argb(str(self.env.ev(fn.get('color')) if fn.get('color', '').startswith('[') else fn.get('color', '#ffffffff')))
         f = self.pilfont(fn.get('family'), int(round(size * q)))
@@ -449,7 +449,7 @@ class Look:
             deg = (a0 + a1) / 2 + sgn * math.degrees((at + cw / 2) / R)
             at += cw
             g = Image.new('L', (int(size * q * 2), int(size * q * 3)), 0)
-            ImageDraw.Draw(g).text((g.width / 2 - (cw - track) / 2, g.height / 2 - asc), c, font=f, fill=255)
+            ImageDraw.Draw(g).text((g.width / 2 - (cw - track) / 2, g.height / 2 - (asc + desc) / 2), c, font=f, fill=255)
             g = g.rotate(-deg + (180 if back else 0), Image.BICUBIC)
             x, y = cx + R * math.sin(math.radians(deg)), cy - R * math.cos(math.radians(deg))
             im.paste(255, (int(x - g.width / 2), int(y - g.height / 2)), g)
