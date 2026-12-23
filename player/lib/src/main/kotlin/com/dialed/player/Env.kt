@@ -190,7 +190,7 @@ internal val SOURCES: Map<String, Ex> = HashMap<String, Ex>().apply {
     put("AMPM_STATE", n { if (it.clock.hour >= 12) 1.0 else 0.0 })
     put("AMPM_POSITION", n { 1.0 })
     put("AMPM_STRING", t { it.clock.ampm[if (it.clock.hour >= 12) 1 else 0] })
-    put("AMPM_STRING_SHORT", t { it.clock.ampm[if (it.clock.hour >= 12) 1 else 0] })
+    put("AMPM_STRING_SHORT", t { "" }) // the watch leaves this one empty
     put("AMPM_STRING_ENG", t { if (it.clock.hour >= 12) "PM" else "AM" })
     put("LANGUAGE_CODE", t { it.clock.locale.language })
     put("LANGUAGE_COUNTRY_CODE", t { it.clock.locale.country })

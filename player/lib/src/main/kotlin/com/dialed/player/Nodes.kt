@@ -102,7 +102,7 @@ internal class Frame(
     val x: Num, val y: Num, val w: Num, val h: Num, val pivotX: Num, val pivotY: Num, val angle: Num, val scaleX: Num, val scaleY: Num,
     val alpha: Num, val tint: Col?, val blend: BlendMode?, val mask: Boolean, val zone: Array<String?>?,
 ) {
-    private val straight = angle.constant && angle.get(NO_ENV) == 0f && scaleX.constant && scaleX.get(NO_ENV) == 1f && scaleY.constant && scaleY.get(NO_ENV) == 1f
+    val straight = angle.constant && angle.get(NO_ENV) == 0f && scaleX.constant && scaleX.get(NO_ENV) == 1f && scaleY.constant && scaleY.get(NO_ENV) == 1f
     val key = zone?.joinToString("|")
 
     fun place(c: Canvas, e: Env) {
@@ -157,8 +157,20 @@ internal class Group(f: Frame, all: List<Node>) : Framed(f) {
     override val leaves = if (masks.isEmpty()) kids.sumOf { it.leaves } else 1
     override val blends = masks.isEmpty() && kids.any { it.blends }
 
+    /** One plain picture as mask: it can cut the layer itself, so a second layer is not needed. */
+    private val stencil = (masks.singleOrNull() as? ImageNode)?.takeIf { it.f.straight }
+
     override fun paint(c: Canvas, p: Pen, a: Float, t: Int) {
-        if (masks.isNotEmpty()) {
+        if (stencil != null) {
+            val e = p.env
+            val x = stencil.f.x.get(e)
+            val y = stencil.f.y.get(e)
+            c.clipRect(x, y, x + stencil.f.w.get(e), y + stencil.f.h.get(e))
+            layered(c, p, a, null) {
+                for (k in kids) k.draw(c, p, 1f, t)
+                stencil.cut(c, p)
+            }
+        } else if (masks.isNotEmpty()) {
             layered(c, p, a, null) {
                 for (k in kids) k.draw(c, p, 1f, t)
                 val n = c.saveLayer(null, p.maskPaint)
@@ -243,6 +255,12 @@ internal class ImageNode(f: Frame, private val frames: Array<Pic>, private val f
         val i = if (frames.size < 2 || e.state.ambient >= 1f) 0
         else Math.floorMod((e.state.epochMillis * fps / 1000.0).toLong(), frames.size.toLong()).toInt()
         painter.draw(c, p, frames[i], 0f, 0f, f.w.get(e), f.h.get(e), a, t, f.blend, if (hsb == null) null else filter(t))
+    }
+
+    /** Keeps only what lies under this picture, inside its own box. */
+    fun cut(c: Canvas, p: Pen) {
+        val e = p.env
+        painter.draw(c, p, frames[0], f.x.get(e), f.y.get(e), f.w.get(e), f.h.get(e), (f.alpha.get(e) / 255f).coerceIn(0f, 1f), -1, BlendMode.DST_IN)
     }
 
     private fun filter(t: Int): ColorFilter {
@@ -371,9 +389,10 @@ internal class Style(private val color: Col, private val gradient: Gradient?, pr
     fun ready(e: Env, a: Float, t: Int, blend: BlendMode?): Paint {
         val s = gradient?.get(e)
         if (s != null) {
+            // Like the watch: a see-through colour also fades the gradient over it.
             paint.shader = s
             paint.color = -1
-            paint.alpha = fade(a, t)
+            paint.alpha = fade(a, mul(color.get(e), t))
             paint.colorFilter = tinter.get(t)
         } else {
             val c = mul(color.get(e), t)

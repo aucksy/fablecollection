@@ -159,12 +159,18 @@ internal class Seg(val text: Str, val deco: Deco?)
 
 internal class FontSpec(val face: Typeface?, val size: Num, val color: Col, val spacing: Num, val segs: Array<Seg>)
 
+/** Test knobs, to learn from the photos how the watch spaces letters. */
+internal object Tune {
+    var spacing = 1f
+    var flags = Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG
+}
+
 /** Text, TextCircular and TimeText drawn with a real font. */
 internal class WordsNode(
     f: Frame, private val font: FontSpec, private val align: Int, private val ellipsis: Boolean, private val fit: Boolean, private val maxLines: Int,
     private val arc: Array<Num>? = null, private val clockwise: Boolean = true,
 ) : Framed(f) {
-    private val paint = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG).apply { typeface = font.face }
+    private val paint = TextPaint(Paint.ANTI_ALIAS_FLAG or Tune.flags).apply { typeface = font.face }
     private val fm = Paint.FontMetrics()
     private val now = arrayOfNulls<String>(font.segs.size)
     private var w = -1f
@@ -187,7 +193,7 @@ internal class WordsNode(
         val nw = f.w.get(e)
         val nh = f.h.get(e)
         val ns = font.size.get(e)
-        val sp = font.spacing.get(e)
+        val sp = font.spacing.get(e) * Tune.spacing
         var same = nw == w && nh == h && ns == size && sp == space
         for (i in now.indices) { val s = font.segs[i].text.get(e); if (s !== now[i]) { if (s != now[i]) same = false; now[i] = s } }
         if (same) return
@@ -251,8 +257,11 @@ internal class WordsNode(
         paint.letterSpacing = space
         paint.blendMode = f.blend
         val col = mul(font.color.get(e), t)
-        if (arc == null) for (r in runs) stamp(e, font.segs[r.seg].deco, col, a, t) { q -> c.drawText(r.s, r.x, top + r.line * step, q) }
-        else {
+        if (arc == null) {
+            // The watch cuts words off at the edge of their box.
+            c.clipRect(0f, 0f, w, h)
+            for (r in runs) stamp(e, font.segs[r.seg].deco, col, a, t) { q -> c.drawText(r.s, r.x, top + r.line * step, q) }
+        } else {
             val ww = arc[2].get(e)
             val hh = arc[3].get(e)
             val from = arc[4].get(e)

@@ -28,7 +28,7 @@ class FaceTest {
     private val photos = File("src/test/photos")
     private val size = 454
 
-    private class Shot(val name: String, val face: String, val choices: Map<String, String>, val time: String, val tilt: List<Float>)
+    private class Shot(val name: String, val face: String, val choices: Map<String, String>, val time: String, val tilt: List<Float>, val lean: List<Float>? = null)
 
     private fun faces() = root.listFiles()!!.filter { File(it, "app/src/main/res/raw/watchface.xml").exists() }.map { it.name }.sorted()
     private fun player(face: String) = FacePlayer(FolderFaceSource(File(root, "$face/app/src/main/res")))
@@ -38,7 +38,7 @@ class FaceTest {
             val p = ln.split('|').map { it.trim() }
             fun map(s: String) = s.split(' ').filter { '=' in it }.associate { it.substringBefore('=') to it.substringAfter('=') }
             val o = map(p.getOrElse(3) { "" })
-            Shot(p[0], p[1], map(p.getOrElse(2) { "" }), o["time"] ?: "10:08:36", (o["tilt"] ?: "0:0:9.81").split(':').map { it.toFloat() })
+            Shot(p[0], p[1], map(p.getOrElse(2) { "" }), o["time"] ?: "10:08:36", (o["tilt"] ?: "0:0:9.81").split(':').map { it.toFloat() }, o["lean"]?.split(':')?.map { it.toFloat() })
         }
         return faces().filter { File(photos, "$it.png").exists() }.map { Shot(it, it, emptyMap(), "10:08:36", listOf(0f, 0f, 9.81f)) } + extra
     }
@@ -53,7 +53,7 @@ class FaceTest {
             "SUNRISE_SUNSET" -> SlotData(text = "--", icon = SlotIcon.SUN)
             "NEXT_EVENT" -> SlotData(text = "--")
             "UNREAD_NOTIFICATION_COUNT" -> SlotData(text = "0", icon = SlotIcon.BELL)
-            "HEART_RATE" -> SlotData(text = "--", icon = SlotIcon.HEART)
+            "HEART_RATE" -> SlotData(type = "EMPTY")
             "WORLD_CLOCK" -> SlotData(text = "6:08AM")
             else -> SlotData(type = "EMPTY")
         }
@@ -61,7 +61,7 @@ class FaceTest {
 
     private fun state(p: FacePlayer, s: Shot, late: Float, steps: Int, ambient: Float): FaceState {
         val (x, y, z) = s.tilt
-        return FaceState(Instant.parse("2026-06-17T${s.time}Z").toEpochMilli() + (late * 1000).toLong(), TimeZone.getTimeZone("UTC"), tiltAngle(x, x, y, z), tiltAngle(y, x, y, z),
+        return FaceState(Instant.parse("2026-06-17T${s.time}Z").toEpochMilli() + (late * 1000).toLong(), TimeZone.getTimeZone("UTC"), s.lean?.get(0) ?: tiltAngle(x, x, y, z), s.lean?.get(1) ?: tiltAngle(y, x, y, z),
             s.choices, ambient, battery = 78, steps = steps, notifications = 0, weather = null, slots = labSlots(p, steps), locale = Locale.US)
     }
 
@@ -140,6 +140,23 @@ class FaceTest {
         File(out, "errors.txt").writeText(report.toString())
         println(report)
         assertTrue("too far from the photo: $bad", bad.isEmpty())
+    }
+
+    @Test fun letterSpacing() {
+        try {
+            for (s in shots().filter { !it.face.startsWith("Lucent") }) {
+                val photo = BitmapFactory.decodeFile(File(photos, "${s.name}.png").path)
+                val want = IntArray(size * size).also { photo.getPixels(it, 0, size, 0, 0, size, size) }
+                val row = StringBuilder()
+                for (fl in listOf(Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG, Paint.SUBPIXEL_TEXT_FLAG, 0)) for (k in listOf(0f, 0.9f, 1f)) {
+                    Tune.flags = fl; Tune.spacing = k
+                    val p = player(s.face)
+                    render(p, state(p, s, 5.5f, 0, 0f))
+                    row.append(" %5.2f".format(Locale.US, error(want, p, false)))
+                }
+                println("TUNE %-24s%s".format(s.name, row))
+            }
+        } finally { Tune.flags = Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG; Tune.spacing = 1f }
     }
 
     /** Which tilt gives the light of the tilted photos. Printed, so tiltAngle() rests on evidence. */
