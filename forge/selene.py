@@ -46,6 +46,8 @@ def sparks(key, n, seed, big):
         v = cv.sub(x_ - 13, y_ - 13, x_ + 13, y_ + 13)
         dx, dy = np.abs(v.x - x_), np.abs(v.y - y_)
         k = g_.uniform(0.6, 1)
+        if abs(x_) < 116 and -176 < y_ < -134 or abs(x_) < 58 and 130 < y_ < 176:
+            continue  # a flare behind the words looks like a full stop
         fl = np.exp(-dx / (3.0 * k)) * np.exp(-(dy / 0.42) ** 2) + np.exp(-dy / (3.0 * k)) * np.exp(-(dx / 0.42) ** 2) + np.exp(-(np.hypot(dx, dy) / 1.1) ** 2)
         m[v.sl] = np.maximum(m[v.sl], np.clip(fl, 0, 1))
     t = cv.blank()
