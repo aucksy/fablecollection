@@ -17,6 +17,8 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.4.1' }
+      - uses: actions/cache@v4
+        with: { path: ~/.m2/repository/org/robolectric, key: robolectric-4.16-sdk35 }
       - name: Test and build
         working-directory: player
         run: gradle :lib:testDebugUnitTest :lib:assembleRelease --stacktrace

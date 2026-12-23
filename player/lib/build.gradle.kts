@@ -22,6 +22,9 @@ android {
         unitTests.all {
             it.maxHeapSize = "3g"
             it.systemProperty("robolectric.graphicsMode", "NATIVE")
+            // Google's copy of Maven Central: the original sometimes says no to GitHub.
+            it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
+            it.systemProperty("robolectric.dependency.repo.id", "google-mirror")
             it.systemProperty("faces.root", rootProject.projectDir.parentFile.absolutePath)
             it.systemProperty("shots.out", layout.buildDirectory.dir("shots").get().asFile.absolutePath)
             it.testLogging { showStandardStreams = true }
