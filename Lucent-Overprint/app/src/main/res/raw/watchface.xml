@@ -21,15 +21,22 @@
   </UserConfigurations>
   <Scene backgroundColor="#ff000000">
     <PartImage x="0" y="0" width="480" height="480">
-      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Transform target="alpha" value="([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) ? 255 : 0"/>
       <Image resource="paper"/>
     </PartImage>
-    <PartImage x="152" y="40" width="174" height="173" tintColor="[CONFIGURATION.inks.2]" blendMode="MULTIPLY">
-      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [CONFIGURATION.dots]) ? 255 : 0"/>
-      <Transform target="x" value="152 + 112 * sin(rad([SECOND_MILLISECOND] * 6))"/>
-      <Transform target="y" value="152 - 112 * cos(rad([SECOND_MILLISECOND] * 6))"/>
-      <Image resource="dots"/>
-    </PartImage>
+    <Condition>
+      <Expressions>
+        <Expression name="dots">[CONFIGURATION.dots]</Expression>
+      </Expressions>
+      <Compare expression="dots">
+        <PartImage x="152" y="40" width="174" height="173" tintColor="[CONFIGURATION.inks.2]" blendMode="MULTIPLY">
+          <Transform target="alpha" value="([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) ? 255 : 0"/>
+          <Transform target="x" value="152 + 112 * sin(rad([SECOND_MILLISECOND] * 6))"/>
+          <Transform target="y" value="152 - 112 * cos(rad([SECOND_MILLISECOND] * 6))"/>
+          <Image resource="dots"/>
+        </PartImage>
+      </Compare>
+    </Condition>
     <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
       <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 0) ? 255 : 0"/>
       <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
@@ -271,31 +278,38 @@
       <Image resource="plate_9"/>
     </PartImage>
     <PartImage x="10" y="230" width="21" height="21" tintColor="[CONFIGURATION.inks.3]">
-      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Transform target="alpha" value="([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) ? 255 : 0"/>
       <Image resource="register"/>
     </PartImage>
     <PartImage x="458" y="217" width="15" height="14" tintColor="[CONFIGURATION.inks.0]">
-      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Transform target="alpha" value="([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) ? 255 : 0"/>
       <Image resource="swatch_0"/>
     </PartImage>
     <PartImage x="459" y="233" width="14" height="14" tintColor="[CONFIGURATION.inks.1]">
-      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Transform target="alpha" value="([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) ? 255 : 0"/>
       <Image resource="swatch_1"/>
     </PartImage>
     <PartImage x="458" y="250" width="15" height="14" tintColor="[CONFIGURATION.inks.2]">
-      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Transform target="alpha" value="([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) ? 255 : 0"/>
       <Image resource="swatch_2"/>
     </PartImage>
     <PartImage x="0" y="0" width="480" height="480">
-      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Transform target="alpha" value="!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) ? 255 : 0"/>
       <Image resource="paper_night"/>
     </PartImage>
-    <PartImage x="152" y="40" width="174" height="173" tintColor="[CONFIGURATION.inks.2]" blendMode="SCREEN">
-      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [CONFIGURATION.dots]) ? 255 : 0"/>
-      <Transform target="x" value="152 + 112 * sin(rad([SECOND_MILLISECOND] * 6))"/>
-      <Transform target="y" value="152 - 112 * cos(rad([SECOND_MILLISECOND] * 6))"/>
-      <Image resource="dots"/>
-    </PartImage>
+    <Condition>
+      <Expressions>
+        <Expression name="dots">[CONFIGURATION.dots]</Expression>
+      </Expressions>
+      <Compare expression="dots">
+        <PartImage x="152" y="40" width="174" height="173" tintColor="[CONFIGURATION.inks.2]" blendMode="SCREEN">
+          <Transform target="alpha" value="!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) ? 255 : 0"/>
+          <Transform target="x" value="152 + 112 * sin(rad([SECOND_MILLISECOND] * 6))"/>
+          <Transform target="y" value="152 - 112 * cos(rad([SECOND_MILLISECOND] * 6))"/>
+          <Image resource="dots"/>
+        </PartImage>
+      </Compare>
+    </Condition>
     <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
       <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 0) ? 255 : 0"/>
       <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
@@ -537,19 +551,19 @@
       <Image resource="plate_9"/>
     </PartImage>
     <PartImage x="10" y="230" width="21" height="21" tintColor="[CONFIGURATION.inks.4]">
-      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Transform target="alpha" value="!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) ? 255 : 0"/>
       <Image resource="register"/>
     </PartImage>
     <PartImage x="458" y="217" width="15" height="14" tintColor="[CONFIGURATION.inks.0]">
-      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Transform target="alpha" value="!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) ? 255 : 0"/>
       <Image resource="swatch_0"/>
     </PartImage>
     <PartImage x="459" y="233" width="14" height="14" tintColor="[CONFIGURATION.inks.1]">
-      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Transform target="alpha" value="!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) ? 255 : 0"/>
       <Image resource="swatch_1"/>
     </PartImage>
     <PartImage x="458" y="250" width="15" height="14" tintColor="[CONFIGURATION.inks.2]">
-      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Transform target="alpha" value="!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) ? 255 : 0"/>
       <Image resource="swatch_2"/>
     </PartImage>
     <PartDraw x="0" y="0" width="480" height="480" alpha="0">

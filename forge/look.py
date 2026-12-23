@@ -267,7 +267,7 @@ class Look:
             return
         tint, mode = at.get('tintColor'), at.get('blendMode')
         lone = n.tag != 'Group' or (alpha == 1 and not tint)
-        if lone and n.tag == 'Group' and not any(k.get('renderMode') in ('MASK', 'SOURCE') for k in n):
+        if lone and n.tag == 'Group' and not blends(n) and not any(k.get('renderMode') in ('MASK', 'SOURCE') for k in n):
             return body(m2, dst, w, h, at)
         lay = np.zeros_like(dst)
         masks = [k for k in n if k.get('renderMode') == 'MASK'] if n.tag == 'Group' else []
@@ -575,6 +575,11 @@ class Look:
                     self.kids(c, m2, d)
                     self.env.comp = keep
         self.layer(n, m, dst, body)
+
+
+def blends(n):
+    """On the watch a Group is a sheet of its own: a blend inside it never reaches what lies below the group."""
+    return any(k.get('blendMode') or (k.tag != 'Group' and blends(k)) for k in n)
 
 
 def blend(dst, src, mode):

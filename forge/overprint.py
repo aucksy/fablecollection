@@ -92,8 +92,8 @@ IS_DAY = '([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; 
 
 
 def plate(which, X, Y, slip, col, day, how):
-    """Two digits on one plate. A blend only reaches the sheet from a bare image: inside a Condition or a moving
-    group the watch blends it with nothing. So all ten digits lie here, and nine of them are clear."""
+    """Two digits on one plate. A blend only reaches the sheet from a bare image: a Group is a sheet of its own on
+    the watch. So all ten digits lie here, and nine of them are clear."""
     out = []
     for i in (0, 1):
         for d, s in enumerate(fill_):
@@ -103,11 +103,11 @@ def plate(which, X, Y, slip, col, day, how):
 
 
 def sheet_of(pap, how, small, day):
-    show = lambda extra='': transform('alpha', f'({day}{extra}) ? 255 : 0')
+    show = lambda: transform('alpha', f'{day} ? 255 : 0')
     orbit = [transform('x', f'{240 - RD} + 112 * sin(rad({S} * 6))'), transform('y', f'{240 - RD} - 112 * cos(rad({S} * 6))')]
     return [
         sprite(pap, show()),
-        image(dots['res'], 240 - RD, 128 - RD, dots['w'], dots['h'], show(' &amp;&amp; [CONFIGURATION.dots]'), *orbit, tintColor=C, blendMode=how),
+        cond('[CONFIGURATION.dots]', image(dots['res'], 240 - RD, 128 - RD, dots['w'], dots['h'], show(), *orbit, tintColor=C, blendMode=how), name='dots'),
         *plate(0, HX, HY, 0.13, A, day, how), *plate(2, MX, MY, -0.13, B, day, how),
         sprite(marks, show(), tintColor=small), *[sprite(s, show(), tintColor=t) for s, t in zip(sw, (A, B, C))],
     ]
