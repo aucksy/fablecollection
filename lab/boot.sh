@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Boot a headless Wear OS emulator. Every wait has a limit, so a bad boot fails fast and is tried again.
 #   boot.sh <system-image package> <avd device id>
+# GPU=lavapipe for long runs: emulator 37.3.10 falls over (SIGSEGV) with swiftshader after a minute or two, whatever is on the screen.
 set -u
 IMG="$1"; DEV="${2:-wearos_large_round}"
 export ANDROID_USER_HOME="$HOME/.android" ANDROID_AVD_HOME="$HOME/.android/avd"
@@ -15,7 +16,7 @@ sed -i '/^hw.keyboard/d;/^hw.ramSize/d;/^hw.accelerometer/d' "$CFG"
 printf 'hw.keyboard=yes\nhw.ramSize=3072\nhw.accelerometer=yes\nhw.gyroscope=yes\nhw.sensors.orientation=yes\n' >> "$CFG"
 
 try() {
-  nohup emulator -avd w -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -gpu swiftshader_indirect > emu.log 2>&1 &
+  nohup emulator -avd w -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -gpu "${GPU:-swiftshader_indirect}" > emu.log 2>&1 &
   PID=$!
   for i in $(seq 1 45); do
     kill -0 $PID 2>/dev/null || { echo "::warning::emulator died"; tail -30 emu.log; return 1; }
