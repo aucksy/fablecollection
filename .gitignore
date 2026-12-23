@@ -12,3 +12,6 @@ captures/
 tools/assets/node_modules/
 
 collection3-tools/gen/node_modules/
+forge/__pycache__/
+*.pyc
+shots/

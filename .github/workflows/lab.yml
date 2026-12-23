@@ -1,3 +1,5 @@
+# The lab: photographs watch faces on a real Wear OS runtime.
+# Push to a lab/* branch. lab/tour.txt says which faces, themes, times and tilts to shoot.
 name: lab
 on:
   push:
@@ -6,39 +8,50 @@ concurrency:
   group: ${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  probe:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Google's WFF validator on every face in the tour
+        run: |
+          curl -fsSL -o v.jar https://github.com/google/watchface/releases/download/latest/wff-validator.jar
+          fail=0
+          for f in $(sed 's/#.*//' lab/tour.txt | awk -F'|' 'NF>1{gsub(/ /,"",$2);print $2}' | sort -u); do
+            ver=$(grep -A1 'format\.version' "$f/app/src/main/AndroidManifest.xml" | grep -oE 'value="[0-9]+"' | grep -oE '[0-9]+' | head -1)
+            java -jar v.jar "${ver:-1}" "$f/app/src/main/res/raw/watchface.xml" > o.txt 2>&1 && grep -q PASSED o.txt && echo "ok   v$ver $f" || { echo "::error::$f failed WFF v$ver"; head -c 3000 o.txt; fail=1; }
+          done
+          exit $fail
+  shoot:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        img: ['system-images;android-36;android-wear-signed;x86_64']
+        shard: [0, 1, 2, 3, 4, 5]
     env:
       ANDROID_USER_HOME: /home/runner/.android
       ANDROID_AVD_HOME: /home/runner/.android/avd
+      IMG: 'system-images;android-36;android-wear-signed;x86_64'
     steps:
       - uses: actions/checkout@v4
       - name: Tools
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
-          echo "$ANDROID_HOME/emulator" >> $GITHUB_PATH
-          echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
+          for d in cmdline-tools/latest/bin emulator platform-tools; do echo "$ANDROID_HOME/$d" >> $GITHUB_PATH; done
       - name: SDK
-        run: |
-          sdkmanager --list 2>/dev/null | grep -iE 'android-wear' | awk '{print $1}' | sort -u
-          yes | sdkmanager --install emulator '${{ matrix.img }}' >/dev/null || true
+        run: yes | sdkmanager --install emulator "$IMG" >/dev/null || true
       - name: Boot
         timeout-minutes: 8
-        run: bash lab/boot.sh '${{ matrix.img }}' wearos_large_round
-      - name: Probe
-        timeout-minutes: 8
-        run: bash lab/probe.sh
+        run: bash lab/boot.sh "$IMG" wearos_large_round
+      - name: Shoot
+        timeout-minutes: 12
+        run: python3 lab/shoot.py lab/tour.txt ${{ matrix.shard }} 6
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots
-          path: |
-            shots/*
-            emu.log
+          name: shots-${{ matrix.shard }}
+          path: shots/*.png
