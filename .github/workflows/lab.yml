@@ -2,48 +2,39 @@ name: lab
 on:
   push:
     branches: ['lab/**']
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        img: ['system-images;android-36;android-wear-signed;x86_64']
+    env:
+      ANDROID_USER_HOME: /home/runner/.android
+      ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
       - uses: actions/checkout@v4
-      - name: KVM
+      - name: Tools
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm; ls -l /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
+          echo "$ANDROID_HOME/emulator" >> $GITHUB_PATH
+          echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
       - name: SDK
         run: |
-          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$PATH
-          sdkmanager --list 2>/dev/null | grep -iE 'wear' | sort -u
-          yes | sdkmanager --install emulator 'system-images;android-36;android-wear-signed;x86_64' | tail -3 || true
-          ls -d $ANDROID_HOME/system-images/*/*/* || true
-          avdmanager list device | grep -iA3 wear
+          sdkmanager --list 2>/dev/null | grep -iE 'android-wear' | awk '{print $1}' | sort -u
+          yes | sdkmanager --install emulator '${{ matrix.img }}' >/dev/null || true
       - name: Boot
-        run: |
-          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH
-          IMG=$(cd $ANDROID_HOME && ls -d system-images/android-36*/android-wear*/x86_64 | head -1 | tr / ';'); echo "$IMG"
-          echo no | avdmanager create avd -n w -k "$IMG" -d wearos_large_round
-          grep -E 'lcd|ram' ~/.android/avd/w.avd/config.ini || true
-          nohup emulator -avd w -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > emu.log 2>&1 &
-          adb wait-for-device
-          for i in $(seq 1 120); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
-          echo "booted after $((i*2))s"; adb shell getprop ro.build.version.sdk_full; adb shell getprop ro.build.type; adb shell wm size; adb shell wm density
-          mkdir -p shots; sleep 25; adb exec-out screencap -p > shots/00-boot.png
-      - name: Shoot
-        run: |
-          export PATH=$ANDROID_HOME/platform-tools:$PATH
-          adb shell cmd alarm set-timezone America/New_York || true; adb shell cmd alarm set-time 1781705300000 || true; adb shell date
-          i=0
-          for f in Vakt-GT Aether-Horizon Settype-Counterform; do
-            i=$((i+1)); python3 lab/pack.py $f f.apk lab.f$i && adb install -r f.apk
-            adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-watchface --es watchFaceId lab.f$i
-            sleep 8; adb exec-out screencap -p > shots/$f-on.png
-            adb shell settings put global ambient_enabled 1; adb shell settings put secure doze_always_on 1
-            adb shell input keyevent KEYCODE_SLEEP; sleep 5; adb exec-out screencap -p > shots/$f-aod.png
-            adb shell dumpsys power | grep -E 'mWakefulness=' ; adb shell input keyevent KEYCODE_WAKEUP; sleep 2
-          done
-          adb logcat -d | grep -iE 'watchface|wff|DEBUG_SURFACE' | tail -80 > shots/log.txt || true
+        timeout-minutes: 8
+        run: bash lab/boot.sh '${{ matrix.img }}' wearos_large_round
+      - name: Probe
+        timeout-minutes: 8
+        run: bash lab/probe.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

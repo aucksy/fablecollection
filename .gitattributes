@@ -1,0 +1,2 @@
+lab/*.sh text eol=lf
+lab/*.py text eol=lf
