@@ -1,5 +1,7 @@
 package com.dialed.player
 
+import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -68,6 +70,23 @@ class ResFaceSource(private val resources: Resources, private val packageName: S
         val i = id(name, "string")
         return if (i == 0) name else runCatching { resources.getString(i) }.getOrDefault(name)
     }
+}
+
+/**
+ * The face in an APK file that is not installed. Keep the file for as long as the player lives.
+ * Not getPackageArchiveInfo: it refuses a face for Wear OS 6 on a phone with an older Android.
+ */
+fun apkFaceSource(context: Context, apk: File): FaceSource {
+    val app = context.applicationContext
+    val info = ApplicationInfo(app.applicationInfo).apply {
+        sourceDir = apk.path
+        publicSourceDir = apk.path
+        splitSourceDirs = null
+        splitPublicSourceDirs = null
+        sharedLibraryFiles = null
+    }
+    val res = app.packageManager.getResourcesForApplication(info)
+    return ResFaceSource(res, res.getResourcePackageName(0x7f010000)) // the first resource of any app
 }
 
 /** A face's res/ folder on disk, for tests and tools. */
