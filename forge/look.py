@@ -151,6 +151,7 @@ class Env:
         age = ((d - datetime.datetime(2000, 1, 6, 18, 14)).total_seconds() / 86400) % 29.530588853
         self.v['MOON_PHASE_POSITION'] = age
         self.v['MOON_PHASE_TYPE'] = int(age / 29.530588853 * 8 + 0.5) % 8
+        self.v['MOON_PHASE_TYPE_STRING'] = ('New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full moon', 'Waning gibbous', 'Third quarter', 'Waning crescent')[self.v['MOON_PHASE_TYPE']]
         self.v.update(over)
         self.conf, self.comp = conf or {}, comp
 
@@ -544,8 +545,8 @@ class Look:
 
         def body(m2, d, w, h, at):
             for c in n.findall('Complication'):
-                if c.get('type') == typ and data:
-                    keep, self.env.comp = self.env.comp, data
+                if c.get('type') == typ and (data or typ == 'EMPTY'):
+                    keep, self.env.comp = self.env.comp, data or {}
                     self.kids(c, m2, d)
                     self.env.comp = keep
         self.layer(n, m, dst, body)

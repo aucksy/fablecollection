@@ -100,9 +100,16 @@
       </PartImage>
     </Group>
     <ComplicationSlot slotId="1" x="190" y="304" width="100" height="56" supportedTypes="SHORT_TEXT EMPTY" displayName="@string/slot_1" isCustomizable="TRUE">
-      <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE" defaultSystemProviderType="SHORT_TEXT"/>
+      <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
       <BoundingOval x="0" y="0" width="100" height="56"/>
       <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Complication type="EMPTY">
+        <PartText x="0" y="0" width="100" height="56">
+          <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
+            <Font family="marcellus_regular" size="21" color="[CONFIGURATION.tone.4]" letterSpacing="0.04"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font>
+          </Text>
+        </PartText>
+      </Complication>
       <Complication type="SHORT_TEXT">
         <Condition>
           <Expressions>

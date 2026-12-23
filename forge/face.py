@@ -118,6 +118,12 @@ def short_text(w, h, fam, size, ink, soft=None, title=True, icon=0.42):
                     cond(NULL('TITLE'), group('withTitle', top, low, w=w, h=h), mid, 'title') if title else mid, 'icon'))
 
 
+def day_text(w, h, fam, size, ink, weekday=True, y=0):
+    """What a slot shows until its owner picks something: today, set in the face's own type."""
+    body = tag('Upper', '', template('%s %d', '[DAY_OF_WEEK_S]', '[DAY]')) if weekday else template('%d', '[DAY]')
+    return tag('Complication', a(type='EMPTY'), text(0, y, w, h, body, fam, size, ink, fit=1, spacing=0.04 if weekday else None))
+
+
 def lit_hand(name, deg, spr, off=(3, 5), **amb):
     """A hand whose two facets answer to a fixed lamp as it turns, with a shadow that always falls the same way."""
     lamp = lambda phase: f'clamp(127 + 150 * cos(rad({deg} + {phase} + {TILT} * 1.2)), 0, 255)'
@@ -138,11 +144,11 @@ class Face:
         self.pkg = f'com.{series.lower()}.{name.lower()}'
         self.strings = {'app_name': f'{series} · {label}'}
         self.images, self.config, self.slots = {}, [], []
-        self.fonts = set()
+        self.webp = {}
         self.clock = 'ANALOG'
 
     # ----- art -----
-    def art(self, res, img, cv=None, x=None, y=None, trim=True):
+    def art(self, res, img, cv=None, x=None, y=None, trim=True, webp=0):
         """Register a finished PIL image. With a canvas it lands where it was drawn."""
         from PIL import Image
         if cv is not None:
@@ -155,6 +161,8 @@ class Face:
                 img = img.crop(box)
                 x, y = x + box[0], y + box[1]
         self.images[res] = img
+        if webp:  # photo-like art: a tenth of the size
+            self.webp[res] = webp
         return dict(res=res, x=x, y=y, w=img.width, h=img.height)
 
     # ----- settings -----
@@ -213,7 +221,8 @@ class Face:
             raise SystemExit(f'{self.name}: scene uses "{n}" but no art has that name')
         for n, im in self.images.items():
             if n in used:
-                im.save(os.path.join(main, 'res', 'drawable-nodpi', n + '.png'), optimize=True)
+                p = os.path.join(main, 'res', 'drawable-nodpi', n)
+                im.save(p + '.webp', quality=self.webp[n], method=6) if n in self.webp else im.save(p + '.png', optimize=True)
         for f in sorted(set(re.findall(r'family="([^"]+)"', xml)) - {'SYNC_TO_DEVICE'}):
             shutil.copy(font(f), os.path.join(main, 'res', 'font', f + '.ttf'))
         if preview is None:  # the preview is always a drawing of the real scene, never separate art

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Selene</string>
+    <string name="cfg_tone">Sky</string>
+    <string name="tone_0">Midnight</string>
+    <string name="tone_1">Black Sky</string>
+    <string name="tone_2">Copper Night</string>
+    <string name="tone_3">Aurora</string>
+    <string name="tone_4">Nebula</string>
+    <string name="cfg_side">Your half of the world</string>
+    <string name="side_0">North</string>
+    <string name="side_1">South</string>
+    <string name="cfg_seconds">Seconds hand</string>
+    <string name="cfg_sparkle">Stars follow the wrist</string>
+    <string name="slot_1">Below the moon</string>
+</resources>

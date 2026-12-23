@@ -160,8 +160,8 @@ rays = lambda k: group(f'ray{k}', fade(0.9), ambient('angle', -70, 1.0, 0, 'EASE
                        Face.when('light', spin(f'rayTilt{k}', f'{TILT} * 0.9', ray), group(f'rayStill{k}', ray)), pivotX=0.5, pivotY=0.5)
 scene.append(Face.pick('finish', [rays(0), rays(1), '']))
 scene.append(group('printing', fade(0.8), sprite(prints, tintColor=INK)))
-scene.append(f.slot(1, 'Six o’clock', 190, 304, 100, 56, ['SHORT_TEXT', 'EMPTY'], 'DAY_AND_DATE', 'SHORT_TEXT',
-                    [short_text(100, 56, 'marcellus_regular', 25, INK, title=False)], ambient('alpha', 0), isCustomizable='TRUE'))
+scene.append(f.slot(1, 'Six o’clock', 190, 304, 100, 56, ['SHORT_TEXT', 'EMPTY'], 'EMPTY', 'EMPTY',
+                    [day_text(100, 56, 'marcellus_regular', 21, INK), short_text(100, 56, 'marcellus_regular', 25, INK, title=False)], ambient('alpha', 0), isCustomizable='TRUE'))
 for i, m in enumerate(marks):  # the markers light clockwise as the wrist comes up
     scene.append(group(f'mark{i}', ambient('alpha', 0, 0.40, round(min(0.05 * i, 0.58), 2), 'EASE_OUT'), sprite(m, tintColor=METAL)))
 scene.append(group('marksAod', ambient('alpha', 120, 0.6, 0.3), *[
