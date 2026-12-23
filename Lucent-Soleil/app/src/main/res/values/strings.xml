@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lucent · Soleil</string>
-    <string name="cfg_dial">Dial</string>
-    <string name="dial_0">Midnight</string>
-    <string name="dial_1">Emerald</string>
-    <string name="dial_2">Bordeaux</string>
-    <string name="dial_3">Anthracite</string>
-    <string name="dial_4">Champagne</string>
+    <string name="cfg_tone">Colour</string>
+    <string name="tone_0">Midnight</string>
+    <string name="tone_1">Emerald</string>
+    <string name="tone_2">Bordeaux</string>
+    <string name="tone_3">Anthracite</string>
+    <string name="tone_4">Salmon</string>
+    <string name="tone_5">Champagne</string>
+    <string name="tone_6">Glacier</string>
+    <string name="tone_7">Havana</string>
+    <string name="tone_8">Aubergine</string>
+    <string name="tone_9">Silver</string>
+    <string name="cfg_finish">Finish</string>
+    <string name="finish_0">Fumé sunray</string>
+    <string name="finish_1">Clear sunray</string>
+    <string name="finish_2">Satin</string>
     <string name="cfg_seconds">Seconds hand</string>
     <string name="cfg_light">Light follows the wrist</string>
     <string name="slot_1">Six o’clock</string>

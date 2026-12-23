@@ -82,6 +82,33 @@ def draw(x, y, w, h, *kids, **kw):
     return tag('PartDraw', a(x=x, y=y, width=w, height=h, **kw), *kids)
 
 
+def cfg(id, n=0):
+    return f'[CONFIGURATION.{id}.{n}]'
+
+
+def cond(expr, yes, no=None, name='c'):
+    """if / else. Works inside a complication, where settings branches are not allowed."""
+    return tag('Condition', '', tag('Expressions', '', f'<Expression name="{name}">{expr}</Expression>'),
+               tag('Compare', a(expression=name), yes), tag('Default', '', no) if no else '')
+
+
+NULL = lambda f: f'[COMPLICATION.{f}] != null'
+
+
+def short_text(w, h, fam, size, ink, soft=None, title=True, icon=0.42):
+    """SHORT_TEXT that looks right for every provider: value, with its icon (or title) above when it has one."""
+    soft = soft or ink
+    ih, small = round(h * icon), round(size * 0.62, 1)
+    val = lambda y, hh: text(0, y, w, hh, template('%s', '[COMPLICATION.TEXT]'), fam, size, ink)
+    ic = image('[COMPLICATION.MONOCHROMATIC_IMAGE]', round((w - ih) / 2), 0, ih, ih, tintColor=soft)
+    top = text(0, 0, w, ih, template('%s', '[COMPLICATION.TITLE]'), fam, small, soft)
+    low = val(ih, h - ih)
+    mid = val(0, h)
+    return tag('Complication', a(type='SHORT_TEXT'),
+               cond(NULL('MONOCHROMATIC_IMAGE'), group('withIcon', ic, low, w=w, h=h),
+                    cond(NULL('TITLE'), group('withTitle', top, low, w=w, h=h), mid, 'title') if title else mid, 'icon'))
+
+
 def lit_hand(name, deg, spr, off=(3, 5), **amb):
     """A hand whose two facets answer to a fixed lamp as it turns, with a shadow that always falls the same way."""
     lamp = lambda phase: f'clamp(127 + 150 * cos(rad({deg} + {phase} + {TILT} * 1.2)), 0, 255)'
@@ -160,7 +187,7 @@ class Face:
                    *kids, *blocks)
 
     # ----- output -----
-    def write(self, scene, preview, version=4, preview_time='10:08:36', extra_fonts=()):
+    def write(self, scene, preview=None, version=4, preview_time='10:08:36', **shot):
         main = os.path.join(self.dir, 'app', 'src', 'main')
         if os.path.isdir(self.dir):
             shutil.rmtree(self.dir)
@@ -172,7 +199,7 @@ class Face:
                   tag('UserConfigurations', '', *self.config) if self.config else '',
                   tag('Scene', a(backgroundColor='#ff000000'), scene))
         self._w('app/src/main/res/raw/watchface.xml', '<?xml version="1.0" encoding="utf-8"?>\n' + HEAD + xml + '\n')
-        used = set(re.findall(r'resource="([^"]+)"', xml))
+        used = {r for r in re.findall(r'resource="([^"]+)"', xml) if r[0] != '['}
         for n in sorted(used - set(self.images)):
             raise SystemExit(f'{self.name}: scene uses "{n}" but no art has that name')
         for n, im in self.images.items():
@@ -180,6 +207,9 @@ class Face:
                 im.save(os.path.join(main, 'res', 'drawable-nodpi', n + '.png'), optimize=True)
         for f in sorted(set(re.findall(r'family="([^"]+)"', xml)) - {'SYNC_TO_DEVICE'}):
             shutil.copy(font(f), os.path.join(main, 'res', 'font', f + '.ttf'))
+        if preview is None:  # the preview is always a drawing of the real scene, never separate art
+            from look import look
+            preview = look(self.dir, size=450, time=preview_time, **shot)
         preview.save(os.path.join(main, 'res', 'drawable-nodpi', 'preview.png'), optimize=True)
         preview.resize((192, 192)).save(os.path.join(main, 'res', 'drawable', 'ic_launcher.png'), optimize=True)
         esc = lambda s: s.replace('&', '&amp;').replace("'", '’')

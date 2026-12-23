@@ -1,9 +1,21 @@
 # name | FaceDir | overrides | options
-probe | Zz-Probe | |
-probe-gold | Zz-Probe | ink=1 | tilt=4:3:8 time=16:47:12
-soleil-0 | Lucent-Soleil | |
-soleil-0t | Lucent-Soleil | | tilt=5:3:7 aod=0
-soleil-1 | Lucent-Soleil | dial=1 | time=13:52:20 aod=0
-soleil-2 | Lucent-Soleil | dial=2 | time=19:22:48 aod=0
-soleil-3 | Lucent-Soleil | dial=3 | time=16:38:05
-soleil-4 | Lucent-Soleil | dial=4 | time=07:05:50
+hello | Zz-Probe | |
+soleil-0 | Lucent-Soleil | | wake=1
+soleil-9 | Lucent-Soleil | tone=9 finish=2 | time=13:52:20 aod=0
+soleil-5 | Lucent-Soleil | tone=5 | time=19:22:48 tilt=4:2:8
+soleil-4 | Lucent-Soleil | tone=4 finish=1 | time=16:38:05 aod=0
+soleil-6 | Lucent-Soleil | tone=6 | time=07:05:50 aod=0
+Arclight-Pulsar | Arclight-Pulsar | |
+Aurum-Eclat | Aurum-Eclat | |
+Aurum-Squelette | Aurum-Squelette | |
+Halo-Orbit | Halo-Orbit | |
+Kinetik-Escapement | Kinetik-Escapement | |
+Kinetik-Orrery | Kinetik-Orrery | |
+Meridian-Classic | Meridian-Classic | |
+Meridian-Sector | Meridian-Sector | |
+Settype-Marquee | Settype-Marquee | |
+Terra-Compass | Terra-Compass | |
+Terra-Solstice | Terra-Solstice | |
+Vakt-NightWatch | Vakt-NightWatch | |
+Vespera-Aurum | Vespera-Aurum | |
+Vespera-Opaline | Vespera-Opaline | |

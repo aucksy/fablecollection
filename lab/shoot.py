@@ -5,8 +5,9 @@
 
 Each tour line:  name | FaceDir | config overrides | options
   overrides:  theme=2 pureBlack=TRUE
-  options:    time=22:14:05  date=2026-06-17  tilt=3:2:9  aod=0  batt=34  wait=8
+  options:    time=22:14:05  date=2026-06-17  tilt=3:2:9  aod=0  batt=34  wait=8  wake=1
 Every shot writes shots/<name>.png (awake) and shots/<name>~aod.png (ambient).
+wake=1 also films the watch as it wakes: shots/<name>~wake.png is a sheet of frames, 0.1 s apart.
 """
 import calendar, os, re, subprocess, sys, time
 
@@ -50,9 +51,28 @@ def setup():
               'settings put global ambient_enabled 1', 'settings put secure doze_always_on 1',
               'settings put system screen_off_timeout 1800000', 'settings put global heads_up_notifications_enabled 0'):
         sh(c)
-    time.sleep(6)
-    sh('input keyevent KEYCODE_HOME')
-    time.sleep(2)
+    time.sleep(4)
+    home()
+
+
+def home():
+    """Leave the first-run and charging screens. Returns when the watch face is on top."""
+    for _ in range(12):
+        top = sh('dumpsys activity activities | grep -m1 topResumedActivity')
+        if top and not re.search('charging|setup|oobe|hello|welcome|provision|retail', top, re.I):
+            return
+        print('   not home yet:', top[-90:])
+        sh('input keyevent KEYCODE_HOME')
+        time.sleep(1.5)
+
+
+def film(name):
+    p = subprocess.Popen(['adb', 'shell', 'screenrecord', '--time-limit', '4', '--bit-rate', '16000000', '/sdcard/w.mp4'])
+    time.sleep(1.0)
+    sh('input keyevent KEYCODE_WAKEUP')
+    p.wait(timeout=20)
+    adb('pull', '/sdcard/w.mp4', 'w.mp4')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'w.mp4', '-vf', 'fps=10,scale=227:227,tile=10x4', '-frames:v', '1', f'shots/{name}~wake.png'])
 
 
 rows = []
@@ -83,10 +103,7 @@ for i, (name, face, conf, opts) in enumerate(rows):
         continue
     time.sleep(float(o.get('wait', 5)))
     sh('input keyevent KEYCODE_WAKEUP')
-    top = sh('dumpsys activity activities | grep -m1 topResumedActivity')
-    if 'Charging' in top or 'setup' in top.lower():
-        sh('input keyevent KEYCODE_HOME')
-        time.sleep(1.5)
+    home()
     cap(name)
     for ln in sh("logcat -d | grep -iE 'DeclarativeWatchFace|DWF|wff' | grep -E ' [EW] '").splitlines()[:12]:
         print('   ', ln[:220])
@@ -94,6 +111,8 @@ for i, (name, face, conf, opts) in enumerate(rows):
         sh('input keyevent KEYCODE_SLEEP')
         time.sleep(3.2)
         cap(name + '~aod')
+        if o.get('wake'):
+            film(name)
         sh('input keyevent KEYCODE_WAKEUP')
         time.sleep(0.8)
 sys.exit(1 if bad else 0)

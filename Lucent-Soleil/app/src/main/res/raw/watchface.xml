@@ -4,12 +4,22 @@
   <Metadata key="CLOCK_TYPE" value="ANALOG"/>
   <Metadata key="PREVIEW_TIME" value="10:08:36"/>
   <UserConfigurations>
-    <ListConfiguration id="dial" displayName="@string/cfg_dial" defaultValue="0">
-      <ListOption id="0" displayName="@string/dial_0"/>
-      <ListOption id="1" displayName="@string/dial_1"/>
-      <ListOption id="2" displayName="@string/dial_2"/>
-      <ListOption id="3" displayName="@string/dial_3"/>
-      <ListOption id="4" displayName="@string/dial_4"/>
+    <ColorConfiguration id="tone" displayName="@string/cfg_tone" defaultValue="0">
+      <ColorOption id="0" displayName="@string/tone_0" colors="#ff2f6fd0 #ff9cc8ff #ffffffff #ffffffff #ffe8edf3"/>
+      <ColorOption id="1" displayName="@string/tone_1" colors="#ff14946c #ffa4f0cd #fffff0d6 #fffff0d6 #fff0e6cf"/>
+      <ColorOption id="2" displayName="@string/tone_2" colors="#ffc1263f #ffffb0a8 #ffffd9c8 #ffffd9c8 #fff6ddd2"/>
+      <ColorOption id="3" displayName="@string/tone_3" colors="#ff7a808a #ffdfe6ee #ffffffff #ffffffff #ffe8e8ea"/>
+      <ColorOption id="4" displayName="@string/tone_4" colors="#fff6ab8c #fffff0e6 #ffffffff #ffffffff #ff2b1712"/>
+      <ColorOption id="5" displayName="@string/tone_5" colors="#ffefcd93 #fffff4da #ffffd894 #ff6b4a2b #ff2a1d0c"/>
+      <ColorOption id="6" displayName="@string/tone_6" colors="#ffa9dbe2 #ffffffff #ffffffff #ffffffff #fff2fbfc"/>
+      <ColorOption id="7" displayName="@string/tone_7" colors="#ffa5673a #ffffd9a8 #ffffe3b8 #ffffe3b8 #fff7e6cf"/>
+      <ColorOption id="8" displayName="@string/tone_8" colors="#ff7c4497 #ffe6c0ff #ffffe6da #ffffe6da #fff0e2f4"/>
+      <ColorOption id="9" displayName="@string/tone_9" colors="#ffdfe3e8 #ffffffff #ffffffff #ff3560cf #ff1c2026"/>
+    </ColorConfiguration>
+    <ListConfiguration id="finish" displayName="@string/cfg_finish" defaultValue="0">
+      <ListOption id="0" displayName="@string/finish_0"/>
+      <ListOption id="1" displayName="@string/finish_1"/>
+      <ListOption id="2" displayName="@string/finish_2"/>
     </ListConfiguration>
     <BooleanConfiguration id="seconds" displayName="@string/cfg_seconds" defaultValue="TRUE"/>
     <BooleanConfiguration id="light" displayName="@string/cfg_light" defaultValue="TRUE"/>
@@ -17,646 +27,189 @@
   <Scene backgroundColor="#ff000000">
     <Group name="lacquer" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" startOffset="0.0" interpolation="EASE_IN_OUT"/>
-      <ListConfiguration id="dial">
+      <ListConfiguration id="finish">
         <ListOption id="0">
-          <PartImage x="0" y="0" width="480" height="480">
-            <Image resource="dial_0"/>
+          <PartImage x="0" y="0" width="480" height="480" tintColor="[CONFIGURATION.tone.0]">
+            <Image resource="dial_fume"/>
           </PartImage>
         </ListOption>
         <ListOption id="1">
-          <PartImage x="0" y="0" width="480" height="480">
-            <Image resource="dial_1"/>
+          <PartImage x="0" y="0" width="480" height="480" tintColor="[CONFIGURATION.tone.0]">
+            <Image resource="dial_clear"/>
           </PartImage>
         </ListOption>
         <ListOption id="2">
-          <PartImage x="0" y="0" width="480" height="480">
-            <Image resource="dial_2"/>
-          </PartImage>
-        </ListOption>
-        <ListOption id="3">
-          <PartImage x="0" y="0" width="480" height="480">
-            <Image resource="dial_3"/>
-          </PartImage>
-        </ListOption>
-        <ListOption id="4">
-          <PartImage x="0" y="0" width="480" height="480">
-            <Image resource="dial_4"/>
+          <PartImage x="0" y="0" width="480" height="480" tintColor="[CONFIGURATION.tone.0]">
+            <Image resource="dial_satin"/>
           </PartImage>
         </ListOption>
       </ListConfiguration>
     </Group>
-    <Group name="ray" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-      <Variant mode="AMBIENT" target="alpha" value="0" duration="0.9" startOffset="0.0" interpolation="EASE_IN_OUT"/>
-      <Variant mode="AMBIENT" target="angle" value="-70" duration="1.0" startOffset="0" interpolation="EASE_OUT"/>
-      <BooleanConfiguration id="light">
-        <BooleanOption id="TRUE">
-          <Group name="rayTilt" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-            <Transform target="angle" value="(clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 0.9"/>
-            <ListConfiguration id="dial">
-              <ListOption id="0">
-                <PartImage x="16" y="3" width="448" height="473" tintColor="#ff9cc8ff" blendMode="SCREEN">
+    <ListConfiguration id="finish">
+      <ListOption id="0">
+        <Group name="ray0" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="0" duration="0.9" startOffset="0.0" interpolation="EASE_IN_OUT"/>
+          <Variant mode="AMBIENT" target="angle" value="-70" duration="1.0" startOffset="0" interpolation="EASE_OUT"/>
+          <BooleanConfiguration id="light">
+            <BooleanOption id="TRUE">
+              <Group name="rayTilt0" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+                <Transform target="angle" value="(clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 0.9"/>
+                <PartImage x="16" y="3" width="447" height="473" tintColor="[CONFIGURATION.tone.1]" blendMode="SCREEN">
                   <Image resource="sheen"/>
                 </PartImage>
-              </ListOption>
-              <ListOption id="1">
-                <PartImage x="16" y="3" width="448" height="473" tintColor="#ffa4f0cd" blendMode="SCREEN">
+              </Group>
+            </BooleanOption>
+            <BooleanOption id="FALSE">
+              <Group name="rayStill0" x="0" y="0" width="480" height="480">
+                <PartImage x="16" y="3" width="447" height="473" tintColor="[CONFIGURATION.tone.1]" blendMode="SCREEN">
                   <Image resource="sheen"/>
                 </PartImage>
-              </ListOption>
-              <ListOption id="2">
-                <PartImage x="16" y="3" width="448" height="473" tintColor="#ffffb0a8" blendMode="SCREEN">
+              </Group>
+            </BooleanOption>
+          </BooleanConfiguration>
+        </Group>
+      </ListOption>
+      <ListOption id="1">
+        <Group name="ray1" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="0" duration="0.9" startOffset="0.0" interpolation="EASE_IN_OUT"/>
+          <Variant mode="AMBIENT" target="angle" value="-70" duration="1.0" startOffset="0" interpolation="EASE_OUT"/>
+          <BooleanConfiguration id="light">
+            <BooleanOption id="TRUE">
+              <Group name="rayTilt1" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+                <Transform target="angle" value="(clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 0.9"/>
+                <PartImage x="16" y="3" width="447" height="473" tintColor="[CONFIGURATION.tone.1]" blendMode="SCREEN">
                   <Image resource="sheen"/>
                 </PartImage>
-              </ListOption>
-              <ListOption id="3">
-                <PartImage x="16" y="3" width="448" height="473" tintColor="#ffdfe6ee" blendMode="SCREEN">
+              </Group>
+            </BooleanOption>
+            <BooleanOption id="FALSE">
+              <Group name="rayStill1" x="0" y="0" width="480" height="480">
+                <PartImage x="16" y="3" width="447" height="473" tintColor="[CONFIGURATION.tone.1]" blendMode="SCREEN">
                   <Image resource="sheen"/>
                 </PartImage>
-              </ListOption>
-              <ListOption id="4">
-                <PartImage x="16" y="3" width="448" height="473" tintColor="#fffff4da" blendMode="SCREEN">
-                  <Image resource="sheen"/>
-                </PartImage>
-              </ListOption>
-            </ListConfiguration>
-          </Group>
-        </BooleanOption>
-        <BooleanOption id="FALSE">
-          <Group name="rayStill" x="0" y="0" width="480" height="480">
-            <ListConfiguration id="dial">
-              <ListOption id="0">
-                <PartImage x="16" y="3" width="448" height="473" tintColor="#ff9cc8ff" blendMode="SCREEN">
-                  <Image resource="sheen"/>
-                </PartImage>
-              </ListOption>
-              <ListOption id="1">
-                <PartImage x="16" y="3" width="448" height="473" tintColor="#ffa4f0cd" blendMode="SCREEN">
-                  <Image resource="sheen"/>
-                </PartImage>
-              </ListOption>
-              <ListOption id="2">
-                <PartImage x="16" y="3" width="448" height="473" tintColor="#ffffb0a8" blendMode="SCREEN">
-                  <Image resource="sheen"/>
-                </PartImage>
-              </ListOption>
-              <ListOption id="3">
-                <PartImage x="16" y="3" width="448" height="473" tintColor="#ffdfe6ee" blendMode="SCREEN">
-                  <Image resource="sheen"/>
-                </PartImage>
-              </ListOption>
-              <ListOption id="4">
-                <PartImage x="16" y="3" width="448" height="473" tintColor="#fffff4da" blendMode="SCREEN">
-                  <Image resource="sheen"/>
-                </PartImage>
-              </ListOption>
-            </ListConfiguration>
-          </Group>
-        </BooleanOption>
-      </BooleanConfiguration>
+              </Group>
+            </BooleanOption>
+          </BooleanConfiguration>
+        </Group>
+      </ListOption>
+      <ListOption id="2"/>
+    </ListConfiguration>
+    <Group name="printing" x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" startOffset="0.0" interpolation="EASE_IN_OUT"/>
+      <PartImage x="15" y="15" width="450" height="450" tintColor="[CONFIGURATION.tone.4]">
+        <Image resource="print"/>
+      </PartImage>
     </Group>
-    <ComplicationSlot slotId="1" x="194" y="312" width="92" height="44" supportedTypes="SHORT_TEXT EMPTY" displayName="@string/slot_1" isCustomizable="TRUE">
+    <ComplicationSlot slotId="1" x="190" y="304" width="100" height="56" supportedTypes="SHORT_TEXT EMPTY" displayName="@string/slot_1" isCustomizable="TRUE">
       <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE" defaultSystemProviderType="SHORT_TEXT"/>
-      <BoundingOval x="0" y="0" width="92" height="44"/>
+      <BoundingOval x="0" y="0" width="100" height="56"/>
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <Complication type="SHORT_TEXT">
-        <ListConfiguration id="dial">
-          <ListOption id="0">
-            <PartText x="0" y="6" width="92" height="32">
+        <Condition>
+          <Expressions>
+            <Expression name="icon">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+          </Expressions>
+          <Compare expression="icon">
+            <Group name="withIcon" x="0" y="0" width="100" height="56">
+              <PartImage x="38" y="0" width="24" height="24" tintColor="[CONFIGURATION.tone.4]">
+                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+              </PartImage>
+              <PartText x="0" y="24" width="100" height="32">
+                <Text align="CENTER" ellipsis="FALSE">
+                  <Font family="marcellus_regular" size="25" color="[CONFIGURATION.tone.4]">
+                    <Template>
+                      %s<Parameter expression="[COMPLICATION.TEXT]"/>
+                    </Template>
+                  </Font>
+                </Text>
+              </PartText>
+            </Group>
+          </Compare>
+          <Default>
+            <PartText x="0" y="0" width="100" height="56">
               <Text align="CENTER" ellipsis="FALSE">
-                <Font family="marcellus_regular" size="24" color="#ffe8edf3">
+                <Font family="marcellus_regular" size="25" color="[CONFIGURATION.tone.4]">
                   <Template>
                     %s<Parameter expression="[COMPLICATION.TEXT]"/>
                   </Template>
                 </Font>
               </Text>
             </PartText>
-          </ListOption>
-          <ListOption id="1">
-            <PartText x="0" y="6" width="92" height="32">
-              <Text align="CENTER" ellipsis="FALSE">
-                <Font family="marcellus_regular" size="24" color="#fff0e6cf">
-                  <Template>
-                    %s<Parameter expression="[COMPLICATION.TEXT]"/>
-                  </Template>
-                </Font>
-              </Text>
-            </PartText>
-          </ListOption>
-          <ListOption id="2">
-            <PartText x="0" y="6" width="92" height="32">
-              <Text align="CENTER" ellipsis="FALSE">
-                <Font family="marcellus_regular" size="24" color="#fff6ddd2">
-                  <Template>
-                    %s<Parameter expression="[COMPLICATION.TEXT]"/>
-                  </Template>
-                </Font>
-              </Text>
-            </PartText>
-          </ListOption>
-          <ListOption id="3">
-            <PartText x="0" y="6" width="92" height="32">
-              <Text align="CENTER" ellipsis="FALSE">
-                <Font family="marcellus_regular" size="24" color="#ffe8e8ea">
-                  <Template>
-                    %s<Parameter expression="[COMPLICATION.TEXT]"/>
-                  </Template>
-                </Font>
-              </Text>
-            </PartText>
-          </ListOption>
-          <ListOption id="4">
-            <PartText x="0" y="6" width="92" height="32">
-              <Text align="CENTER" ellipsis="FALSE">
-                <Font family="marcellus_regular" size="24" color="#ff2a1d0c">
-                  <Template>
-                    %s<Parameter expression="[COMPLICATION.TEXT]"/>
-                  </Template>
-                </Font>
-              </Text>
-            </PartText>
-          </ListOption>
-        </ListConfiguration>
+          </Default>
+        </Condition>
       </Complication>
     </ComplicationSlot>
     <Group name="mark0" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.0" interpolation="EASE_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="227" y="25" width="29" height="48">
-              <Image resource="mark_0"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="227" y="25" width="29" height="48">
-              <Image resource="mark_0"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="227" y="25" width="29" height="48">
-              <Image resource="mark_0"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="227" y="25" width="29" height="48">
-              <Image resource="mark_0"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="227" y="25" width="29" height="48">
-              <Image resource="mark_0"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="227" y="25" width="29" height="48" tintColor="[CONFIGURATION.tone.2]">
+        <Image resource="mark_0"/>
+      </PartImage>
     </Group>
     <Group name="mark1" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.05" interpolation="EASE_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="322" y="52" width="33" height="45">
-              <Image resource="mark_1"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="322" y="52" width="33" height="45">
-              <Image resource="mark_1"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="322" y="52" width="33" height="45">
-              <Image resource="mark_1"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="322" y="52" width="33" height="45">
-              <Image resource="mark_1"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="322" y="52" width="33" height="45">
-              <Image resource="mark_1"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="322" y="52" width="33" height="45" tintColor="[CONFIGURATION.tone.2]">
+        <Image resource="mark_1"/>
+      </PartImage>
     </Group>
     <Group name="mark2" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.1" interpolation="EASE_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="387" y="129" width="44" height="34">
-              <Image resource="mark_2"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="387" y="129" width="44" height="34">
-              <Image resource="mark_2"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="387" y="129" width="44" height="34">
-              <Image resource="mark_2"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="387" y="129" width="44" height="34">
-              <Image resource="mark_2"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="387" y="129" width="44" height="34">
-              <Image resource="mark_2"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="387" y="129" width="44" height="34" tintColor="[CONFIGURATION.tone.2]">
+        <Image resource="mark_2"/>
+      </PartImage>
     </Group>
     <Group name="mark3" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.15" interpolation="EASE_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="412" y="234" width="47" height="18">
-              <Image resource="mark_3"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="412" y="234" width="47" height="18">
-              <Image resource="mark_3"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="412" y="234" width="47" height="18">
-              <Image resource="mark_3"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="412" y="234" width="47" height="18">
-              <Image resource="mark_3"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="412" y="234" width="47" height="18">
-              <Image resource="mark_3"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="412" y="234" width="47" height="18" tintColor="[CONFIGURATION.tone.2]">
+        <Image resource="mark_3"/>
+      </PartImage>
     </Group>
     <Group name="mark4" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.2" interpolation="EASE_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="387" y="323" width="44" height="34">
-              <Image resource="mark_4"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="387" y="323" width="44" height="34">
-              <Image resource="mark_4"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="387" y="323" width="44" height="34">
-              <Image resource="mark_4"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="387" y="323" width="44" height="34">
-              <Image resource="mark_4"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="387" y="323" width="44" height="34">
-              <Image resource="mark_4"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="387" y="323" width="44" height="34" tintColor="[CONFIGURATION.tone.2]">
+        <Image resource="mark_4"/>
+      </PartImage>
     </Group>
     <Group name="mark5" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.25" interpolation="EASE_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="322" y="388" width="33" height="45">
-              <Image resource="mark_5"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="322" y="388" width="33" height="45">
-              <Image resource="mark_5"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="322" y="388" width="33" height="45">
-              <Image resource="mark_5"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="322" y="388" width="33" height="45">
-              <Image resource="mark_5"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="322" y="388" width="33" height="45">
-              <Image resource="mark_5"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="322" y="388" width="33" height="45" tintColor="[CONFIGURATION.tone.2]">
+        <Image resource="mark_5"/>
+      </PartImage>
     </Group>
     <Group name="mark6" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.3" interpolation="EASE_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="233" y="413" width="17" height="48">
-              <Image resource="mark_6"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="233" y="413" width="17" height="48">
-              <Image resource="mark_6"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="233" y="413" width="17" height="48">
-              <Image resource="mark_6"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="233" y="413" width="17" height="48">
-              <Image resource="mark_6"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="233" y="413" width="17" height="48">
-              <Image resource="mark_6"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="233" y="413" width="17" height="48" tintColor="[CONFIGURATION.tone.2]">
+        <Image resource="mark_6"/>
+      </PartImage>
     </Group>
     <Group name="mark7" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.35" interpolation="EASE_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="128" y="388" width="33" height="45">
-              <Image resource="mark_7"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="128" y="388" width="33" height="45">
-              <Image resource="mark_7"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="128" y="388" width="33" height="45">
-              <Image resource="mark_7"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="128" y="388" width="33" height="45">
-              <Image resource="mark_7"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="128" y="388" width="33" height="45">
-              <Image resource="mark_7"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="128" y="388" width="33" height="45" tintColor="[CONFIGURATION.tone.2]">
+        <Image resource="mark_7"/>
+      </PartImage>
     </Group>
     <Group name="mark8" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.4" interpolation="EASE_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="52" y="323" width="44" height="34">
-              <Image resource="mark_8"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="52" y="323" width="44" height="34">
-              <Image resource="mark_8"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="52" y="323" width="44" height="34">
-              <Image resource="mark_8"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="52" y="323" width="44" height="34">
-              <Image resource="mark_8"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="52" y="323" width="44" height="34">
-              <Image resource="mark_8"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="52" y="323" width="44" height="34" tintColor="[CONFIGURATION.tone.2]">
+        <Image resource="mark_8"/>
+      </PartImage>
     </Group>
     <Group name="mark9" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.45" interpolation="EASE_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="24" y="234" width="47" height="18">
-              <Image resource="mark_9"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="24" y="234" width="47" height="18">
-              <Image resource="mark_9"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="24" y="234" width="47" height="18">
-              <Image resource="mark_9"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="24" y="234" width="47" height="18">
-              <Image resource="mark_9"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="24" y="234" width="47" height="18">
-              <Image resource="mark_9"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="24" y="234" width="47" height="18" tintColor="[CONFIGURATION.tone.2]">
+        <Image resource="mark_9"/>
+      </PartImage>
     </Group>
     <Group name="mark10" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.5" interpolation="EASE_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="52" y="129" width="44" height="34">
-              <Image resource="mark_10"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="52" y="129" width="44" height="34">
-              <Image resource="mark_10"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="52" y="129" width="44" height="34">
-              <Image resource="mark_10"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="52" y="129" width="44" height="34">
-              <Image resource="mark_10"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="52" y="129" width="44" height="34">
-              <Image resource="mark_10"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="52" y="129" width="44" height="34" tintColor="[CONFIGURATION.tone.2]">
+        <Image resource="mark_10"/>
+      </PartImage>
     </Group>
     <Group name="mark11" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.55" interpolation="EASE_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="128" y="52" width="33" height="45">
-              <Image resource="mark_11"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="128" y="52" width="33" height="45">
-              <Image resource="mark_11"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="128" y="52" width="33" height="45">
-              <Image resource="mark_11"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="128" y="52" width="33" height="45">
-              <Image resource="mark_11"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="128" y="52" width="33" height="45">
-              <Image resource="mark_11"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="128" y="52" width="33" height="45" tintColor="[CONFIGURATION.tone.2]">
+        <Image resource="mark_11"/>
+      </PartImage>
     </Group>
     <Group name="marksAod" x="0" y="0" width="480" height="480" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="120" duration="0.6" startOffset="0.3"/>
@@ -736,185 +289,54 @@
         </PartImage>
       </Group>
     </Group>
-    <Group name="hands" x="0" y="0" width="480" height="480">
+    <Group name="hands" x="0" y="0" width="480" height="480" tintColor="[CONFIGURATION.tone.3]">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" startOffset="0.0" interpolation="EASE_IN_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <Group name="hour" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[HOUR_0_11_MINUTE] * 30"/>
-              <PartImage x="229" y="114" width="22" height="156">
-                <Image resource="hour_base"/>
-              </PartImage>
-              <PartImage x="229" y="114" width="12" height="156">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([HOUR_0_11_MINUTE] * 30 + -54 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="hour_left"/>
-              </PartImage>
-              <PartImage x="240" y="114" width="11" height="156">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([HOUR_0_11_MINUTE] * 30 + 126 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="hour_right"/>
-              </PartImage>
-            </Group>
-            <Group name="minute" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[MINUTE_SECOND] * 6"/>
-              <PartImage x="232" y="43" width="17" height="233">
-                <Image resource="minute_base"/>
-              </PartImage>
-              <PartImage x="232" y="44" width="9" height="232">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([MINUTE_SECOND] * 6 + -54 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="minute_left"/>
-              </PartImage>
-              <PartImage x="240" y="43" width="9" height="233">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([MINUTE_SECOND] * 6 + 126 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="minute_right"/>
-              </PartImage>
-            </Group>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <Group name="hour" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[HOUR_0_11_MINUTE] * 30"/>
-              <PartImage x="229" y="114" width="22" height="156">
-                <Image resource="hour_base"/>
-              </PartImage>
-              <PartImage x="229" y="114" width="12" height="156">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([HOUR_0_11_MINUTE] * 30 + -54 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="hour_left"/>
-              </PartImage>
-              <PartImage x="240" y="114" width="11" height="156">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([HOUR_0_11_MINUTE] * 30 + 126 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="hour_right"/>
-              </PartImage>
-            </Group>
-            <Group name="minute" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[MINUTE_SECOND] * 6"/>
-              <PartImage x="232" y="43" width="17" height="233">
-                <Image resource="minute_base"/>
-              </PartImage>
-              <PartImage x="232" y="44" width="9" height="232">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([MINUTE_SECOND] * 6 + -54 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="minute_left"/>
-              </PartImage>
-              <PartImage x="240" y="43" width="9" height="233">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([MINUTE_SECOND] * 6 + 126 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="minute_right"/>
-              </PartImage>
-            </Group>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <Group name="hour" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[HOUR_0_11_MINUTE] * 30"/>
-              <PartImage x="229" y="114" width="22" height="156">
-                <Image resource="hour_base"/>
-              </PartImage>
-              <PartImage x="229" y="114" width="12" height="156">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([HOUR_0_11_MINUTE] * 30 + -54 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="hour_left"/>
-              </PartImage>
-              <PartImage x="240" y="114" width="11" height="156">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([HOUR_0_11_MINUTE] * 30 + 126 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="hour_right"/>
-              </PartImage>
-            </Group>
-            <Group name="minute" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[MINUTE_SECOND] * 6"/>
-              <PartImage x="232" y="43" width="17" height="233">
-                <Image resource="minute_base"/>
-              </PartImage>
-              <PartImage x="232" y="44" width="9" height="232">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([MINUTE_SECOND] * 6 + -54 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="minute_left"/>
-              </PartImage>
-              <PartImage x="240" y="43" width="9" height="233">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([MINUTE_SECOND] * 6 + 126 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="minute_right"/>
-              </PartImage>
-            </Group>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <Group name="hour" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[HOUR_0_11_MINUTE] * 30"/>
-              <PartImage x="229" y="114" width="22" height="156">
-                <Image resource="hour_base"/>
-              </PartImage>
-              <PartImage x="229" y="114" width="12" height="156">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([HOUR_0_11_MINUTE] * 30 + -54 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="hour_left"/>
-              </PartImage>
-              <PartImage x="240" y="114" width="11" height="156">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([HOUR_0_11_MINUTE] * 30 + 126 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="hour_right"/>
-              </PartImage>
-            </Group>
-            <Group name="minute" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[MINUTE_SECOND] * 6"/>
-              <PartImage x="232" y="43" width="17" height="233">
-                <Image resource="minute_base"/>
-              </PartImage>
-              <PartImage x="232" y="44" width="9" height="232">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([MINUTE_SECOND] * 6 + -54 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="minute_left"/>
-              </PartImage>
-              <PartImage x="240" y="43" width="9" height="233">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([MINUTE_SECOND] * 6 + 126 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="minute_right"/>
-              </PartImage>
-            </Group>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <Group name="hour" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[HOUR_0_11_MINUTE] * 30"/>
-              <PartImage x="229" y="114" width="22" height="156">
-                <Image resource="hour_base"/>
-              </PartImage>
-              <PartImage x="229" y="114" width="12" height="156">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([HOUR_0_11_MINUTE] * 30 + -54 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="hour_left"/>
-              </PartImage>
-              <PartImage x="240" y="114" width="11" height="156">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([HOUR_0_11_MINUTE] * 30 + 126 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="hour_right"/>
-              </PartImage>
-            </Group>
-            <Group name="minute" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[MINUTE_SECOND] * 6"/>
-              <PartImage x="232" y="43" width="17" height="233">
-                <Image resource="minute_base"/>
-              </PartImage>
-              <PartImage x="232" y="44" width="9" height="232">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([MINUTE_SECOND] * 6 + -54 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="minute_left"/>
-              </PartImage>
-              <PartImage x="240" y="43" width="9" height="233">
-                <Transform target="alpha" value="clamp(127 + 150 * cos(rad([MINUTE_SECOND] * 6 + 126 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="minute_right"/>
-              </PartImage>
-            </Group>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <Group name="hour" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+        <Transform target="angle" value="[HOUR_0_11_MINUTE] * 30"/>
+        <PartImage x="229" y="114" width="22" height="156">
+          <Image resource="hour_base"/>
+        </PartImage>
+        <PartImage x="229" y="114" width="12" height="156">
+          <Transform target="alpha" value="clamp(127 + 150 * cos(rad([HOUR_0_11_MINUTE] * 30 + -54 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
+          <Image resource="hour_left"/>
+        </PartImage>
+        <PartImage x="240" y="114" width="11" height="156">
+          <Transform target="alpha" value="clamp(127 + 150 * cos(rad([HOUR_0_11_MINUTE] * 30 + 126 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
+          <Image resource="hour_right"/>
+        </PartImage>
+      </Group>
+      <Group name="minute" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+        <Transform target="angle" value="[MINUTE_SECOND] * 6"/>
+        <PartImage x="232" y="43" width="17" height="233">
+          <Image resource="minute_base"/>
+        </PartImage>
+        <PartImage x="232" y="44" width="9" height="232">
+          <Transform target="alpha" value="clamp(127 + 150 * cos(rad([MINUTE_SECOND] * 6 + -54 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
+          <Image resource="minute_left"/>
+        </PartImage>
+        <PartImage x="240" y="43" width="9" height="233">
+          <Transform target="alpha" value="clamp(127 + 150 * cos(rad([MINUTE_SECOND] * 6 + 126 + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
+          <Image resource="minute_right"/>
+        </PartImage>
+      </Group>
     </Group>
     <Group name="handsAod" x="0" y="0" width="480" height="480" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="235" duration="0.8"/>
       <Group name="hourAod" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
         <Transform target="angle" value="[HOUR_0_11_MINUTE] * 30"/>
-        <PartImage x="229" y="114" width="22" height="156">
+        <PartImage x="228" y="113" width="24" height="158">
           <Image resource="hour_aod"/>
         </PartImage>
       </Group>
       <Group name="minuteAod" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
         <Transform target="angle" value="[MINUTE_SECOND] * 6"/>
-        <PartImage x="232" y="43" width="17" height="233">
+        <PartImage x="231" y="42" width="18" height="235">
           <Image resource="minute_aod"/>
         </PartImage>
       </Group>
+      <PartImage x="234" y="234" width="12" height="12">
+        <Image resource="cap_aod"/>
+      </PartImage>
     </Group>
     <Group name="seconds" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.0" interpolation="EASE_IN_OUT"/>
@@ -926,96 +348,20 @@
                 <Sweep frequency="SYNC_TO_DEVICE"/>
               </SecondHand>
             </AnalogClock>
-            <ListConfiguration id="dial">
-              <ListOption id="0">
-                <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-                  <AnalogClock x="0" y="0" width="480" height="480">
-                    <SecondHand resource="second" x="234" y="31" width="12" height="264" pivotX="0.5" pivotY="0.7917">
-                      <Sweep frequency="SYNC_TO_DEVICE"/>
-                    </SecondHand>
-                  </AnalogClock>
-                </Group>
-              </ListOption>
-              <ListOption id="1">
-                <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-                  <AnalogClock x="0" y="0" width="480" height="480">
-                    <SecondHand resource="second" x="234" y="31" width="12" height="264" pivotX="0.5" pivotY="0.7917">
-                      <Sweep frequency="SYNC_TO_DEVICE"/>
-                    </SecondHand>
-                  </AnalogClock>
-                </Group>
-              </ListOption>
-              <ListOption id="2">
-                <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-                  <AnalogClock x="0" y="0" width="480" height="480">
-                    <SecondHand resource="second" x="234" y="31" width="12" height="264" pivotX="0.5" pivotY="0.7917">
-                      <Sweep frequency="SYNC_TO_DEVICE"/>
-                    </SecondHand>
-                  </AnalogClock>
-                </Group>
-              </ListOption>
-              <ListOption id="3">
-                <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-                  <AnalogClock x="0" y="0" width="480" height="480">
-                    <SecondHand resource="second" x="234" y="31" width="12" height="264" pivotX="0.5" pivotY="0.7917">
-                      <Sweep frequency="SYNC_TO_DEVICE"/>
-                    </SecondHand>
-                  </AnalogClock>
-                </Group>
-              </ListOption>
-              <ListOption id="4">
-                <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-                  <AnalogClock x="0" y="0" width="480" height="480">
-                    <SecondHand resource="second" x="234" y="31" width="12" height="264" pivotX="0.5" pivotY="0.7917">
-                      <Sweep frequency="SYNC_TO_DEVICE"/>
-                    </SecondHand>
-                  </AnalogClock>
-                </Group>
-              </ListOption>
-            </ListConfiguration>
+            <AnalogClock x="0" y="0" width="480" height="480">
+              <SecondHand resource="second" x="234" y="31" width="12" height="264" pivotX="0.5" pivotY="0.7917" tintColor="[CONFIGURATION.tone.3]">
+                <Sweep frequency="SYNC_TO_DEVICE"/>
+              </SecondHand>
+            </AnalogClock>
           </Group>
         </BooleanOption>
       </BooleanConfiguration>
     </Group>
     <Group name="capG" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" startOffset="0.0" interpolation="EASE_IN_OUT"/>
-      <ListConfiguration id="dial">
-        <ListOption id="0">
-          <Group name="tint0" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="231" y="231" width="20" height="21">
-              <Image resource="cap"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="1">
-          <Group name="tint1" x="0" y="0" width="480" height="480" tintColor="#fffff0d6">
-            <PartImage x="231" y="231" width="20" height="21">
-              <Image resource="cap"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="2">
-          <Group name="tint2" x="0" y="0" width="480" height="480" tintColor="#ffffd9c8">
-            <PartImage x="231" y="231" width="20" height="21">
-              <Image resource="cap"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="3">
-          <Group name="tint3" x="0" y="0" width="480" height="480" tintColor="#ffffffff">
-            <PartImage x="231" y="231" width="20" height="21">
-              <Image resource="cap"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-        <ListOption id="4">
-          <Group name="tint4" x="0" y="0" width="480" height="480" tintColor="#ffffe0ac">
-            <PartImage x="231" y="231" width="20" height="21">
-              <Image resource="cap"/>
-            </PartImage>
-          </Group>
-        </ListOption>
-      </ListConfiguration>
+      <PartImage x="231" y="231" width="20" height="21" tintColor="[CONFIGURATION.tone.3]">
+        <Image resource="cap"/>
+      </PartImage>
     </Group>
   </Scene>
 </WatchFace>
