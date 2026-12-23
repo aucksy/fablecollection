@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Poise</string>
+    <string name="cfg_room">Room</string>
+    <string name="room_0">Gallery</string>
+    <string name="room_1">Night Room</string>
+    <string name="room_2">Blue Room</string>
+    <string name="room_3">Desert</string>
+    <string name="room_4">Garden</string>
+    <string name="room_5">Rose</string>
+    <string name="cfg_seconds">Seconds seed</string>
+    <string name="slot_1">Hanging disc</string>
+</resources>

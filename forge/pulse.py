@@ -148,7 +148,7 @@ def gauge(sid, title, left, own, words, pic):
         tag('Complication', a(type='EMPTY'), track, prog(own), lab(*words), icon(pic['res'])),
         tag('Complication', a(type='RANGED_VALUE'), track, prog(val), lab('%s', '[COMPLICATION.TEXT]'), icon('[COMPLICATION.MONOCHROMATIC_IMAGE]')),
         tag('Complication', a(type='SHORT_TEXT'), track, lab('%s', '[COMPLICATION.TEXT]'), icon('[COMPLICATION.MONOCHROMATIC_IMAGE]')),
-    ], ambient('alpha', 0), bounds=f'<BoundingArc centerX="240" centerY="240" width="450" height="450" thickness="34" startAngle="{192 if left else 44}" endAngle="{316 if left else 168}"/>', isCustomizable='TRUE')
+    ], ambient('alpha', 0), bounds=f'<BoundingArc centerX="240" centerY="240" width="480" height="480" thickness="60" startAngle="{192 if left else 44}" endAngle="{316 if left else 168}"/>', isCustomizable='TRUE')
 
 
 TIME = template('%d:%s', '[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]', '[MINUTE_Z]')
@@ -161,6 +161,6 @@ scene = [
           text(160, 138, 160, 26, tag('Upper', '', template('%s %d', '[DAY_OF_WEEK_S]', '[DAY]')), SMALL, 19, '#ffffffff', spacing=0.10),
           image(heart['res'], 206, 311, heart['w'], heart['h'], transform('alpha', f'clamp(150 + 105 * {BEAT}, 0, 255)'), tintColor='#ffffffff'),
           text(230, 305, 60, 28, template('%s', '[HEART_RATE] &gt; 30 ? [HEART_RATE] : &quot;--&quot;'), SMALL, 21, '#ffffffff', align='START')),
-    group('time', sprite(shade, ambient('alpha', 0)), text(80, 180, 320, 120, TIME, NUM, 104, '#ffffffff', spacing=-0.03)),
+    group('time', sprite(shade, ambient('alpha', 0)), text(80, 180, 320, 120, TIME, NUM, 100, '#ffffffff')),
 ]
 f.write('\n'.join(scene), look=0)

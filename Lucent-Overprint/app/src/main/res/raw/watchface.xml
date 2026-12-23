@@ -20,692 +20,545 @@
     <BooleanConfiguration id="dots" displayName="@string/cfg_dots" defaultValue="TRUE"/>
   </UserConfigurations>
   <Scene backgroundColor="#ff000000">
-    <Condition>
-      <Expressions>
-        <Expression name="isDay">([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))</Expression>
-      </Expressions>
-      <Compare expression="isDay">
-        <PartImage x="0" y="0" width="480" height="480">
-          <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0"/>
-          <Image resource="paper"/>
-        </PartImage>
-        <Condition>
-          <Expressions>
-            <Expression name="dots">[CONFIGURATION.dots]</Expression>
-          </Expressions>
-          <Compare expression="dots">
-            <PartImage x="152" y="40" width="174" height="173" tintColor="[CONFIGURATION.inks.2]" blendMode="MULTIPLY">
-              <Transform target="x" value="152 + 112 * sin(rad([SECOND_MILLISECOND] * 6))"/>
-              <Transform target="y" value="152 - 112 * cos(rad([SECOND_MILLISECOND] * 6))"/>
-              <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3"/>
-              <Image resource="dots"/>
-            </PartImage>
-          </Compare>
-        </Condition>
-        <Group name="hourPlate" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
-          <Transform target="y" value="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
-          <Condition>
-            <Expressions>
-              <Expression name="is0">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 0</Expression>
-              <Expression name="is1">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 1</Expression>
-              <Expression name="is2">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 2</Expression>
-              <Expression name="is3">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 3</Expression>
-              <Expression name="is4">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 4</Expression>
-              <Expression name="is5">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 5</Expression>
-              <Expression name="is6">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 6</Expression>
-              <Expression name="is7">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 7</Expression>
-              <Expression name="is8">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 8</Expression>
-              <Expression name="is9">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 9</Expression>
-            </Expressions>
-            <Compare expression="is0">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_0"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is1">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_1"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is2">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_2"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is3">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_3"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is4">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_4"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is5">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_5"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is6">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_6"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is7">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_7"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is8">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_8"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is9">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_9"/>
-              </PartImage>
-            </Compare>
-          </Condition>
-          <Condition>
-            <Expressions>
-              <Expression name="is0">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 0</Expression>
-              <Expression name="is1">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 1</Expression>
-              <Expression name="is2">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 2</Expression>
-              <Expression name="is3">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 3</Expression>
-              <Expression name="is4">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 4</Expression>
-              <Expression name="is5">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 5</Expression>
-              <Expression name="is6">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 6</Expression>
-              <Expression name="is7">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 7</Expression>
-              <Expression name="is8">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 8</Expression>
-              <Expression name="is9">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 9</Expression>
-            </Expressions>
-            <Compare expression="is0">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_0"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is1">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_1"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is2">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_2"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is3">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_3"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is4">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_4"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is5">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_5"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is6">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_6"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is7">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_7"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is8">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_8"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is9">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_9"/>
-              </PartImage>
-            </Compare>
-          </Condition>
-        </Group>
-        <Group name="minutePlate" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
-          <Transform target="y" value="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
-          <Condition>
-            <Expressions>
-              <Expression name="is0">floor([MINUTE] / 10) == 0</Expression>
-              <Expression name="is1">floor([MINUTE] / 10) == 1</Expression>
-              <Expression name="is2">floor([MINUTE] / 10) == 2</Expression>
-              <Expression name="is3">floor([MINUTE] / 10) == 3</Expression>
-              <Expression name="is4">floor([MINUTE] / 10) == 4</Expression>
-              <Expression name="is5">floor([MINUTE] / 10) == 5</Expression>
-              <Expression name="is6">floor([MINUTE] / 10) == 6</Expression>
-              <Expression name="is7">floor([MINUTE] / 10) == 7</Expression>
-              <Expression name="is8">floor([MINUTE] / 10) == 8</Expression>
-              <Expression name="is9">floor([MINUTE] / 10) == 9</Expression>
-            </Expressions>
-            <Compare expression="is0">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_0"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is1">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_1"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is2">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_2"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is3">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_3"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is4">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_4"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is5">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_5"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is6">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_6"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is7">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_7"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is8">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_8"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is9">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_9"/>
-              </PartImage>
-            </Compare>
-          </Condition>
-          <Condition>
-            <Expressions>
-              <Expression name="is0">[MINUTE] % 10 == 0</Expression>
-              <Expression name="is1">[MINUTE] % 10 == 1</Expression>
-              <Expression name="is2">[MINUTE] % 10 == 2</Expression>
-              <Expression name="is3">[MINUTE] % 10 == 3</Expression>
-              <Expression name="is4">[MINUTE] % 10 == 4</Expression>
-              <Expression name="is5">[MINUTE] % 10 == 5</Expression>
-              <Expression name="is6">[MINUTE] % 10 == 6</Expression>
-              <Expression name="is7">[MINUTE] % 10 == 7</Expression>
-              <Expression name="is8">[MINUTE] % 10 == 8</Expression>
-              <Expression name="is9">[MINUTE] % 10 == 9</Expression>
-            </Expressions>
-            <Compare expression="is0">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_0"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is1">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_1"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is2">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_2"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is3">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_3"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is4">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_4"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is5">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_5"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is6">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_6"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is7">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_7"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is8">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_8"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is9">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_9"/>
-              </PartImage>
-            </Compare>
-          </Condition>
-        </Group>
-        <PartImage x="10" y="230" width="21" height="21" tintColor="[CONFIGURATION.inks.3]">
-          <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0"/>
-          <Image resource="register"/>
-        </PartImage>
-        <PartImage x="458" y="217" width="15" height="14" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
-          <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0"/>
-          <Image resource="swatch_0"/>
-        </PartImage>
-        <PartImage x="459" y="233" width="14" height="14" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
-          <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0"/>
-          <Image resource="swatch_1"/>
-        </PartImage>
-        <PartImage x="458" y="250" width="15" height="14" tintColor="[CONFIGURATION.inks.2]" blendMode="MULTIPLY">
-          <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0"/>
-          <Image resource="swatch_2"/>
-        </PartImage>
-      </Compare>
-      <Default>
-        <PartImage x="0" y="0" width="480" height="480">
-          <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0"/>
-          <Image resource="paper_night"/>
-        </PartImage>
-        <Condition>
-          <Expressions>
-            <Expression name="dots">[CONFIGURATION.dots]</Expression>
-          </Expressions>
-          <Compare expression="dots">
-            <PartImage x="152" y="40" width="174" height="173" tintColor="[CONFIGURATION.inks.2]" blendMode="SCREEN">
-              <Transform target="x" value="152 + 112 * sin(rad([SECOND_MILLISECOND] * 6))"/>
-              <Transform target="y" value="152 - 112 * cos(rad([SECOND_MILLISECOND] * 6))"/>
-              <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3"/>
-              <Image resource="dots"/>
-            </PartImage>
-          </Compare>
-        </Condition>
-        <Group name="hourPlate" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
-          <Transform target="y" value="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
-          <Condition>
-            <Expressions>
-              <Expression name="is0">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 0</Expression>
-              <Expression name="is1">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 1</Expression>
-              <Expression name="is2">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 2</Expression>
-              <Expression name="is3">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 3</Expression>
-              <Expression name="is4">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 4</Expression>
-              <Expression name="is5">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 5</Expression>
-              <Expression name="is6">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 6</Expression>
-              <Expression name="is7">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 7</Expression>
-              <Expression name="is8">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 8</Expression>
-              <Expression name="is9">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 9</Expression>
-            </Expressions>
-            <Compare expression="is0">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_0"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is1">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_1"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is2">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_2"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is3">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_3"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is4">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_4"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is5">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_5"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is6">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_6"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is7">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_7"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is8">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_8"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is9">
-              <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_9"/>
-              </PartImage>
-            </Compare>
-          </Condition>
-          <Condition>
-            <Expressions>
-              <Expression name="is0">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 0</Expression>
-              <Expression name="is1">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 1</Expression>
-              <Expression name="is2">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 2</Expression>
-              <Expression name="is3">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 3</Expression>
-              <Expression name="is4">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 4</Expression>
-              <Expression name="is5">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 5</Expression>
-              <Expression name="is6">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 6</Expression>
-              <Expression name="is7">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 7</Expression>
-              <Expression name="is8">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 8</Expression>
-              <Expression name="is9">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 9</Expression>
-            </Expressions>
-            <Compare expression="is0">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_0"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is1">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_1"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is2">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_2"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is3">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_3"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is4">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_4"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is5">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_5"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is6">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_6"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is7">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_7"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is8">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_8"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is9">
-              <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.5"/>
-                <Image resource="plate_9"/>
-              </PartImage>
-            </Compare>
-          </Condition>
-        </Group>
-        <Group name="minutePlate" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
-          <Transform target="y" value="clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
-          <Condition>
-            <Expressions>
-              <Expression name="is0">floor([MINUTE] / 10) == 0</Expression>
-              <Expression name="is1">floor([MINUTE] / 10) == 1</Expression>
-              <Expression name="is2">floor([MINUTE] / 10) == 2</Expression>
-              <Expression name="is3">floor([MINUTE] / 10) == 3</Expression>
-              <Expression name="is4">floor([MINUTE] / 10) == 4</Expression>
-              <Expression name="is5">floor([MINUTE] / 10) == 5</Expression>
-              <Expression name="is6">floor([MINUTE] / 10) == 6</Expression>
-              <Expression name="is7">floor([MINUTE] / 10) == 7</Expression>
-              <Expression name="is8">floor([MINUTE] / 10) == 8</Expression>
-              <Expression name="is9">floor([MINUTE] / 10) == 9</Expression>
-            </Expressions>
-            <Compare expression="is0">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_0"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is1">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_1"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is2">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_2"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is3">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_3"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is4">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_4"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is5">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_5"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is6">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_6"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is7">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_7"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is8">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_8"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is9">
-              <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_9"/>
-              </PartImage>
-            </Compare>
-          </Condition>
-          <Condition>
-            <Expressions>
-              <Expression name="is0">[MINUTE] % 10 == 0</Expression>
-              <Expression name="is1">[MINUTE] % 10 == 1</Expression>
-              <Expression name="is2">[MINUTE] % 10 == 2</Expression>
-              <Expression name="is3">[MINUTE] % 10 == 3</Expression>
-              <Expression name="is4">[MINUTE] % 10 == 4</Expression>
-              <Expression name="is5">[MINUTE] % 10 == 5</Expression>
-              <Expression name="is6">[MINUTE] % 10 == 6</Expression>
-              <Expression name="is7">[MINUTE] % 10 == 7</Expression>
-              <Expression name="is8">[MINUTE] % 10 == 8</Expression>
-              <Expression name="is9">[MINUTE] % 10 == 9</Expression>
-            </Expressions>
-            <Compare expression="is0">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_0"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is1">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_1"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is2">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_2"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is3">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_3"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is4">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_4"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is5">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_5"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is6">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_6"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is7">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_7"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is8">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_8"/>
-              </PartImage>
-            </Compare>
-            <Compare expression="is9">
-              <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.7"/>
-                <Image resource="plate_9"/>
-              </PartImage>
-            </Compare>
-          </Condition>
-        </Group>
-        <PartImage x="10" y="230" width="21" height="21" tintColor="[CONFIGURATION.inks.4]">
-          <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0"/>
-          <Image resource="register"/>
-        </PartImage>
-        <PartImage x="458" y="217" width="15" height="14" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
-          <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0"/>
-          <Image resource="swatch_0"/>
-        </PartImage>
-        <PartImage x="459" y="233" width="14" height="14" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
-          <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0"/>
-          <Image resource="swatch_1"/>
-        </PartImage>
-        <PartImage x="458" y="250" width="15" height="14" tintColor="[CONFIGURATION.inks.2]" blendMode="SCREEN">
-          <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0"/>
-          <Image resource="swatch_2"/>
-        </PartImage>
-      </Default>
-    </Condition>
+    <PartImage x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Image resource="paper"/>
+    </PartImage>
+    <PartImage x="152" y="40" width="174" height="173" tintColor="[CONFIGURATION.inks.2]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [CONFIGURATION.dots]) ? 255 : 0"/>
+      <Transform target="x" value="152 + 112 * sin(rad([SECOND_MILLISECOND] * 6))"/>
+      <Transform target="y" value="152 - 112 * cos(rad([SECOND_MILLISECOND] * 6))"/>
+      <Image resource="dots"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 0) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_0"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 1) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_1"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 2) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_2"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 3) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_3"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 4) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_4"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 5) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_5"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 6) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_6"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 7) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_7"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 8) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_8"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 9) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_9"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 0) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_0"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 1) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_1"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 2) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_2"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 3) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_3"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 4) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_4"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 5) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_5"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 6) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_6"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 7) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_7"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 8) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_8"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 9) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_9"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 0) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_0"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 1) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_1"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 2) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_2"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 3) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_3"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 4) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_4"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 5) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_5"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 6) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_6"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 7) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_7"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 8) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_8"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 9) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_9"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 0) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_0"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 1) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_1"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 2) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_2"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 3) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_3"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 4) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_4"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 5) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_5"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 6) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_6"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 7) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_7"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 8) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_8"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="MULTIPLY">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 9) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_9"/>
+    </PartImage>
+    <PartImage x="10" y="230" width="21" height="21" tintColor="[CONFIGURATION.inks.3]">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Image resource="register"/>
+    </PartImage>
+    <PartImage x="458" y="217" width="15" height="14" tintColor="[CONFIGURATION.inks.0]">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Image resource="swatch_0"/>
+    </PartImage>
+    <PartImage x="459" y="233" width="14" height="14" tintColor="[CONFIGURATION.inks.1]">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Image resource="swatch_1"/>
+    </PartImage>
+    <PartImage x="458" y="250" width="15" height="14" tintColor="[CONFIGURATION.inks.2]">
+      <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Image resource="swatch_2"/>
+    </PartImage>
+    <PartImage x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Image resource="paper_night"/>
+    </PartImage>
+    <PartImage x="152" y="40" width="174" height="173" tintColor="[CONFIGURATION.inks.2]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [CONFIGURATION.dots]) ? 255 : 0"/>
+      <Transform target="x" value="152 + 112 * sin(rad([SECOND_MILLISECOND] * 6))"/>
+      <Transform target="y" value="152 - 112 * cos(rad([SECOND_MILLISECOND] * 6))"/>
+      <Image resource="dots"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 0) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_0"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 1) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_1"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 2) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_2"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 3) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_3"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 4) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_4"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 5) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_5"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 6) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_6"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 7) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_7"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 8) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_8"/>
+    </PartImage>
+    <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 9) ? 255 : 0"/>
+      <Transform target="x" value="64 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_9"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 0) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_0"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 1) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_1"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 2) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_2"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 3) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_3"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 4) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_4"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 5) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_5"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 6) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_6"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 7) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_7"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 8) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_8"/>
+    </PartImage>
+    <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; ([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 9) ? 255 : 0"/>
+      <Transform target="x" value="216 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.13"/>
+      <Transform target="y" value="70 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.13"/>
+      <Image resource="plate_9"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 0) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_0"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 1) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_1"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 2) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_2"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 3) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_3"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 4) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_4"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 5) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_5"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 6) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_6"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 7) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_7"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 8) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_8"/>
+    </PartImage>
+    <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; floor([MINUTE] / 10) == 9) ? 255 : 0"/>
+      <Transform target="x" value="96 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_9"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 0) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_0"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 1) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_1"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 2) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_2"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 3) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_3"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 4) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_4"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 5) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_5"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 6) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_6"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 7) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_7"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 8) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_8"/>
+    </PartImage>
+    <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" blendMode="SCREEN">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [MINUTE] % 10 == 9) ? 255 : 0"/>
+      <Transform target="x" value="248 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * -0.13"/>
+      <Transform target="y" value="220 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * -0.13"/>
+      <Image resource="plate_9"/>
+    </PartImage>
+    <PartImage x="10" y="230" width="21" height="21" tintColor="[CONFIGURATION.inks.4]">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Image resource="register"/>
+    </PartImage>
+    <PartImage x="458" y="217" width="15" height="14" tintColor="[CONFIGURATION.inks.0]">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Image resource="swatch_0"/>
+    </PartImage>
+    <PartImage x="459" y="233" width="14" height="14" tintColor="[CONFIGURATION.inks.1]">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Image resource="swatch_1"/>
+    </PartImage>
+    <PartImage x="458" y="250" width="15" height="14" tintColor="[CONFIGURATION.inks.2]">
+      <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))) ? 255 : 0"/>
+      <Image resource="swatch_2"/>
+    </PartImage>
+    <PartDraw x="0" y="0" width="480" height="480" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255" duration="0.8"/>
+      <Rectangle x="0" y="0" width="480" height="480"><Fill color="#ff000000"/></Rectangle>
+    </PartDraw>
     <ComplicationSlot slotId="1" x="0" y="0" width="480" height="480" supportedTypes="SHORT_TEXT EMPTY" displayName="@string/slot_1" isCustomizable="TRUE">
       <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-      <BoundingArc centerX="240" centerY="240" width="444" height="444" thickness="34" startAngle="-50" endAngle="50"/>
+      <BoundingArc centerX="240" centerY="240" width="480" height="480" thickness="60" startAngle="-50" endAngle="50"/>
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <Complication type="EMPTY">
         <Condition>
@@ -780,7 +633,7 @@
     </ComplicationSlot>
     <ComplicationSlot slotId="2" x="0" y="0" width="480" height="480" supportedTypes="SHORT_TEXT EMPTY" displayName="@string/slot_2" isCustomizable="TRUE">
       <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-      <BoundingArc centerX="240" centerY="240" width="444" height="444" thickness="34" startAngle="130" endAngle="230"/>
+      <BoundingArc centerX="240" centerY="240" width="480" height="480" thickness="60" startAngle="130" endAngle="230"/>
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <Complication type="EMPTY">
         <Condition>
@@ -853,301 +706,285 @@
         </Condition>
       </Complication>
     </ComplicationSlot>
-    <Condition>
-      <Expressions>
-        <Expression name="is0">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 0</Expression>
-        <Expression name="is1">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 1</Expression>
-        <Expression name="is2">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 2</Expression>
-        <Expression name="is3">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 3</Expression>
-        <Expression name="is4">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 4</Expression>
-        <Expression name="is5">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 5</Expression>
-        <Expression name="is6">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 6</Expression>
-        <Expression name="is7">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 7</Expression>
-        <Expression name="is8">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 8</Expression>
-        <Expression name="is9">floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 9</Expression>
-      </Expressions>
-      <Compare expression="is0">
-        <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_0"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is1">
-        <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_1"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is2">
-        <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_2"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is3">
-        <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_3"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is4">
-        <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_4"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is5">
-        <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_5"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is6">
-        <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_6"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is7">
-        <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_7"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is8">
-        <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_8"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is9">
-        <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_9"/>
-        </PartImage>
-      </Compare>
-    </Condition>
-    <Condition>
-      <Expressions>
-        <Expression name="is0">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 0</Expression>
-        <Expression name="is1">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 1</Expression>
-        <Expression name="is2">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 2</Expression>
-        <Expression name="is3">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 3</Expression>
-        <Expression name="is4">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 4</Expression>
-        <Expression name="is5">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 5</Expression>
-        <Expression name="is6">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 6</Expression>
-        <Expression name="is7">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 7</Expression>
-        <Expression name="is8">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 8</Expression>
-        <Expression name="is9">([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 9</Expression>
-      </Expressions>
-      <Compare expression="is0">
-        <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_0"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is1">
-        <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_1"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is2">
-        <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_2"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is3">
-        <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_3"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is4">
-        <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_4"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is5">
-        <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_5"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is6">
-        <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_6"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is7">
-        <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_7"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is8">
-        <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_8"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is9">
-        <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_9"/>
-        </PartImage>
-      </Compare>
-    </Condition>
-    <Condition>
-      <Expressions>
-        <Expression name="is0">floor([MINUTE] / 10) == 0</Expression>
-        <Expression name="is1">floor([MINUTE] / 10) == 1</Expression>
-        <Expression name="is2">floor([MINUTE] / 10) == 2</Expression>
-        <Expression name="is3">floor([MINUTE] / 10) == 3</Expression>
-        <Expression name="is4">floor([MINUTE] / 10) == 4</Expression>
-        <Expression name="is5">floor([MINUTE] / 10) == 5</Expression>
-        <Expression name="is6">floor([MINUTE] / 10) == 6</Expression>
-        <Expression name="is7">floor([MINUTE] / 10) == 7</Expression>
-        <Expression name="is8">floor([MINUTE] / 10) == 8</Expression>
-        <Expression name="is9">floor([MINUTE] / 10) == 9</Expression>
-      </Expressions>
-      <Compare expression="is0">
-        <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_0"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is1">
-        <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_1"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is2">
-        <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_2"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is3">
-        <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_3"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is4">
-        <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_4"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is5">
-        <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_5"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is6">
-        <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_6"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is7">
-        <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_7"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is8">
-        <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_8"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is9">
-        <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_9"/>
-        </PartImage>
-      </Compare>
-    </Condition>
-    <Condition>
-      <Expressions>
-        <Expression name="is0">[MINUTE] % 10 == 0</Expression>
-        <Expression name="is1">[MINUTE] % 10 == 1</Expression>
-        <Expression name="is2">[MINUTE] % 10 == 2</Expression>
-        <Expression name="is3">[MINUTE] % 10 == 3</Expression>
-        <Expression name="is4">[MINUTE] % 10 == 4</Expression>
-        <Expression name="is5">[MINUTE] % 10 == 5</Expression>
-        <Expression name="is6">[MINUTE] % 10 == 6</Expression>
-        <Expression name="is7">[MINUTE] % 10 == 7</Expression>
-        <Expression name="is8">[MINUTE] % 10 == 8</Expression>
-        <Expression name="is9">[MINUTE] % 10 == 9</Expression>
-      </Expressions>
-      <Compare expression="is0">
-        <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_0"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is1">
-        <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_1"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is2">
-        <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_2"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is3">
-        <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_3"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is4">
-        <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_4"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is5">
-        <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_5"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is6">
-        <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_6"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is7">
-        <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_7"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is8">
-        <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_8"/>
-        </PartImage>
-      </Compare>
-      <Compare expression="is9">
-        <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
-          <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
-          <Image resource="line_9"/>
-        </PartImage>
-      </Compare>
-    </Condition>
+    <Group name="aod00" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 0 ? 255 : 0"/>
+      <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_0"/>
+      </PartImage>
+    </Group>
+    <Group name="aod01" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 1 ? 255 : 0"/>
+      <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_1"/>
+      </PartImage>
+    </Group>
+    <Group name="aod02" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 2 ? 255 : 0"/>
+      <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_2"/>
+      </PartImage>
+    </Group>
+    <Group name="aod03" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 3 ? 255 : 0"/>
+      <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_3"/>
+      </PartImage>
+    </Group>
+    <Group name="aod04" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 4 ? 255 : 0"/>
+      <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_4"/>
+      </PartImage>
+    </Group>
+    <Group name="aod05" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 5 ? 255 : 0"/>
+      <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_5"/>
+      </PartImage>
+    </Group>
+    <Group name="aod06" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 6 ? 255 : 0"/>
+      <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_6"/>
+      </PartImage>
+    </Group>
+    <Group name="aod07" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 7 ? 255 : 0"/>
+      <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_7"/>
+      </PartImage>
+    </Group>
+    <Group name="aod08" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 8 ? 255 : 0"/>
+      <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_8"/>
+      </PartImage>
+    </Group>
+    <Group name="aod09" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 9 ? 255 : 0"/>
+      <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_9"/>
+      </PartImage>
+    </Group>
+    <Group name="aod10" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 0 ? 255 : 0"/>
+      <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_0"/>
+      </PartImage>
+    </Group>
+    <Group name="aod11" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 1 ? 255 : 0"/>
+      <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_1"/>
+      </PartImage>
+    </Group>
+    <Group name="aod12" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 2 ? 255 : 0"/>
+      <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_2"/>
+      </PartImage>
+    </Group>
+    <Group name="aod13" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 3 ? 255 : 0"/>
+      <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_3"/>
+      </PartImage>
+    </Group>
+    <Group name="aod14" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 4 ? 255 : 0"/>
+      <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_4"/>
+      </PartImage>
+    </Group>
+    <Group name="aod15" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 5 ? 255 : 0"/>
+      <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_5"/>
+      </PartImage>
+    </Group>
+    <Group name="aod16" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 6 ? 255 : 0"/>
+      <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_6"/>
+      </PartImage>
+    </Group>
+    <Group name="aod17" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 7 ? 255 : 0"/>
+      <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_7"/>
+      </PartImage>
+    </Group>
+    <Group name="aod18" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 8 ? 255 : 0"/>
+      <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_8"/>
+      </PartImage>
+    </Group>
+    <Group name="aod19" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 9 ? 255 : 0"/>
+      <PartImage x="216" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_9"/>
+      </PartImage>
+    </Group>
+    <Group name="aod20" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor([MINUTE] / 10) == 0 ? 255 : 0"/>
+      <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_0"/>
+      </PartImage>
+    </Group>
+    <Group name="aod21" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor([MINUTE] / 10) == 1 ? 255 : 0"/>
+      <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_1"/>
+      </PartImage>
+    </Group>
+    <Group name="aod22" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor([MINUTE] / 10) == 2 ? 255 : 0"/>
+      <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_2"/>
+      </PartImage>
+    </Group>
+    <Group name="aod23" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor([MINUTE] / 10) == 3 ? 255 : 0"/>
+      <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_3"/>
+      </PartImage>
+    </Group>
+    <Group name="aod24" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor([MINUTE] / 10) == 4 ? 255 : 0"/>
+      <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_4"/>
+      </PartImage>
+    </Group>
+    <Group name="aod25" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor([MINUTE] / 10) == 5 ? 255 : 0"/>
+      <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_5"/>
+      </PartImage>
+    </Group>
+    <Group name="aod26" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor([MINUTE] / 10) == 6 ? 255 : 0"/>
+      <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_6"/>
+      </PartImage>
+    </Group>
+    <Group name="aod27" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor([MINUTE] / 10) == 7 ? 255 : 0"/>
+      <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_7"/>
+      </PartImage>
+    </Group>
+    <Group name="aod28" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor([MINUTE] / 10) == 8 ? 255 : 0"/>
+      <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_8"/>
+      </PartImage>
+    </Group>
+    <Group name="aod29" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="floor([MINUTE] / 10) == 9 ? 255 : 0"/>
+      <PartImage x="96" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_9"/>
+      </PartImage>
+    </Group>
+    <Group name="aod30" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="[MINUTE] % 10 == 0 ? 255 : 0"/>
+      <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_0"/>
+      </PartImage>
+    </Group>
+    <Group name="aod31" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="[MINUTE] % 10 == 1 ? 255 : 0"/>
+      <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_1"/>
+      </PartImage>
+    </Group>
+    <Group name="aod32" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="[MINUTE] % 10 == 2 ? 255 : 0"/>
+      <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_2"/>
+      </PartImage>
+    </Group>
+    <Group name="aod33" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="[MINUTE] % 10 == 3 ? 255 : 0"/>
+      <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_3"/>
+      </PartImage>
+    </Group>
+    <Group name="aod34" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="[MINUTE] % 10 == 4 ? 255 : 0"/>
+      <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_4"/>
+      </PartImage>
+    </Group>
+    <Group name="aod35" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="[MINUTE] % 10 == 5 ? 255 : 0"/>
+      <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_5"/>
+      </PartImage>
+    </Group>
+    <Group name="aod36" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="[MINUTE] % 10 == 6 ? 255 : 0"/>
+      <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_6"/>
+      </PartImage>
+    </Group>
+    <Group name="aod37" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="[MINUTE] % 10 == 7 ? 255 : 0"/>
+      <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_7"/>
+      </PartImage>
+    </Group>
+    <Group name="aod38" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="[MINUTE] % 10 == 8 ? 255 : 0"/>
+      <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_8"/>
+      </PartImage>
+    </Group>
+    <Group name="aod39" x="0" y="0" width="480" height="480">
+      <Transform target="alpha" value="[MINUTE] % 10 == 9 ? 255 : 0"/>
+      <PartImage x="248" y="220" width="168" height="190" tintColor="[CONFIGURATION.inks.1]" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="230" duration="1.0"/>
+        <Image resource="line_9"/>
+      </PartImage>
+    </Group>
   </Scene>
 </WatchFace>

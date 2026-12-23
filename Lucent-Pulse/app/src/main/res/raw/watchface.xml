@@ -122,7 +122,7 @@
     </PartImage>
     <ComplicationSlot slotId="1" x="0" y="0" width="480" height="480" supportedTypes="RANGED_VALUE SHORT_TEXT EMPTY" displayName="@string/slot_1" isCustomizable="TRUE">
       <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-      <BoundingArc centerX="240" centerY="240" width="450" height="450" thickness="34" startAngle="192" endAngle="316"/>
+      <BoundingArc centerX="240" centerY="240" width="480" height="480" thickness="60" startAngle="192" endAngle="316"/>
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <Complication type="EMPTY">
         <PartDraw x="0" y="0" width="480" height="480">
@@ -190,7 +190,7 @@
     </ComplicationSlot>
     <ComplicationSlot slotId="2" x="0" y="0" width="480" height="480" supportedTypes="RANGED_VALUE SHORT_TEXT EMPTY" displayName="@string/slot_2" isCustomizable="TRUE">
       <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-      <BoundingArc centerX="240" centerY="240" width="450" height="450" thickness="34" startAngle="44" endAngle="168"/>
+      <BoundingArc centerX="240" centerY="240" width="480" height="480" thickness="60" startAngle="44" endAngle="168"/>
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <Complication type="EMPTY">
         <PartDraw x="0" y="0" width="480" height="480">
@@ -280,7 +280,7 @@
       </PartImage>
       <PartText x="80" y="180" width="320" height="120">
         <Text align="CENTER" ellipsis="FALSE">
-          <Font family="spacegrotesk_500" size="104" color="#ffffffff" letterSpacing="-0.03"><Template>%d:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font>
+          <Font family="spacegrotesk_500" size="100" color="#ffffffff"><Template>%d:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font>
         </Text>
       </PartText>
     </Group>

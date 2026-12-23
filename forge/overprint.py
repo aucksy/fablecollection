@@ -88,33 +88,29 @@ SLIP = lambda axis, k: f'clamp([ACCELEROMETER_ANGLE_{axis}], -45, 45) * {k}'
 S = '[SECOND_MILLISECOND]'
 
 
-def switch(expr, nodes):
-    return tag('Condition', '', tag('Expressions', '', *[f'<Expression name="is{d}">{expr} == {d}</Expression>' for d in range(len(nodes))]),
-               *[tag('Compare', a(expression=f'is{d}'), n) for d, n in enumerate(nodes)])
-
-
-def number(which, X, Y, sprites, slip, *kids, **kw):
-    """Two digits on one plate."""
-    digit = lambda i: switch(DIG[which + i], [image(s['res'], X - 8 + CW * i, Y - 8, s['w'], s['h'], *kids, **kw) for s in sprites])
-    n = ('hour', 'minute')[which // 2]
-    return group(n + 'Plate', transform('x', SLIP('X', slip)), transform('y', SLIP('Y', slip)), digit(0), digit(1))
-
-
 IS_DAY = '([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))'
-SHOW_DOTS = '[CONFIGURATION.dots]'
 
 
-def sheet_of(pap, how, small):
-    out = lambda s: ambient('alpha', 0, s)
+def plate(which, X, Y, slip, col, day, how):
+    """Two digits on one plate. A blend only reaches the sheet from a bare image: inside a Condition or a moving
+    group the watch blends it with nothing. So all ten digits lie here, and nine of them are clear."""
+    out = []
+    for i in (0, 1):
+        for d, s in enumerate(fill_):
+            out.append(image(s['res'], X - 8 + CW * i, Y - 8, s['w'], s['h'], transform('alpha', f'({day} &amp;&amp; {DIG[which + i]} == {d}) ? 255 : 0'),
+                             transform('x', f'{X - 8 + CW * i} + {SLIP("X", slip)}'), transform('y', f'{Y - 8} + {SLIP("Y", slip)}'), tintColor=col, blendMode=how))
+    return out
+
+
+def sheet_of(pap, how, small, day):
+    show = lambda extra='': transform('alpha', f'({day}{extra}) ? 255 : 0')
     orbit = [transform('x', f'{240 - RD} + 112 * sin(rad({S} * 6))'), transform('y', f'{240 - RD} - 112 * cos(rad({S} * 6))')]
-    return '\n'.join([
-        sprite(pap, out(1.0)),
-        cond(SHOW_DOTS, image(dots['res'], 240 - RD, 128 - RD, dots['w'], dots['h'], *orbit, out(0.3), tintColor=C, blendMode=how), name='dots'),
-        number(0, HX, HY, fill_, 0.13, out(0.5), tintColor=A, blendMode=how),
-        number(2, MX, MY, fill_, -0.13, out(0.7), tintColor=B, blendMode=how),
-        sprite(marks, out(1.0), tintColor=small),
-        *[sprite(s, out(1.0), tintColor=t, blendMode=how) for s, t in zip(sw, (A, B, C))],
-    ])
+    return [
+        sprite(pap, show()),
+        image(dots['res'], 240 - RD, 128 - RD, dots['w'], dots['h'], show(' &amp;&amp; [CONFIGURATION.dots]'), *orbit, tintColor=C, blendMode=how),
+        *plate(0, HX, HY, 0.13, A, day, how), *plate(2, MX, MY, -0.13, B, day, how),
+        sprite(marks, show(), tintColor=small), *[sprite(s, show(), tintColor=t) for s, t in zip(sw, (A, B, C))],
+    ]
 
 
 def ring_text(body, top, ink_, size=17):
@@ -131,14 +127,17 @@ def rim(sid, title, top, mine):
     return f.slot(sid, title, 0, 0, 480, 480, ['SHORT_TEXT', 'EMPTY'], 'EMPTY', 'EMPTY', [
         tag('Complication', a(type='EMPTY'), two(mine)),
         tag('Complication', a(type='SHORT_TEXT'), cond(NULL('TITLE'), two(template('%s  %s', '[COMPLICATION.TITLE]', '[COMPLICATION.TEXT]')), two(template('%s', '[COMPLICATION.TEXT]')))),
-    ], ambient('alpha', 0), bounds=f'<BoundingArc centerX="240" centerY="240" width="444" height="444" thickness="34" startAngle="{s_}" endAngle="{e_}"/>', isCustomizable='TRUE')
+    ], ambient('alpha', 0), bounds=f'<BoundingArc centerX="240" centerY="240" width="480" height="480" thickness="60" startAngle="{s_}" endAngle="{e_}"/>', isCustomizable='TRUE')
 
 
-aod = lambda which, X, Y, t: '\n'.join(switch(DIG[which + i], [image(s['res'], X - 8 + CW * i, Y - 8, s['w'], s['h'], ambient('alpha', 230, 1.0), tintColor=t, alpha=0) for s in line_]) for i in (0, 1))
+shown = lambda i, d: transform('alpha', f'{DIG[i]} == {d} ? 255 : 0')
+aod = lambda which, X, Y, t: [group(f'aod{which + i}{d}', shown(which + i, d), image(s['res'], X - 8 + CW * i, Y - 8, s['w'], s['h'], ambient('alpha', 230, 1.0), tintColor=t, alpha=0))
+                              for i in (0, 1) for d, s in enumerate(line_)]
+night = draw(0, 0, 480, 480, ambient('alpha', 255, 0.8), '<Rectangle x="0" y="0" width="480" height="480"><Fill color="#ff000000"/></Rectangle>', alpha=0)
 scene = [
-    cond(IS_DAY, sheet_of(paper, 'MULTIPLY', DAY_INK), sheet_of(black, 'SCREEN', NIGHT_INK), 'isDay'),
+    *sheet_of(paper, 'MULTIPLY', DAY_INK, IS_DAY), *sheet_of(black, 'SCREEN', NIGHT_INK, f'!{IS_DAY}'), night,
     rim(1, 'Top edge', True, template('%s %d %s', '[DAY_OF_WEEK_F]', '[DAY]', '[MONTH_F]')),
     rim(2, 'Bottom edge', False, template('%d steps  %d%%', '[STEP_COUNT]', '[BATTERY_PERCENT]')),
-    aod(0, HX, HY, A), aod(2, MX, MY, B),
+    *aod(0, HX, HY, A), *aod(2, MX, MY, B),
 ]
 f.write('\n'.join(scene), inks=0)

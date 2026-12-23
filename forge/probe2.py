@@ -1,32 +1,28 @@
-"""Zz-Ask*: not products. Each asks the real watch one question that the format's text does not answer."""
+"""Zz-Ask: not a product. When does a blend still reach what lies below it? Each pair: pink and blue, MULTIPLY on white."""
 from PIL import Image
 
 from face import *
 
-SMALL = 'archivo_700'
+f = Face('Zz', 'Ask', 'Ask', '')
+f.art('white', Image.new('RGBA', (400, 300), (255, 255, 255, 255)), trim=False)
+f.art('dot', Image.new('RGBA', (60, 60), (255, 255, 255, 255)), trim=False)
+W = lambda x, y, s: text(x - 20, y + 62, 130, 20, template('%s', f'&quot;{s}&quot;'), 'archivo_700', 13, '#ff000000')
+out, spots = [image('white', 40, 90, 400, 300)], [(70 + 125 * (i % 3), 100 + 95 * (i // 3)) for i in range(9)]
 
 
-def ask(name, rows):
-    f = Face('Zz', name, name, '')
-    f.art('white', Image.new('RGBA', (240, 120), (255, 255, 255, 255)), trim=False)
-    f.art('dot', Image.new('RGBA', (60, 60), (255, 255, 255, 255)), trim=False)
-    f.choice('sheet', 'Sheet', ['Auto', 'Light', 'Dark'])
-    f.toggle('dots', 'Dots')
-    L = lambda y, s: text(20, y, 200, 24, template('%s', f'&quot;{s}&quot;'), SMALL, 15, '#ff9aa4b0', align='END')
-    V = lambda y, *p: text(230, y, 240, 24, template(*p), SMALL, 17, '#ffffffff', align='START')
-    out = [n for i, (label, *p) in enumerate(rows) for n in (L(100 + 24 * i, label), V(100 + 24 * i, *p))]
-    ring = lambda D, col: draw(0, 0, 480, 480, f'<Ellipse x="{240 - D / 2}" y="{240 - D / 2}" width="{D}" height="{D}"><Stroke color="{col}" thickness="1"/></Ellipse>')
-    font_ = tag('Font', a(family=SMALL, size=20, color='#ffffffff'), template('%s', '&quot;RING Hg 417&quot;'))
-    arc = lambda D, s, e, way: tag('PartText', a(x=0, y=0, width=480, height=480), tag('TextCircular', a(centerX=240, centerY=240, width=D, height=D, align='CENTER', startAngle=s, endAngle=e, direction=way), font_))
-    out += [ring(420, '#ffff3030'), arc(420, -60, 60, 'CLOCKWISE'), arc(420, 240, 120, 'COUNTER_CLOCKWISE')]
-    out += [image('white', 0, 250, 240, 120),
-            text(120, 256, 240, 26, template('%s', '&quot;DIFFERENCE OUT&quot;'), SMALL, 20, '#fff4ead8', blendMode='DIFFERENCE'),
-            f.slot(1, 'One', 120, 286, 240, 26, ['SHORT_TEXT', 'EMPTY'], 'EMPTY', 'EMPTY', [tag('Complication', a(type='EMPTY'), text(0, 0, 240, 26, template('%s', '&quot;DIFFERENCE SLOT&quot;'), SMALL, 20, '#fff4ead8', blendMode='DIFFERENCE'))], isCustomizable='TRUE')]
-    out += [group('plain', image('dot', 60, 316, 60, 50, tintColor='#ffff50a0', blendMode='MULTIPLY'), image('dot', 90, 330, 60, 50, tintColor='#ff30a0ff', blendMode='MULTIPLY')),
-            group('faded', image('dot', 160, 316, 60, 50, tintColor='#ffff50a0', blendMode='MULTIPLY'), image('dot', 190, 330, 60, 50, tintColor='#ff30a0ff', blendMode='MULTIPLY'), ambient('alpha', 0))]
-    f.write('\n'.join(out), Image.new('RGB', (450, 450), (20, 20, 24)))
+def pair(i, name, make):
+    x, y = spots[i]
+    out.extend([make(x, y, '#ffff50a0', 'p'), make(x + 28, y + 14, '#ff30a0ff', 'b'), W(x, y, name)])
 
 
-ask('AskA', [('list', '%s', '[CONFIGURATION.sheet]'), ('bool', '%s', '[CONFIGURATION.dots]')])
-ask('AskB', [('list == 1', '%d', '[CONFIGURATION.sheet] == 1 ? 1 : 0'), ('bool', '%d', '[CONFIGURATION.dots] ? 1 : 0')])
-ask('AskC', [('list == q1', '%d', '[CONFIGURATION.sheet] == &quot;1&quot; ? 1 : 0'), ('bool == qTRUE', '%d', '[CONFIGURATION.dots] == &quot;TRUE&quot; ? 1 : 0')])
+mul = lambda x, y, c, *k, **kw: image('dot', x, y, 55, 45, *k, tintColor=c, blendMode='MULTIPLY', **kw)
+pair(0, 'bare', lambda x, y, c, n: mul(x, y, c))
+pair(1, 'group', lambda x, y, c, n: group('g' + n, mul(x, y, c)))
+pair(2, 'group moves', lambda x, y, c, n: group('m' + n, transform('x', '[SECOND] * 0.01'), mul(x, y, c)))
+pair(3, 'condition', lambda x, y, c, n: cond('[SECOND] &gt;= 0', mul(x, y, c)))
+pair(4, 'image moves', lambda x, y, c, n: mul(x, y, c, transform('x', f'{x} + [SECOND] * 0.01')))
+pair(5, 'image alpha', lambda x, y, c, n: mul(x, y, c, transform('alpha', '[SECOND] &gt;= 0 ? 255 : 0')))
+pair(6, 'half alpha', lambda x, y, c, n: mul(x, y, c, alpha=128))
+pair(7, 'group turns', lambda x, y, c, n: group('t' + n, transform('angle', '[SECOND] * 0.01'), mul(x, y, c), pivotX=0.5, pivotY=0.5))
+pair(8, 'cond + group', lambda x, y, c, n: cond('[SECOND] &gt;= 0', group('cg' + n, mul(x, y, c))))
+f.write('\n'.join(out), Image.new('RGB', (450, 450), (20, 20, 24)))

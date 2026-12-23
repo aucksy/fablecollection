@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Bloc</string>
+    <string name="cfg_paint">Paint</string>
+    <string name="paint_0">Primary</string>
+    <string name="paint_1">After Dark</string>
+    <string name="paint_2">Terrace</string>
+    <string name="paint_3">Pop</string>
+    <string name="paint_4">Orchard</string>
+    <string name="paint_5">Winter</string>
+    <string name="cfg_traffic">Moving squares</string>
+    <string name="slot_1">Left note</string>
+    <string name="slot_2">Right note</string>
+</resources>
