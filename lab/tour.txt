@@ -5,9 +5,13 @@ warm-c | Zz-Probe | | aod=0
 warm-d | Zz-Probe | | aod=0
 warm-e | Zz-Probe | | aod=0
 warm-f | Zz-Probe | | aod=0
-horizon-0 | Lucent-Horizon | | time=17:32:10
-horizon-1 | Lucent-Horizon | | time=11:05:10 tilt=4:3:8 aod=0
-horizon-2 | Lucent-Horizon | | time=06:20:10 aod=0
-horizon-3 | Lucent-Horizon | | time=22:40:10 date=2026-06-24
-horizon-4 | Lucent-Horizon | ink=1 | time=19:05:10 aod=0
-abyss-0 | Lucent-Abyss | |
+aska-0 | Zz-AskA | sheet=0 |
+aska-1 | Zz-AskA | sheet=1 dots=FALSE | aod=0
+askb-0 | Zz-AskB | sheet=0 | aod=0
+askb-1 | Zz-AskB | sheet=1 dots=FALSE | aod=0
+askc-0 | Zz-AskC | sheet=0 | aod=0
+askc-1 | Zz-AskC | sheet=1 dots=FALSE | aod=0
+gt-0 | Lucent-GT | |
+gt-1 | Lucent-GT | tone=1 | time=16:25:50 aod=0
+gt-2 | Lucent-GT | tone=3 | time=13:52:10 aod=0
+selene-0 | Lucent-Selene | | aod=0

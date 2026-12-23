@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · GT</string>
+    <string name="cfg_tone">Colours</string>
+    <string name="tone_0">Panda</string>
+    <string name="tone_1">Reverse</string>
+    <string name="tone_2">Racing Green</string>
+    <string name="tone_3">Gulf</string>
+    <string name="tone_4">Rosso</string>
+    <string name="tone_5">Titanium</string>
+    <string name="cfg_lume">Lume</string>
+    <string name="lume_0">Green</string>
+    <string name="lume_1">Blue</string>
+    <string name="lume_2">Vintage</string>
+    <string name="cfg_seconds">Seconds hand</string>
+    <string name="slot_1">Left dial</string>
+    <string name="slot_2">Right dial</string>
+</resources>

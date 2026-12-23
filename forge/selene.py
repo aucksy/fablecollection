@@ -131,7 +131,7 @@ scene = [
           Face.pick('side', [group('north', tonight()), group('south', tonight(), angle=180, pivotX=0.5, pivotY=0.5)]), pivotX=0.5, pivotY=0.5),
     group('ringG', fade(0.7), sprite(ringS, tintColor=METAL), sprite(days, tintColor=INK), spin('age', f'{AGE} * 12.19', sprite(pearl, tintColor=METAL))),
     group('marksG', fade(0.8), sprite(marks, tintColor=METAL)),
-    group('phaseG', fade(0.6), text(130, 74, 220, 24, template('%s', '[MOON_PHASE_TYPE_STRING]'), MAR, 17, INK, fit=1, spacing=0.06)),
+    group('phaseG', fade(0.6), text(130, 74, 220, 24, template('%s', '[MOON_PHASE_TYPE_STRING]'), MAR, 17, INK, fit=1)),
     f.slot(1, 'Below the moon', 190, 376, 100, 34, ['SHORT_TEXT', 'EMPTY'], 'EMPTY', 'EMPTY',
            [day_text(100, 34, MAR, 20, INK), tag('Complication', a(type='SHORT_TEXT'), text(0, 0, 100, 34, template('%s', '[COMPLICATION.TEXT]'), MAR, 21, INK, fit=1))],
            ambient('alpha', 0), bounds='<BoundingBox x="0" y="0" width="100" height="34"/>', isCustomizable='TRUE'),

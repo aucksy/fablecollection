@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zz · AskB</string>
+    <string name="cfg_sheet">Sheet</string>
+    <string name="sheet_0">Auto</string>
+    <string name="sheet_1">Light</string>
+    <string name="sheet_2">Dark</string>
+    <string name="cfg_dots">Dots</string>
+    <string name="slot_1">One</string>
+</resources>

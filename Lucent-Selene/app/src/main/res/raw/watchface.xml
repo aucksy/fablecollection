@@ -802,7 +802,7 @@
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.6" startOffset="0.0" interpolation="EASE_IN_OUT"/>
       <PartText x="130" y="74" width="220" height="24">
         <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
-          <Font family="marcellus_regular" size="17" color="[CONFIGURATION.tone.4]" letterSpacing="0.06"><Template>%s<Parameter expression="[MOON_PHASE_TYPE_STRING]"/></Template></Font>
+          <Font family="marcellus_regular" size="17" color="[CONFIGURATION.tone.4]"><Template>%s<Parameter expression="[MOON_PHASE_TYPE_STRING]"/></Template></Font>
         </Text>
       </PartText>
     </Group>

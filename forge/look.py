@@ -406,8 +406,10 @@ class Look:
 
     def type(self, t, m, dst, w, h):
         fn = t.find('Font')
-        if fn is None or t.tag == 'TextCircular':
+        if fn is None:
             return
+        if t.tag == 'TextCircular':
+            return self.arc_type(t, fn, m, dst, w, h)
         s = self.words(fn)
         size, col = float(fn.get('size')), argb(str(self.env.ev(fn.get('color')) if fn.get('color', '').startswith('[') else fn.get('color', '#ffffffff')))
         q = 2
@@ -428,6 +430,29 @@ class Look:
         for c, cw in zip(s, ws):
             d.text((x, y), c, font=f, fill=255)
             x += cw
+        a = np.asarray(im, np.float32)[..., None] / 255 * col[3]
+        self.put(np.dstack([a * col[:3], a]), m, dst, w, h)
+
+    def arc_type(self, t, fn, m, dst, w, h):
+        """Letters on a ring, in the middle of their arc. The ring runs through the foot of the letters."""
+        q, s = 3, self.words(fn)
+        size, col = float(fn.get('size')), argb(str(self.env.ev(fn.get('color')) if fn.get('color', '').startswith('[') else fn.get('color', '#ffffffff')))
+        f = self.pilfont(fn.get('family'), int(round(size * q)))
+        track = float(fn.get('letterSpacing', 0)) * size * q
+        ws = [f.getlength(c) + track for c in s]
+        a0, a1, back = float(t.get('startAngle')), float(t.get('endAngle')), t.get('direction') == 'COUNTER_CLOCKWISE'
+        R, cx, cy = float(t.get('width')) / 2 * q, float(t.get('centerX')) * q, float(t.get('centerY')) * q
+        im = Image.new('L', (int(w * q), int(h * q)), 0)
+        asc, desc = f.getmetrics()
+        sgn, at = (-1 if back else 1), -sum(ws) / 2
+        for c, cw in zip(s, ws):
+            deg = (a0 + a1) / 2 + sgn * math.degrees((at + cw / 2) / R)
+            at += cw
+            g = Image.new('L', (int(size * q * 2), int(size * q * 3)), 0)
+            ImageDraw.Draw(g).text((g.width / 2 - (cw - track) / 2, g.height / 2 - asc), c, font=f, fill=255)
+            g = g.rotate(-deg + (180 if back else 0), Image.BICUBIC)
+            x, y = cx + R * math.sin(math.radians(deg)), cy - R * math.cos(math.radians(deg))
+            im.paste(255, (int(x - g.width / 2), int(y - g.height / 2)), g)
         a = np.asarray(im, np.float32)[..., None] / 255 * col[3]
         self.put(np.dstack([a * col[:3], a]), m, dst, w, h)
 
