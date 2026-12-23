@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Soleil</string>
+    <string name="cfg_dial">Dial</string>
+    <string name="dial_0">Midnight</string>
+    <string name="dial_1">Emerald</string>
+    <string name="dial_2">Bordeaux</string>
+    <string name="dial_3">Anthracite</string>
+    <string name="dial_4">Champagne</string>
+    <string name="cfg_seconds">Seconds hand</string>
+    <string name="cfg_light">Light follows the wrist</string>
+    <string name="slot_1">Six o’clock</string>
+</resources>

@@ -23,11 +23,40 @@ class Canvas:
         self.n = n = int(round(size * ss))
         a = (np.arange(n, dtype=np.float32) + 0.5) / ss - size / 2
         self.x, self.y = np.meshgrid(a + cx, a + cy)
-        self.r = np.hypot(self.x, self.y)
-        self.th = np.arctan2(self.x, -self.y)  # clockwise from 12 o'clock
+        self.sl = (slice(0, n), slice(0, n))
+
+    @property
+    def r(self):
+        return np.hypot(self.x, self.y)
+
+    @property
+    def th(self):  # clockwise from 12 o'clock
+        return np.arctan2(self.x, -self.y)
+
+    @property
+    def shape(self):
+        return self.x.shape
+
+    def sub(self, x0, y0, x1, y1):
+        """A window on part of this canvas: same pixels, far less work."""
+        v = object.__new__(Canvas)
+        ox, oy = self.x[0, 0] - 0.5 / self.ss, self.y[0, 0] - 0.5 / self.ss
+        H, W = self.shape
+        a, b = max(0, int((x0 - ox) * self.ss)), min(W, int((x1 - ox) * self.ss) + 1)
+        c, d = max(0, int((y0 - oy) * self.ss)), min(H, int((y1 - oy) * self.ss) + 1)
+        v.size, v.ss, v.n = self.size, self.ss, max(b - a, d - c)
+        v.x, v.y = self.x[c:d, a:b], self.y[c:d, a:b]
+        v.sl = (slice(c, d), slice(a, b))
+        return v
+
+    def around(self, deg, r, half):
+        """Window centred on polar position (deg clockwise from 12, radius r)."""
+        a = math.radians(deg)
+        cx, cy = r * math.sin(a), -r * math.cos(a)
+        return self.sub(cx - half, cy - half, cx + half, cy + half)
 
     def blank(self):
-        return np.zeros((self.n, self.n, 4), np.float32)
+        return np.zeros(self.shape + (4,), np.float32)
 
     def aa(self, sd, soft=0.0):
         """Coverage of a distance field, anti-aliased over one hi-res pixel."""
@@ -177,14 +206,13 @@ def metal(cv, sd, tint='steel', width=3.0, slope=1.0, kind='flat', brush=None, h
 def grain_dir(cv, deg, seed=1, length=160):
     """Unit-variance streaks along a direction."""
     rng = np.random.default_rng(seed)
-    n = cv.n
     u, _ = rot(cv.x, cv.y, deg + 90)
     line = rng.normal(size=4096).astype(np.float32)
     line = cv2.GaussianBlur(line.reshape(1, -1), (0, 0), 1.0).ravel()
     line /= line.std() + 1e-6
     idx = ((u - u.min()) * cv.ss * 0.9).astype(np.int32) % 4096
     g = line[idx]
-    fine = cv2.GaussianBlur(rng.normal(size=(n, n)).astype(np.float32), (0, 0), 1.1)
+    fine = cv2.GaussianBlur(rng.normal(size=cv.shape).astype(np.float32), (0, 0), 1.1)
     return 0.8 * g + 0.2 * fine / (fine.std() + 1e-6)
 
 
@@ -210,11 +238,12 @@ def sunray(cv, cx=0.0, cy=0.0, lights=((-38, 1.0), (142, 0.85), (64, 0.28)), sha
 
 def lum_noise(cv, scale, seed, octaves=4):
     rng = np.random.default_rng(seed)
-    out = np.zeros((cv.n, cv.n), np.float32)
+    H, W = cv.shape
+    out = np.zeros((H, W), np.float32)
     amp = 1.0
     for _ in range(octaves):
-        k = max(2, int(cv.size / scale) + 2)
-        out += amp * cv2.resize(rng.normal(size=(k, k)).astype(np.float32), (cv.n, cv.n), interpolation=cv2.INTER_CUBIC)
+        kh, kw = max(4, int(H / cv.ss / scale) + 3), max(4, int(W / cv.ss / scale) + 3)
+        out += amp * cv2.resize(rng.normal(size=(kh, kw)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
         amp *= 0.5
         scale = max(0.6, scale / 2)
     return out / (out.std() + 1e-6)
@@ -243,7 +272,7 @@ def shadow(cv, sd, dx=1.6, dy=3.4, blur=3.2, strength=0.65, grow=0.0):
     m = cv.aa(sd - grow)
     soft = cv2.GaussianBlur(m, (0, 0), blur * cv.ss)
     M = np.float32([[1, 0, dx * cv.ss], [0, 1, dy * cv.ss]])
-    soft = cv2.warpAffine(soft, M, (cv.n, cv.n))
+    soft = cv2.warpAffine(soft, M, (cv.shape[1], cv.shape[0]))
     near = cv2.GaussianBlur(m, (0, 0), 0.9 * cv.ss)
     out = cv.blank()
     out[..., 3] = np.clip(1 - (1 - soft * strength) * (1 - near * strength * 0.55), 0, 1)
@@ -261,18 +290,19 @@ def glow(cv, mask, color, radii=((2, 0.55), (7, 0.35), (18, 0.22)), power=1.0):
     return out
 
 
-def text_sd(cv, s, font, size, cx, cy, tracking=0.0, angle=0.0, anchor='mm'):
-    """Text as a coverage mask (0..1), with real letter spacing."""
+def inscribe(cv, s, font, size, cx, cy, tracking=0.0, angle=0.0, anchor='m'):
+    """Text as a coverage mask (0..1) with real letter spacing. cy is the middle of the capitals."""
+    H, W = cv.shape
     f = ImageFont.truetype(font, int(round(size * cv.ss)))
-    im = Image.new('L', (cv.n, cv.n), 0)
+    im = Image.new('L', (W, H), 0)
     d = ImageDraw.Draw(im)
     widths = [f.getlength(c) + tracking * cv.ss for c in s]
     total = sum(widths) - tracking * cv.ss
-    ox = (cx + cv.size / 2 - (cv.x[0, 0] - 0.5 / cv.ss + cv.size / 2)) * cv.ss
-    oy = (cy + cv.size / 2 - (cv.y[0, 0] - 0.5 / cv.ss + cv.size / 2)) * cv.ss
-    x = ox - total / 2 if anchor[0] == 'm' else ox
+    top, bot = f.getbbox('H', anchor='ls')[1], 0
+    ox, oy = (cx - cv.x[0, 0]) * cv.ss + 0.5, (cy - cv.y[0, 0]) * cv.ss + 0.5
+    x = {'m': ox - total / 2, 'l': ox, 'r': ox - total}[anchor]
     for c, w in zip(s, widths):
-        d.text((x, oy), c, font=f, fill=255, anchor='l' + anchor[1])
+        d.text((x, oy - (top + bot) / 2), c, font=f, fill=255, anchor='ls')
         x += w
     if angle:
         im = im.rotate(-angle, center=(ox, oy), resample=Image.BICUBIC)
@@ -287,14 +317,15 @@ def mask_fill(cv, m, color, alpha=1.0):
 
 
 def finish(img, size=None, tonemap=True):
-    """Linear float RGBA -> 8-bit PIL image at final size, with gentle dither against banding."""
+    """Linear float RGBA -> 8-bit PIL image at final size (w, h), with gentle dither against banding."""
     rgb = tone(img[..., :3]) if tonemap else img[..., :3]
     a = np.clip(img[..., 3], 0, 1)
     pm = np.dstack([rgb * a[..., None], a]).astype(np.float32)
-    n = img.shape[0]
-    size = size or n // SS
-    if size != n:
-        pm = cv2.resize(pm, (size, size), interpolation=cv2.INTER_AREA)
+    H, W = img.shape[:2]
+    if size is None:
+        size = (int(round(W / SS)), int(round(H / SS)))
+    if size != (W, H):
+        pm = cv2.resize(pm, size, interpolation=cv2.INTER_AREA)
     a = pm[..., 3:4]
     rgb = np.where(a > 1e-5, pm[..., :3] / np.maximum(a, 1e-5), 0)
     out = np.dstack([srgb(rgb), a]) * 255

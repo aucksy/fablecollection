@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zz · Probe</string>
+    <string name="cfg_metal">Metal</string>
+    <string name="metal_0">Steel</string>
+    <string name="metal_1">Gold</string>
+    <string name="cfg_ink">Ink</string>
+    <string name="ink_0">Gold</string>
+    <string name="ink_1">Mint</string>
+</resources>
