@@ -5,7 +5,6 @@ warm-c | Zz-Probe | | aod=0
 warm-d | Zz-Probe | | aod=0
 warm-e | Zz-Probe | | aod=0
 warm-f | Zz-Probe | | aod=0
-overprint-4 | Lucent-Overprint | dots=1 | aod=0
-overprint-5 | Lucent-Overprint | dots=2 inks=4 | time=11:26:20 aod=0
-bloc-3 | Lucent-Bloc | paint=2 traffic=FALSE | time=16:36:40 aod=0
-bloc-4 | Lucent-Bloc | paint=0 | time=09:14:40 aod=0
+horizon-3 | Lucent-Horizon | | time=22:40:10 date=2026-06-24
+horizon-6 | Lucent-Horizon | | time=19:40:10 date=2026-06-19
+horizon-7 | Lucent-Horizon | | time=20:20:10 date=2026-06-17 aod=0

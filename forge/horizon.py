@@ -3,6 +3,8 @@
 The sky is four grey shapes. Twenty-five pairs of colours, one for each hour, are blended by the watch itself.
 The sun and tonight's moon cross the sky. The hills move apart when the wrist tilts. Rain and snow fall when they fall outside.
 """
+from PIL import Image
+
 import moon
 from parts import *
 
@@ -65,7 +67,17 @@ t = W.copy()
 t[..., 3] = np.clip(m + milky, 0, 1) * smooth(HZ - 240, HZ - 300, cv.y)
 stars = f.art('stars', finish(t, tonemap=False), cv)
 MD = 50
-moons = [f.art(f'moon_{i:02d}', im, x=240 - MD // 2, y=240 - MD // 2, trim=False, webp=92) for i, im in enumerate(moon.moons(MD))]
+def only_light(im):
+    """The dark side of a real moon is never darker than the sky. (A blend mode in a group does not reach the sky, so the picture does it.)"""
+    a = np.asarray(im.convert('RGBA')).astype(np.float32) / 255
+    rgb = a[..., :3] * a[..., 3:]
+    rgb *= 0.30 + 0.70 * smooth(0.24, 0.50, rgb.max(-1))[..., None]  # only a breath of light on the dark side
+    k = np.clip(rgb.max(-1) * 1.6 - 0.04, 0.02, 1) * (a[..., 3] > 0)
+    out = np.dstack([np.clip(rgb / np.maximum(k, 0.02)[..., None], 0, 1), k])
+    return Image.fromarray((out * 255 + 0.5).astype(np.uint8), 'RGBA')
+
+
+moons = [f.art(f'moon_{i:02d}', im, x=240 - MD // 2, y=240 - MD // 2, trim=False, webp=92) for i, im in enumerate(map(only_light, moon.moons(MD)))]
 
 
 # ---------- clouds ----------
@@ -190,7 +202,7 @@ scene = [
           sprite(stars, transform('alpha', night)),
           sprite(band, hourly(['#ff' + c[1:] for c in HOR])),
           group('sunG', transform('alpha', dayl), at(halo, sx, sy, hourly(SUNC)), at(sun, sx, sy, hourly([mixc((c, 0.6), ('#ffffff', 0.45)) for c in ('#' + k[3:] for k in SUNC)]))),
-          group('moonG', transform('alpha', night), group('moonAt', transform('x', f'{mx_} - 240'), transform('y', f'{my_} - 240'), moon.tonight(moons, blendMode='SCREEN'))),
+          group('moonG', transform('alpha', night), group('moonAt', transform('x', f'{mx_} - 240'), transform('y', f'{my_} - 240'), moon.tonight(moons))),
           cloud(0, 60, 120, 235), cloud(1, -46, 150, 255),
           hill(0, 0.10), hill(1, 0.22), hill(2, 0.40)),
     Face.when('weather', group('weatherG', fade(0.5), cond(wet, group('rainG', *fall(rain, 480 * 1.0, 0)), cond(white, group('snowG', *fall(snow, 48, 0)), None, 'white'), 'wet'))),

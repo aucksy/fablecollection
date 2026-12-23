@@ -69,7 +69,7 @@
                           <Expression name="d0_3">[MOON_PHASE_POSITION] &lt; 1</Expression>
                         </Expressions>
                         <Compare expression="d0_3">
-                          <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                          <PartImage x="215" y="215" width="50" height="50">
                             <Image resource="moon_00"/>
                           </PartImage>
                         </Compare>
@@ -79,12 +79,12 @@
                               <Expression name="d1_3">[MOON_PHASE_POSITION] &lt; 2</Expression>
                             </Expressions>
                             <Compare expression="d1_3">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_01"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_02"/>
                               </PartImage>
                             </Default>
@@ -103,12 +103,12 @@
                               <Expression name="d3_5">[MOON_PHASE_POSITION] &lt; 4</Expression>
                             </Expressions>
                             <Compare expression="d3_5">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_03"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_04"/>
                               </PartImage>
                             </Default>
@@ -120,12 +120,12 @@
                               <Expression name="d5_7">[MOON_PHASE_POSITION] &lt; 6</Expression>
                             </Expressions>
                             <Compare expression="d5_7">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_05"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_06"/>
                               </PartImage>
                             </Default>
@@ -151,12 +151,12 @@
                               <Expression name="d7_9">[MOON_PHASE_POSITION] &lt; 8</Expression>
                             </Expressions>
                             <Compare expression="d7_9">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_07"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_08"/>
                               </PartImage>
                             </Default>
@@ -168,12 +168,12 @@
                               <Expression name="d9_11">[MOON_PHASE_POSITION] &lt; 10</Expression>
                             </Expressions>
                             <Compare expression="d9_11">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_09"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_10"/>
                               </PartImage>
                             </Default>
@@ -192,12 +192,12 @@
                               <Expression name="d11_13">[MOON_PHASE_POSITION] &lt; 12</Expression>
                             </Expressions>
                             <Compare expression="d11_13">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_11"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_12"/>
                               </PartImage>
                             </Default>
@@ -209,12 +209,12 @@
                               <Expression name="d13_15">[MOON_PHASE_POSITION] &lt; 14</Expression>
                             </Expressions>
                             <Compare expression="d13_15">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_13"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_14"/>
                               </PartImage>
                             </Default>
@@ -242,7 +242,7 @@
                           <Expression name="d15_18">[MOON_PHASE_POSITION] &lt; 16</Expression>
                         </Expressions>
                         <Compare expression="d15_18">
-                          <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                          <PartImage x="215" y="215" width="50" height="50">
                             <Image resource="moon_15"/>
                           </PartImage>
                         </Compare>
@@ -252,12 +252,12 @@
                               <Expression name="d16_18">[MOON_PHASE_POSITION] &lt; 17</Expression>
                             </Expressions>
                             <Compare expression="d16_18">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_16"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_17"/>
                               </PartImage>
                             </Default>
@@ -276,12 +276,12 @@
                               <Expression name="d18_20">[MOON_PHASE_POSITION] &lt; 19</Expression>
                             </Expressions>
                             <Compare expression="d18_20">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_18"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_19"/>
                               </PartImage>
                             </Default>
@@ -293,12 +293,12 @@
                               <Expression name="d20_22">[MOON_PHASE_POSITION] &lt; 21</Expression>
                             </Expressions>
                             <Compare expression="d20_22">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_20"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_21"/>
                               </PartImage>
                             </Default>
@@ -324,12 +324,12 @@
                               <Expression name="d22_24">[MOON_PHASE_POSITION] &lt; 23</Expression>
                             </Expressions>
                             <Compare expression="d22_24">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_22"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_23"/>
                               </PartImage>
                             </Default>
@@ -341,12 +341,12 @@
                               <Expression name="d24_26">[MOON_PHASE_POSITION] &lt; 25</Expression>
                             </Expressions>
                             <Compare expression="d24_26">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_24"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_25"/>
                               </PartImage>
                             </Default>
@@ -365,12 +365,12 @@
                               <Expression name="d26_28">[MOON_PHASE_POSITION] &lt; 27</Expression>
                             </Expressions>
                             <Compare expression="d26_28">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_26"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_27"/>
                               </PartImage>
                             </Default>
@@ -382,12 +382,12 @@
                               <Expression name="d28_30">[MOON_PHASE_POSITION] &lt; 29</Expression>
                             </Expressions>
                             <Compare expression="d28_30">
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_28"/>
                               </PartImage>
                             </Compare>
                             <Default>
-                              <PartImage x="215" y="215" width="50" height="50" blendMode="SCREEN">
+                              <PartImage x="215" y="215" width="50" height="50">
                                 <Image resource="moon_29"/>
                               </PartImage>
                             </Default>
