@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.lucent.abyss'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.lucent.abyss'
+        minSdk 36          // Watch Face Format v4 needs Wear OS 6
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        debug {            // throwaway test key, never a store key
+            storeFile file("$rootDir/collection3-debug.keystore")
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+}

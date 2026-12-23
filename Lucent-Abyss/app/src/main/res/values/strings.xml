@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Abyss</string>
+    <string name="cfg_tone">Water</string>
+    <string name="tone_0">Abyss</string>
+    <string name="tone_1">Black Reef</string>
+    <string name="tone_2">Kelp</string>
+    <string name="tone_3">Coral</string>
+    <string name="tone_4">Wreck Bronze</string>
+    <string name="tone_5">Orchid Bay</string>
+    <string name="cfg_lume">Lume</string>
+    <string name="lume_0">Blue</string>
+    <string name="lume_1">Green</string>
+    <string name="lume_2">Orange</string>
+    <string name="lume_3">Moon white</string>
+    <string name="cfg_water">Water light</string>
+    <string name="cfg_night">Glow after dark</string>
+    <string name="slot_1">Window</string>
+    <string name="slot_2">Above six</string>
+</resources>

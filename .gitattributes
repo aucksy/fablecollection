@@ -1,2 +1,5 @@
 lab/*.sh text eol=lf
 lab/*.py text eol=lf
+forge/** text=auto eol=lf
+Lucent-*/** text=auto eol=lf
+lab/* text eol=lf

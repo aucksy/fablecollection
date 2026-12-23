@@ -1,21 +1,7 @@
 # name | FaceDir | overrides | options
-hello | Zz-Probe | |
 soleil-0 | Lucent-Soleil | | wake=1
+abyss-0 | Lucent-Abyss | | wake=1
+abyss-1 | Lucent-Abyss | tone=1 lume=1 | time=21:40:17 tilt=4:2:8
+abyss-3 | Lucent-Abyss | tone=3 | time=14:52:05 aod=0
 soleil-9 | Lucent-Soleil | tone=9 finish=2 | time=13:52:20 aod=0
 soleil-5 | Lucent-Soleil | tone=5 | time=19:22:48 tilt=4:2:8
-soleil-4 | Lucent-Soleil | tone=4 finish=1 | time=16:38:05 aod=0
-soleil-6 | Lucent-Soleil | tone=6 | time=07:05:50 aod=0
-Arclight-Pulsar | Arclight-Pulsar | |
-Aurum-Eclat | Aurum-Eclat | |
-Aurum-Squelette | Aurum-Squelette | |
-Halo-Orbit | Halo-Orbit | |
-Kinetik-Escapement | Kinetik-Escapement | |
-Kinetik-Orrery | Kinetik-Orrery | |
-Meridian-Classic | Meridian-Classic | |
-Meridian-Sector | Meridian-Sector | |
-Settype-Marquee | Settype-Marquee | |
-Terra-Compass | Terra-Compass | |
-Terra-Solstice | Terra-Solstice | |
-Vakt-NightWatch | Vakt-NightWatch | |
-Vespera-Aurum | Vespera-Aurum | |
-Vespera-Opaline | Vespera-Opaline | |

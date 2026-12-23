@@ -68,9 +68,9 @@ def spin(name, deg, *kids, **kw):
     return group(name, transform('angle', deg), *kids, pivotX=0.5, pivotY=0.5, **kw)
 
 
-def text(x, y, w, h, body, font_name, size, color, *kids, align='CENTER', weight=None, spacing=None, **kw):
+def text(x, y, w, h, body, font_name, size, color, *kids, align='CENTER', weight=None, spacing=None, fit=None, **kw):
     return tag('PartText', a(x=x, y=y, width=w, height=h, **kw), *kids,
-               tag('Text', a(align=align, ellipsis='FALSE'),
+               tag('Text', a(align=align, ellipsis='FALSE', isAutoSize='TRUE' if fit else None, maxLines=1 if fit else None),
                    tag('Font', a(family=font_name, size=size, color=color, weight=weight, letterSpacing=spacing), body)))
 
 
@@ -99,9 +99,9 @@ def short_text(w, h, fam, size, ink, soft=None, title=True, icon=0.42):
     """SHORT_TEXT that looks right for every provider: value, with its icon (or title) above when it has one."""
     soft = soft or ink
     ih, small = round(h * icon), round(size * 0.62, 1)
-    val = lambda y, hh: text(0, y, w, hh, template('%s', '[COMPLICATION.TEXT]'), fam, size, ink)
+    val = lambda y, hh: text(0, y, w, hh, template('%s', '[COMPLICATION.TEXT]'), fam, size, ink, fit=1)
     ic = image('[COMPLICATION.MONOCHROMATIC_IMAGE]', round((w - ih) / 2), 0, ih, ih, tintColor=soft)
-    top = text(0, 0, w, ih, template('%s', '[COMPLICATION.TITLE]'), fam, small, soft)
+    top = text(0, 0, w, ih, template('%s', '[COMPLICATION.TITLE]'), fam, small, soft, fit=1)
     low = val(ih, h - ih)
     mid = val(0, h)
     return tag('Complication', a(type='SHORT_TEXT'),
@@ -171,7 +171,7 @@ class Face:
 
     @staticmethod
     def pick(id, branches):
-        return tag('ListConfiguration', a(id=id), *[tag('ListOption', a(id=i), b) for i, b in enumerate(branches)])
+        return tag('ListConfiguration', a(id=id), *[tag('ListOption', a(id=i), b) for i, b in enumerate(branches) if b])
 
     @staticmethod
     def when(id, on, off=None):
@@ -224,6 +224,9 @@ class Face:
         shutil.copy(os.path.join(ROOT, 'collection3-debug.keystore'), os.path.join(self.dir, 'collection3-debug.keystore'))
         size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(main) for f in fs)
         px = sum(im.width * im.height * 4 for n, im in self.images.items() if n in used)
+        from check import check
+        for e in check(os.path.join(main, 'res', 'raw', 'watchface.xml'))[:8]:
+            print('  NOT VALID:', e)
         print(f'{self.series}-{self.name}: {len(used)} sprites, {size // 1024} KB on disk, {px / 1e6:.1f} MB decoded')
 
     def _w(self, rel, s):

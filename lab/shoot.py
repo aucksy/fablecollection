@@ -7,7 +7,7 @@ Each tour line:  name | FaceDir | config overrides | options
   overrides:  theme=2 pureBlack=TRUE
   options:    time=22:14:05  date=2026-06-17  tilt=3:2:9  aod=0  batt=34  wait=8  wake=1
 Every shot writes shots/<name>.png (awake) and shots/<name>~aod.png (ambient).
-wake=1 also films the watch as it wakes: shots/<name>~wake.png is a sheet of frames, 0.1 s apart.
+wake=1 also films the watch as it wakes: shots/<name>~wake.mp4 (forge/strip.py turns it into a sheet of frames).
 """
 import calendar, os, re, subprocess, sys, time
 
@@ -71,8 +71,7 @@ def film(name):
     time.sleep(1.0)
     sh('input keyevent KEYCODE_WAKEUP')
     p.wait(timeout=20)
-    adb('pull', '/sdcard/w.mp4', 'w.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'w.mp4', '-vf', 'fps=10,scale=227:227,tile=10x4', '-frames:v', '1', f'shots/{name}~wake.png'])
+    adb('pull', '/sdcard/w.mp4', f'shots/{name}~wake.mp4')
 
 
 rows = []
@@ -101,11 +100,15 @@ for i, (name, face, conf, opts) in enumerate(rows):
         print(f'::error::{name}: not accepted: {res}')
         bad += 1
         continue
+    if i == 0:  # a first sleep and wake clears the system's one-time Hello screen
+        for k in ('HOME', 'SLEEP', 'WAKEUP', 'HOME'):
+            sh(f'input keyevent KEYCODE_{k}')
+            time.sleep(2)
     time.sleep(float(o.get('wait', 5)))
     sh('input keyevent KEYCODE_WAKEUP')
     home()
     cap(name)
-    for ln in sh("logcat -d | grep -iE 'DeclarativeWatchFace|DWF|wff' | grep -E ' [EW] '").splitlines()[:12]:
+    for ln in sh("logcat -d | grep -iE 'DWF|wff' | grep -E ' [EW] ' | grep -vE 'Path is empty|FrameTimer|channel'").splitlines()[:12]:
         print('   ', ln[:220])
     if o.get('aod', '1') == '1':
         sh('input keyevent KEYCODE_SLEEP')

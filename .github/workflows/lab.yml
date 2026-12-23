@@ -54,4 +54,4 @@ jobs:
         if: always()
         with:
           name: shots-${{ matrix.shard }}
-          path: shots/*.png
+          path: shots/*

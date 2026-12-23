@@ -92,7 +92,6 @@
           </BooleanConfiguration>
         </Group>
       </ListOption>
-      <ListOption id="2"/>
     </ListConfiguration>
     <Group name="printing" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" startOffset="0.0" interpolation="EASE_IN_OUT"/>
@@ -115,7 +114,7 @@
                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
               </PartImage>
               <PartText x="0" y="24" width="100" height="32">
-                <Text align="CENTER" ellipsis="FALSE">
+                <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
                   <Font family="marcellus_regular" size="25" color="[CONFIGURATION.tone.4]">
                     <Template>
                       %s<Parameter expression="[COMPLICATION.TEXT]"/>
@@ -127,7 +126,7 @@
           </Compare>
           <Default>
             <PartText x="0" y="0" width="100" height="56">
-              <Text align="CENTER" ellipsis="FALSE">
+              <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
                 <Font family="marcellus_regular" size="25" color="[CONFIGURATION.tone.4]">
                   <Template>
                     %s<Parameter expression="[COMPLICATION.TEXT]"/>
