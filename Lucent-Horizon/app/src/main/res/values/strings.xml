@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Horizon</string>
+    <string name="cfg_ink">Time colour</string>
+    <string name="ink_0">White</string>
+    <string name="ink_1">Sun</string>
+    <string name="ink_2">Rose</string>
+    <string name="ink_3">Mint</string>
+    <string name="ink_4">Sky</string>
+    <string name="cfg_weather">Real weather</string>
+    <string name="cfg_parallax">Hills follow the wrist</string>
+    <string name="slot_1">In the sky</string>
+</resources>

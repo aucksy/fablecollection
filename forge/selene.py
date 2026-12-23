@@ -3,6 +3,7 @@
 The moon is a small world with seas and craters, lit by the sun from the right side for every day of its month.
 The dial is star glass: tilt the wrist and other sparks light up.
 """
+import moon
 from parts import *
 
 f = Face('Lucent', 'Selene', 'Selene', 'Tonight’s real moon over a dial of star glass.')
@@ -17,83 +18,10 @@ TONES = [  # name, glass, sparks, second sparks, metal, ink
 ]
 GLASS, SPARK, SPARK2, METAL, INK = (cfg('tone', i) for i in range(5))
 RM = 112  # moon radius on the dial
-rng = np.random.default_rng(42)
 
 
-# ---------- the moon ----------
-def moon_maps(n):
-    """Height and colour of the near side, on a unit disc. Seas sit where the real ones sit."""
-    a_ = (np.arange(n, dtype=np.float32) + 0.5) / n * 2 - 1
-    x, y = np.meshgrid(a_, a_)
-    z = np.sqrt(np.clip(1 - x * x - y * y, 0, 1))
-    mv = Canvas(2.0, n / 2.0)
-    warp = [lum_noise(mv, 0.30, s_, 6) for s_ in (5, 6)]
-    wx, wy = x + 0.052 * warp[0], y + 0.052 * warp[1]
-    sea = np.zeros_like(x)
-    for cx, cy, rx, ry, k in [(-.25, -.53, .29, .27, 1), (.27, -.45, .19, .17, 1), (.46, -.14, .23, .19, 1), (.80, -.29, .085, .12, 1), (.72, .10, .12, .18, .9),
-                              (.52, .27, .09, .10, .85), (-.25, .36, .20, .15, .85), (-.58, .41, .10, .11, .95), (-.70, -.32, .20, .30, .9), (-.64, .02, .20, .22, .8),
-                              (-.38, .14, .16, .13, .8), (0, -.82, .34, .045, .7), (.06, -.23, .09, .07, .75), (-.48, -.20, .20, .16, .75), (.31, -.27, .12, .10, .8)]:
-        d = np.hypot((wx - cx) / rx, (wy - cy) / ry)
-        sea = 1 - (1 - sea) * (1 - k * smooth(1.30, 0.62, d))
-    fine, mid = lum_noise(mv, 0.05, 9, 5), lum_noise(mv, 0.16, 15, 5)
-    sea = np.clip(sea * (1 + 0.16 * mid), 0, 1)
-    alb = 0.77 + 0.055 * fine + 0.035 * mid - sea * (0.35 + 0.03 * fine)
-    h = (1 - 0.75 * sea) * 0.0045 * lum_noise(mv, 0.06, 11, 5)
-    cr = [(-.14, .69, .040, 1), (-.33, -.17, .046, 1), (-.60, -.14, .022, 1), (-.67, -.40, .020, 1), (.86, .15, .05, .3), (-.05, -.11, .05, .1), (.02, .22, .055, .1),
-          (-.03, .15, .045, .1), (.33, .37, .04, .1), (-.12, .84, .05, .1), (.18, .60, .04, .1), (-.42, .72, .05, .1)]
-    for _ in range(900):  # small craters, crowded in the southern highlands
-        t_, q_ = rng.uniform(0, 2 * np.pi), math.sqrt(rng.uniform(0, 0.97))
-        px, py = q_ * math.cos(t_), q_ * math.sin(t_)
-        if sea[int((py + 1) / 2 * (n - 1)), int((px + 1) / 2 * (n - 1))] > 0.4 and rng.random() < 0.85:
-            continue
-        if py < 0 and rng.random() < 0.35:
-            continue
-        cr.append((px, py, 0.005 + 0.024 * rng.random() ** 4.0, 0.10))
-    rays = np.zeros_like(x)
-    for px, py, r_, bright in cr:
-        fz = max(0.25, math.sqrt(max(0.0, 1 - px * px - py * py)))  # craters flatten towards the limb
-        ang = math.atan2(py, px)
-        half = r_ * 3.2
-        i0, i1 = [int(np.clip((v + 1) / 2 * n, 0, n)) for v in (px - half, px + half)]
-        j0, j1 = [int(np.clip((v + 1) / 2 * n, 0, n)) for v in (py - half, py + half)]
-        if i1 <= i0 or j1 <= j0:
-            continue
-        s_ = (slice(j0, j1), slice(i0, i1))
-        u = ((x[s_] - px) * math.cos(ang) + (y[s_] - py) * math.sin(ang)) / fz
-        w = -(x[s_] - px) * math.sin(ang) + (y[s_] - py) * math.cos(ang)
-        d = np.hypot(u, w) / r_
-        h[s_] += r_ * (0.30 if r_ > 0.02 else 0.22) * (np.exp(-((d - 1) / 0.22) ** 2) * 0.55 - np.exp(-(d / 0.72) ** 4) * 0.75)
-        alb[s_] += bright * 0.16 * np.exp(-(d / 1.3) ** 2)
-        if bright == 1:
-            dx, dy = x - px, y - py
-            dd, tt = np.hypot(dx, dy), np.arctan2(dy, dx)
-            k = np.random.default_rng(int(abs(px) * 1e4)).uniform(0, 6.28, 5)
-            streak = np.clip(sum(np.cos(tt * m + k[i]) for i, m in enumerate((5, 9, 13, 17, 23))) / 2.4, 0, 1) ** 1.6
-            reach = 0.62 if py > 0.6 else 0.20
-            rays = np.maximum(rays, (streak * 0.6 + 0.12) * np.exp(-dd / (reach * 0.55)) * (r_ / 0.044))
-    alb = np.clip(alb + 0.26 * rays, 0.15, 1.05)
-    tint = np.stack([1.0 + 0.02 * (1 - sea), 0.975 + 0 * sea, 0.93 + 0.055 * sea], -1)
-    return x, y, z, h, alb, tint
-
-
-N = 660
-mx, my, mz, mh, malb, mtint = moon_maps(N)
-gy, gx = np.gradient(cv2.GaussianBlur(mh, (0, 0), 0.8), 2 / N)
-mn = np.stack([mx - gx * 1.0, my - gy * 1.0, mz], -1)
-mn /= np.linalg.norm(mn, axis=-1, keepdims=True) + 1e-6
-disc = np.clip((1 - np.hypot(mx, my)) * N / 2, 0, 1)
 D = 2 * RM + 2
-moons = []
-for i in range(30):
-    p = 2 * math.pi * (i + 0.5) / 29.53
-    L = np.array([math.sin(p), 0, -math.cos(p)])
-    nl = np.clip(mn @ L, 0, None)
-    smoothnl = np.clip(mx * L[0] + mz * L[2], 0, None)
-    lit = nl / (nl + np.clip(mz, 0.05, 1) + 1e-4) * 2 * smooth(0, 0.09, smoothnl)
-    earth = 0.020 + 0.022 * max(0.0, math.cos(p))
-    rgb = malb[..., None] * mtint * (0.80 * lit[..., None]) + malb[..., None] * earth * np.array([0.72, 0.88, 1.15]) * (0.5 + 0.5 * mz[..., None])
-    im = np.dstack([rgb * 1.02, disc]).astype(np.float32)
-    moons.append(f.art(f'moon_{i:02d}', finish(im, (D, D)), x=240 - D // 2, y=240 - D // 2, trim=False, webp=90))
+moons = [f.art(f'moon_{i:02d}', im, x=240 - D // 2, y=240 - D // 2, trim=False, webp=90) for i, im in enumerate(moon.moons(D))]
 
 # ---------- star glass ----------
 r = cv.r
@@ -190,16 +118,7 @@ AGE = '[MOON_PHASE_POSITION]'
 S = '[SECOND_MILLISECOND]'
 
 
-def tonight():
-    """One picture for each day of the moon's age: a tree of questions, five deep, so the watch never asks thirty."""
-    def pick(lo, hi):
-        if hi - lo == 1:
-            return sprite(moons[lo])
-        mid = (lo + hi) // 2
-        return cond(f'{AGE} &lt; {mid}', pick(lo, mid), pick(mid, hi), f'd{lo}_{hi}')
-    return pick(0, 30)
-
-
+tonight = lambda: moon.tonight(moons)
 twinkle = lambda i, k, off: transform('alpha', f'clamp(120 + 150 * sin(rad({TILT} * {k} + {S} * 12 + {off})), 25, 255)')
 moving = lambda i, dx: [transform('x', f'{TILT} * {dx}')]
 scene = [
