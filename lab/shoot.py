@@ -101,12 +101,13 @@ for i, (name, face, conf, opts) in enumerate(rows):
         bad += 1
         continue
     if i == 0:  # a first sleep and wake clears the system's one-time Hello screen
-        for k in ('HOME', 'SLEEP', 'WAKEUP', 'HOME'):
+        for k in ('SLEEP', 'WAKEUP'):
             sh(f'input keyevent KEYCODE_{k}')
             time.sleep(2)
     time.sleep(float(o.get('wait', 5)))
     sh('input keyevent KEYCODE_WAKEUP')
     home()
+    print('   on top:', sh('dumpsys activity activities | grep -m1 topResumedActivity')[-100:], '|', sh('dumpsys window | grep -m1 mCurrentFocus')[-90:])
     cap(name)
     for ln in sh("logcat -d | grep -iE 'DWF|wff' | grep -E ' [EW] ' | grep -vE 'Path is empty|FrameTimer|channel'").splitlines()[:12]:
         print('   ', ln[:220])

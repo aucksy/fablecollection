@@ -49,6 +49,14 @@ class Canvas:
         v.sl = (slice(c, d), slice(a, b))
         return v
 
+    def zoom(self, k):
+        """The same tile with every unit k times bigger, so a part can be drawn once and used at any size."""
+        v = object.__new__(Canvas)
+        v.size, v.ss, v.n, v.sl = self.size, self.ss * k, self.n, self.sl
+        v.x, v.y = self.x / k, self.y / k
+        v.origin = (self.x[0, 0] - 0.5 / self.ss, self.y[0, 0] - 0.5 / self.ss)
+        return v
+
     def around(self, deg, r, half):
         """Window centred on polar position (deg clockwise from 12, radius r)."""
         a = math.radians(deg)

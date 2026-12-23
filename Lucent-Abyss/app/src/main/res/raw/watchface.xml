@@ -102,11 +102,7 @@
               </PartImage>
               <PartText x="0" y="13" width="46" height="19">
                 <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
-                  <Font family="sairasemicondensed_700" size="24" color="#fff4f6f8">
-                    <Template>
-                      %s<Parameter expression="[COMPLICATION.TEXT]"/>
-                    </Template>
-                  </Font>
+                  <Font family="sairasemicondensed_700" size="24" color="#fff4f6f8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                 </Text>
               </PartText>
             </Group>
@@ -114,11 +110,7 @@
           <Default>
             <PartText x="0" y="0" width="46" height="32">
               <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
-                <Font family="sairasemicondensed_700" size="24" color="#fff4f6f8">
-                  <Template>
-                    %s<Parameter expression="[COMPLICATION.TEXT]"/>
-                  </Template>
-                </Font>
+                <Font family="sairasemicondensed_700" size="24" color="#fff4f6f8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
               </Text>
             </PartText>
           </Default>
@@ -141,11 +133,7 @@
               </PartImage>
               <PartText x="0" y="23" width="88" height="31">
                 <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
-                  <Font family="sairasemicondensed_600" size="23" color="[CONFIGURATION.tone.4]">
-                    <Template>
-                      %s<Parameter expression="[COMPLICATION.TEXT]"/>
-                    </Template>
-                  </Font>
+                  <Font family="sairasemicondensed_600" size="23" color="[CONFIGURATION.tone.4]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                 </Text>
               </PartText>
             </Group>
@@ -159,20 +147,12 @@
                 <Group name="withTitle" x="0" y="0" width="88" height="54">
                   <PartText x="0" y="0" width="88" height="23">
                     <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
-                      <Font family="sairasemicondensed_600" size="14.3" color="[CONFIGURATION.tone.4]">
-                        <Template>
-                          %s<Parameter expression="[COMPLICATION.TITLE]"/>
-                        </Template>
-                      </Font>
+                      <Font family="sairasemicondensed_600" size="14.3" color="[CONFIGURATION.tone.4]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </Text>
                   </PartText>
                   <PartText x="0" y="23" width="88" height="31">
                     <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
-                      <Font family="sairasemicondensed_600" size="23" color="[CONFIGURATION.tone.4]">
-                        <Template>
-                          %s<Parameter expression="[COMPLICATION.TEXT]"/>
-                        </Template>
-                      </Font>
+                      <Font family="sairasemicondensed_600" size="23" color="[CONFIGURATION.tone.4]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                   </PartText>
                 </Group>
@@ -180,11 +160,7 @@
               <Default>
                 <PartText x="0" y="0" width="88" height="54">
                   <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
-                    <Font family="sairasemicondensed_600" size="23" color="[CONFIGURATION.tone.4]">
-                      <Template>
-                        %s<Parameter expression="[COMPLICATION.TEXT]"/>
-                      </Template>
-                    </Font>
+                    <Font family="sairasemicondensed_600" size="23" color="[CONFIGURATION.tone.4]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                   </Text>
                 </PartText>
               </Default>

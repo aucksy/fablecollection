@@ -28,10 +28,19 @@ TILT = '(clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y]
 
 
 def a(**kw):
+    for k in ('x', 'y', 'width', 'height'):  # the format wants whole numbers here
+        if isinstance(kw.get(k), float):
+            kw[k] = int(round(kw[k]))
     return ''.join(f' {k}="{v}"' for k, v in kw.items() if v is not None)
 
 
+INLINE = ('Font', 'Template', 'Upper', 'Lower', 'BitmapFont', 'Parameter')  # a line break in here is a visible space on the watch
+
+
 def tag(name, attrs='', *kids):
+    if name in INLINE:
+        body = ''.join(k for k in kids if k)
+        return f'<{name}{attrs}>{body}</{name}>' if body else f'<{name}{attrs}/>'
     body = '\n'.join(k for k in kids if k)
     return f'<{name}{attrs}>\n{indent(body)}\n</{name}>' if body else f'<{name}{attrs}/>'
 
@@ -137,8 +146,8 @@ class Face:
         """Register a finished PIL image. With a canvas it lands where it was drawn."""
         from PIL import Image
         if cv is not None:
-            x = int(round(cv.x[0, 0] - 0.5 / cv.ss + 240))
-            y = int(round(cv.y[0, 0] - 0.5 / cv.ss + 240))
+            ox, oy = getattr(cv, 'origin', (cv.x[0, 0] - 0.5 / cv.ss, cv.y[0, 0] - 0.5 / cv.ss))
+            x, y = int(round(ox + 240)), int(round(oy + 240))
         x, y = x or 0, y or 0
         if trim and img.mode == 'RGBA':
             box = img.getchannel('A').point(lambda v: 255 if v > 2 else 0).getbbox()

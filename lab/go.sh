@@ -9,4 +9,4 @@ for i in $(seq 1 12); do ID=$(gh run list -R $R -b "$B" -w lab -L 5 --json datab
 for i in $(seq 1 90); do s=$(gh run view $ID -R $R --json status -q .status 2>/dev/null); [ "$s" = completed ] && break; sleep 15; done
 echo "run $ID"; gh run view $ID -R $R --json jobs -q '.jobs[]|"\(.name): \(.conclusion)"'
 rm -rf "$OUT.tmp"; mkdir -p "$OUT.tmp" "$OUT"; gh run download $ID -R $R -D "$OUT.tmp" 2>/dev/null
-find "$OUT.tmp" -name '*.png' -exec mv -f {} "$OUT/" \; ; rm -rf "$OUT.tmp"; ls "$OUT" | wc -l
+find "$OUT.tmp" \( -name '*.png' -o -name '*.mp4' \) -exec mv -f {} "$OUT/" \; ; rm -rf "$OUT.tmp"; ls "$OUT" | wc -l

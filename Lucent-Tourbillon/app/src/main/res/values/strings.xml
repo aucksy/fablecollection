@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Tourbillon</string>
+    <string name="cfg_tone">Dial</string>
+    <string name="tone_0">Night Blue</string>
+    <string name="tone_1">Ivory</string>
+    <string name="tone_2">Onyx</string>
+    <string name="tone_3">Imperial Green</string>
+    <string name="tone_4">Burgundy</string>
+    <string name="tone_5">Ice</string>
+    <string name="cfg_beat">Moving balance</string>
+</resources>

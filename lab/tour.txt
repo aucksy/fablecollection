@@ -1,7 +1,13 @@
 # name | FaceDir | overrides | options
-soleil-0 | Lucent-Soleil | | wake=1
-abyss-0 | Lucent-Abyss | | wake=1
-abyss-1 | Lucent-Abyss | tone=1 lume=1 | time=21:40:17 tilt=4:2:8
+warm-a | Zz-Probe | | aod=0
+warm-b | Zz-Probe | | aod=0
+warm-c | Zz-Probe | | aod=0
+warm-d | Zz-Probe | | aod=0
+warm-e | Zz-Probe | | aod=0
+warm-f | Zz-Probe | | aod=0
+tourb-0 | Lucent-Tourbillon | | wake=1
+tourb-1 | Lucent-Tourbillon | tone=1 | time=13:52:21 aod=0
+tourb-5 | Lucent-Tourbillon | tone=5 | time=16:25:50 aod=0 batt=22
+abyss-0 | Lucent-Abyss | |
 abyss-3 | Lucent-Abyss | tone=3 | time=14:52:05 aod=0
-soleil-9 | Lucent-Soleil | tone=9 finish=2 | time=13:52:20 aod=0
-soleil-5 | Lucent-Soleil | tone=5 | time=19:22:48 tilt=4:2:8
+soleil-0 | Lucent-Soleil | |
