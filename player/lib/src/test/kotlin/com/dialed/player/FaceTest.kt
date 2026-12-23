@@ -164,6 +164,19 @@ class FaceTest {
         }
     }
 
+    /** The way the app reads a face: through Android resources, by name. The build puts Lucent-Soleil's in for this. */
+    @Test fun readsFromAnApk() {
+        val app = org.robolectric.RuntimeEnvironment.getApplication()
+        val a = FacePlayer(ResFaceSource(app.resources, app.packageName))
+        val b = player("Lucent-Soleil")
+        val st = FaceState(1781690916500L, TimeZone.getTimeZone("UTC"), choices = mapOf("tone" to "2"), locale = Locale.US)
+        val u = IntArray(size * size).also { render(a, st).getPixels(it, 0, size, 0, 0, size, size) }
+        val v = IntArray(size * size).also { render(b, st).getPixels(it, 0, size, 0, 0, size, size) }
+        assertTrue("same picture from an APK and a folder", u.contentEquals(v))
+        assertTrue(a.warnings.toString(), a.warnings.isEmpty())
+        assertTrue(a.settings.map { it.title }.toString(), a.settings.map { it.title } == b.settings.map { it.title } && a.settings[0].title != "cfg_tone")
+    }
+
     @Test fun everyFaceDraws() {
         for (name in faces()) {
             val p = player(name)
@@ -212,8 +225,15 @@ class FaceTest {
     }
 
     private companion object {
-        const val LIMIT_AWAKE = 255f // set from evidence after the first runs
-        const val LIMIT_AMBIENT = 255f
-        val LIMITS = mapOf<String, Float>()
+        // Mean difference per channel, 0..255. Edges of text and lines alone give 0.5 to 1.8 between two font renderers.
+        const val LIMIT_AWAKE = 2.1f
+        const val LIMIT_AMBIENT = 1f
+        val LIMITS = mapOf(
+            // The lab watch had no heart or step data, so two gauge needles are missing in these photos.
+            "Vakt-GT" to 3f, "Vakt-NightWatch" to 3f, "Vakt-One" to 3f, "Vakt-Meridian" to 3f,
+            // The new faces, held tighter. What is left is the second hand.
+            "soleil-0" to 1.3f, "soleil-5" to 1.3f, "soleil-9" to 1.3f, "abyss-1" to 1.3f,
+            "soleil-0~aod" to 0.4f, "soleil-5~aod" to 0.4f, "abyss-1~aod" to 0.4f,
+        )
     }
 }

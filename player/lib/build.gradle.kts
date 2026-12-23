@@ -13,6 +13,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    if (rootProject.name == "face-player") {
+        // Only in this library's own CI: one real face as Android resources, to test ResFaceSource.
+        sourceSets.getByName("debug").res.srcDir(rootProject.projectDir.parentFile.resolve("Lucent-Soleil/app/src/main/res"))
+    }
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {
