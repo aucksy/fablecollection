@@ -51,7 +51,7 @@ class FaceTest {
             "WATCH_BATTERY" -> SlotData(text = "78", icon = SlotIcon.BATTERY, value = 78f, max = 100f)
             "STEP_COUNT" -> SlotData(text = "$steps", value = steps.toFloat(), max = 10000f, target = 10000f)
             "SUNRISE_SUNSET" -> SlotData(text = "--", icon = SlotIcon.SUN)
-            "NEXT_EVENT" -> SlotData(text = "--")
+            "NEXT_EVENT" -> SlotData(type = "EMPTY")
             "UNREAD_NOTIFICATION_COUNT" -> SlotData(text = "0", icon = SlotIcon.BELL)
             "HEART_RATE" -> SlotData(type = "EMPTY")
             "WORLD_CLOCK" -> SlotData(text = "6:08AM")
@@ -68,9 +68,14 @@ class FaceTest {
     private val shot = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
     private val px = IntArray(size * size)
 
+    private var dim = false
+
     private fun render(p: FacePlayer, st: FaceState): Bitmap {
         shot.eraseColor(0)
-        p.draw(Canvas(shot), size.toFloat(), st)
+        val c = Canvas(shot)
+        p.draw(c, size.toFloat(), st)
+        // The watch's system dims every always-on picture evenly; the face does not ask for it.
+        if (dim) c.drawColor(Color.argb((255 * 0.148f).toInt(), 0, 0, 0))
         return shot
     }
 
@@ -123,6 +128,7 @@ class FaceTest {
                 // The new faces' slots are left out: on the watch their text was cut by white space in the XML.
                 val skip = s.face.startsWith("Lucent")
                 val amb = if (mode == "") 0f else 1f
+                dim = amb == 1f
                 fun err(l: Float, n: Int): Float { render(p, state(p, s, l, n, amb)); return error(want, p, skip) }
                 if (mode == "") {
                     // The emulator's step counter and the delay of the photo are unknown, so find them.
@@ -137,26 +143,10 @@ class FaceTest {
                 if (e > limit) bad.add("${s.name}$mode %.2f > %.2f".format(Locale.US, e, limit))
             }
         }
+        dim = false
         File(out, "errors.txt").writeText(report.toString())
         println(report)
         assertTrue("too far from the photo: $bad", bad.isEmpty())
-    }
-
-    @Test fun letterSpacing() {
-        try {
-            for (s in shots().filter { !it.face.startsWith("Lucent") }) {
-                val photo = BitmapFactory.decodeFile(File(photos, "${s.name}.png").path)
-                val want = IntArray(size * size).also { photo.getPixels(it, 0, size, 0, 0, size, size) }
-                val row = StringBuilder()
-                for (fl in listOf(Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG, Paint.SUBPIXEL_TEXT_FLAG, 0)) for (k in listOf(0f, 0.9f, 1f)) {
-                    Tune.flags = fl; Tune.spacing = k
-                    val p = player(s.face)
-                    render(p, state(p, s, 5.5f, 0, 0f))
-                    row.append(" %5.2f".format(Locale.US, error(want, p, false)))
-                }
-                println("TUNE %-24s%s".format(s.name, row))
-            }
-        } finally { Tune.flags = Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG; Tune.spacing = 1f }
     }
 
     /** Which tilt gives the light of the tilted photos. Printed, so tiltAngle() rests on evidence. */

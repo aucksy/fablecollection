@@ -8,6 +8,7 @@ import android.graphics.Typeface
 import android.text.TextPaint
 import android.text.TextUtils
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.max
 
@@ -159,18 +160,12 @@ internal class Seg(val text: Str, val deco: Deco?)
 
 internal class FontSpec(val face: Typeface?, val size: Num, val color: Col, val spacing: Num, val segs: Array<Seg>)
 
-/** Test knobs, to learn from the photos how the watch spaces letters. */
-internal object Tune {
-    var spacing = 1f
-    var flags = Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG
-}
-
 /** Text, TextCircular and TimeText drawn with a real font. */
 internal class WordsNode(
     f: Frame, private val font: FontSpec, private val align: Int, private val ellipsis: Boolean, private val fit: Boolean, private val maxLines: Int,
     private val arc: Array<Num>? = null, private val clockwise: Boolean = true,
 ) : Framed(f) {
-    private val paint = TextPaint(Paint.ANTI_ALIAS_FLAG or Tune.flags).apply { typeface = font.face }
+    private val paint = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply { typeface = font.face }
     private val fm = Paint.FontMetrics()
     private val now = arrayOfNulls<String>(font.segs.size)
     private var w = -1f
@@ -193,7 +188,7 @@ internal class WordsNode(
         val nw = f.w.get(e)
         val nh = f.h.get(e)
         val ns = font.size.get(e)
-        val sp = font.spacing.get(e) * Tune.spacing
+        val sp = font.spacing.get(e)
         var same = nw == w && nh == h && ns == size && sp == space
         for (i in now.indices) { val s = font.segs[i].text.get(e); if (s !== now[i]) { if (s != now[i]) same = false; now[i] = s } }
         if (same) return
@@ -213,9 +208,9 @@ internal class WordsNode(
         val out = ArrayList<Run>()
         val one = now.singleOrNull()
         var lines = 1
-        if (arc == null && one != null && all > w + 0.5f && maxLines != 1 && ' ' in one.trim()) {
+        if (arc == null && one != null && all > w * 1.03f && maxLines != 1 && ' ' in one.trim()) {
             lines = wrap(one, out)
-        } else if (arc == null && one != null && all > w + 0.5f && ellipsis) {
+        } else if (arc == null && one != null && all > w * 1.03f && ellipsis) {
             val s = TextUtils.ellipsize(one, paint, w, TextUtils.TruncateAt.END).toString()
             out.add(Run(s, 0, start(paint.measureText(s)), 0))
         } else {
@@ -254,7 +249,8 @@ internal class WordsNode(
         layout(e)
         if (runs.isEmpty()) return
         paint.textSize = used
-        paint.letterSpacing = space
+        // Seen in the photos: spacing under about 0.055 em is measured for the layout but not drawn (three faces, cause unknown).
+        paint.letterSpacing = if (abs(space) < 0.055f) 0f else space
         paint.blendMode = f.blend
         val col = mul(font.color.get(e), t)
         if (arc == null) {
