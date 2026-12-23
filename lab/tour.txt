@@ -5,9 +5,9 @@ warm-c | Zz-Probe | | aod=0
 warm-d | Zz-Probe | | aod=0
 warm-e | Zz-Probe | | aod=0
 warm-f | Zz-Probe | | aod=0
-selene-0 | Lucent-Selene | | date=2026-06-22
-selene-2 | Lucent-Selene | tone=2 | date=2026-06-29 time=19:18:44
-selene-s | Lucent-Selene | tone=3 side=1 seconds=TRUE | date=2026-07-06 tilt=3:2:9 aod=0
-filament-0 | Lucent-Filament | | time=10:28:30
-filament-1 | Lucent-Filament | gas=1 | time=21:37:12
-soleil-0 | Lucent-Soleil | |
+horizon-0 | Lucent-Horizon | | time=17:32:10
+horizon-1 | Lucent-Horizon | | time=11:05:10 tilt=4:3:8 aod=0
+horizon-2 | Lucent-Horizon | | time=06:20:10 aod=0
+horizon-3 | Lucent-Horizon | | time=22:40:10 date=2026-06-24
+horizon-4 | Lucent-Horizon | ink=1 | time=19:05:10 aod=0
+abyss-0 | Lucent-Abyss | |
