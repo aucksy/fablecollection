@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Filament</string>
+    <string name="cfg_gas">Gas</string>
+    <string name="gas_0">Neon</string>
+    <string name="gas_1">Mercury</string>
+    <string name="gas_2">Argon</string>
+    <string name="gas_3">Phosphor</string>
+    <string name="gas_4">Ember</string>
+    <string name="cfg_flicker">Soft flicker</string>
+    <string name="slot_1">Top plate</string>
+    <string name="slot_2">Bottom plate</string>
+</resources>
