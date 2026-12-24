@@ -23,7 +23,7 @@ pm, ph, moon = ball('minute', 13), ball('hour', 10), svg(f, 'moon', '<circle cx=
 band = svg(f, 'band', '<ellipse cx="225" cy="225" rx="19" ry="5" fill="none" stroke="#fff" stroke-width="2.2" transform="rotate(-24 225 225)"/>')
 AH, AM = '[HOUR_0_11_MINUTE] * 30', '[MINUTE_SECOND] * 6'
 go = lambda n, deg, *k: group(n, transform('angle', deg), *k, pivotX=0.5, pivotY=0.5)
-orbit = lambda r, q, deg, c, w: [draw(0, 0, 480, 480, tag('Arc', a(centerX=240, centerY=240, width=2 * r * K, height=2 * r * K, startAngle=0, endAngle=0, direction='CLOCKWISE'), transform('endAngle', f'max(0.1, {deg})'), line(c, w, 'ROUND')), alpha=q)]
+orbit = lambda r, q, deg, c, w: [draw(0, 0, 480, 480, tag('Arc', a(centerX=240, centerY=240, width=2 * r * K, height=2 * r * K, startAngle=0, endAngle=0, direction='CLOCKWISE'), transform('endAngle', f'clamp({deg}, 0.1, 360)'), line(c, w, 'ROUND')), alpha=q)]
 NUM = 92
 
 

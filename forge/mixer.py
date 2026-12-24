@@ -26,7 +26,7 @@ def slider(i):
     x, v, c = XS[i], VAL[i], COL[i]
     mv = (lambda t, e: glide(t, e, 1, 'EASE_IN_OUT')) if i == 2 else (lambda t, e: transform(t, e))
     full = rect(x * K - 3.5, Y0 * K, 7, LEN, c, 3)
-    return [rect(x * K - 3.5, Y0 * K, 7, LEN, TRACK, 3), group(f'fill{i}', mv('scaleY', f'max(0.01, {v})'), full, pivotX=0.5, pivotY=round(Y1 / 450, 4)),
+    return [rect(x * K - 3.5, Y0 * K, 7, LEN, TRACK, 3), group(f'fill{i}', mv('scaleY', f'clamp({v}, 0.01, 1)'), full, pivotX=0.5, pivotY=round(Y1 / 450, 4)),
             group(f'knob{i}', mv('y', f'0 - {LEN:.1f} * {v}'), put(knobS, x, Y1), put(knob, x, Y1, tintColor=c if i > 1 else FG))]
 
 

@@ -26,7 +26,7 @@
           <Image resource="sandA"/>
         </PartImage>
         <Group name="arim" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.2122">
-          <Transform target="scaleY" value="[MINUTE] % 2 == 0 ? (min(60, ([SECOND] + 1)) / 60) : 0">
+          <Transform target="scaleY" value="[MINUTE] % 2 == 0 ? (clamp(([SECOND] + 1), 0, 60) / 60) : 0">
             <Animation duration="1" interpolation="LINEAR"/>
           </Transform>
           <PartDraw x="160" y="102" width="160" height="138">
@@ -34,7 +34,7 @@
           </PartDraw>
         </Group>
         <Group name="aneck" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-          <Transform target="scaleY" value="[MINUTE] % 2 == 0 ? 0 : 1 - (min(60, ([SECOND] + 1)) / 60)">
+          <Transform target="scaleY" value="[MINUTE] % 2 == 0 ? 0 : 1 - (clamp(([SECOND] + 1), 0, 60) / 60)">
             <Animation duration="1" interpolation="LINEAR"/>
           </Transform>
           <PartDraw x="160" y="102" width="160" height="138">
@@ -45,7 +45,7 @@
           <Image resource="sandB"/>
         </PartImage>
         <Group name="brim" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.7878">
-          <Transform target="scaleY" value="[MINUTE] % 2 == 1 ? (min(60, ([SECOND] + 1)) / 60) : 0">
+          <Transform target="scaleY" value="[MINUTE] % 2 == 1 ? (clamp(([SECOND] + 1), 0, 60) / 60) : 0">
             <Animation duration="1" interpolation="LINEAR"/>
           </Transform>
           <PartDraw x="160" y="240" width="160" height="138">
@@ -53,7 +53,7 @@
           </PartDraw>
         </Group>
         <Group name="bneck" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-          <Transform target="scaleY" value="[MINUTE] % 2 == 1 ? 0 : 1 - (min(60, ([SECOND] + 1)) / 60)">
+          <Transform target="scaleY" value="[MINUTE] % 2 == 1 ? 0 : 1 - (clamp(([SECOND] + 1), 0, 60) / 60)">
             <Animation duration="1" interpolation="LINEAR"/>
           </Transform>
           <PartDraw x="160" y="240" width="160" height="138">

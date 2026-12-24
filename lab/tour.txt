@@ -5,77 +5,32 @@ warm-c | Zz-Probe | | aod=0
 warm-d | Zz-Probe | | aod=0
 warm-e | Zz-Probe | | aod=0
 warm-f | Zz-Probe | | aod=0
-sextant-0 | Lucent-Sextant | |
-sector-0 | Lucent-Sector | |
-dome-0 | Lucent-Dome | |
-garden-0 | Lucent-Garden | |
-magnolia-0 | Lucent-Magnolia | |
-butterfly-0 | Lucent-Butterfly | |
-necklace-0 | Lucent-Necklace | |
-pearls-0 | Lucent-Pearls | |
-blossom-0 | Lucent-Blossom | |
-ribbon-0 | Lucent-Ribbon | |
-velvet-0 | Lucent-Velvet | |
-city-0 | Lucent-City | |
-beach-0 | Lucent-Beach | |
-theatre-0 | Lucent-Theatre | |
-planets-0 | Lucent-Planets | |
-cablecar-0 | Lucent-CableCar | |
-dominoes-0 | Lucent-Dominoes | |
-pendulums-0 | Lucent-Pendulums | |
-tape-0 | Lucent-Tape | |
-record-0 | Lucent-Record | |
-wheels-0 | Lucent-Wheels | |
 hourglass-0 | Lucent-Hourglass | |
-radio-0 | Lucent-Radio | |
-mixer-0 | Lucent-Mixer | |
-scales-0 | Lucent-Scales | |
-circuit-0 | Lucent-Circuit | |
-pace-0 | Lucent-Pace | |
-meter-0 | Lucent-Meter | |
-orbit-0 | Lucent-Orbit | |
-cockpit-0 | Lucent-Cockpit | |
-summit-0 | Lucent-Summit | |
-map-0 | Lucent-Map | |
+hourglass-1 | Lucent-Hourglass | look=2 | time=18:25:20 batt=60
 words-0 | Lucent-Words | |
-water-0 | Lucent-Water | |
-paper-0 | Lucent-Paper | |
-shutter-0 | Lucent-Shutter | |
-kintsugi-0 | Lucent-Kintsugi | |
-sextant-1 | Lucent-Sextant | look=1 | time=18:24:52 batt=100
-sector-1 | Lucent-Sector | look=2 | time=22:47:52 batt=34
-dome-1 | Lucent-Dome | look=3 | time=01:09:52 batt=8
-garden-1 | Lucent-Garden | look=4 | time=15:36:52 batt=100
-magnolia-1 | Lucent-Magnolia | look=1 | time=20:59:52 batt=34
-butterfly-1 | Lucent-Butterfly | look=2 | time=12:59:52 batt=8
-necklace-1 | Lucent-Necklace | look=3 | time=07:12:52 batt=100
-pearls-1 | Lucent-Pearls | look=4 | time=18:24:52 batt=34
-blossom-1 | Lucent-Blossom | look=1 | time=22:47:52 batt=8
-ribbon-1 | Lucent-Ribbon | look=2 | time=01:09:52 batt=100
-velvet-1 | Lucent-Velvet | look=3 | time=15:36:52 batt=34
-city-1 | Lucent-City | look=4 | time=20:59:52 batt=8
-beach-1 | Lucent-Beach | look=1 | time=12:59:52 batt=100
-theatre-1 | Lucent-Theatre | look=2 | time=07:12:52 batt=34
-planets-1 | Lucent-Planets | look=3 | time=18:24:52 batt=8
-cablecar-1 | Lucent-CableCar | look=4 | time=22:47:52 batt=100
-dominoes-1 | Lucent-Dominoes | look=1 | time=01:09:52 batt=34
-pendulums-1 | Lucent-Pendulums | look=2 | time=15:36:52 batt=8
-tape-1 | Lucent-Tape | look=3 | time=20:59:52 batt=100
-record-1 | Lucent-Record | look=4 | time=12:59:52 batt=34
-wheels-1 | Lucent-Wheels | look=1 | time=07:12:52 batt=8
-hourglass-1 | Lucent-Hourglass | look=2 | time=18:24:52 batt=100
-radio-1 | Lucent-Radio | look=3 | time=22:47:52 batt=34
-mixer-1 | Lucent-Mixer | look=4 | time=01:09:52 batt=8
-scales-1 | Lucent-Scales | look=1 | time=15:36:52 batt=100
-circuit-1 | Lucent-Circuit | look=2 | time=20:59:52 batt=34
-pace-1 | Lucent-Pace | look=3 | time=12:59:52 batt=8
-meter-1 | Lucent-Meter | look=4 | time=07:12:52 batt=100
-orbit-1 | Lucent-Orbit | look=1 | time=18:24:52 batt=34
-cockpit-1 | Lucent-Cockpit | look=2 | time=22:47:52 batt=8
-summit-1 | Lucent-Summit | look=3 | time=01:09:52 batt=100
-map-1 | Lucent-Map | look=4 | time=15:36:52 batt=34
-words-1 | Lucent-Words | look=1 | time=20:59:52 batt=8
-water-1 | Lucent-Water | look=2 | time=12:59:52 batt=100
-paper-1 | Lucent-Paper | look=3 | time=07:12:52 batt=34
-shutter-1 | Lucent-Shutter | look=4 | time=18:24:52 batt=8
-kintsugi-1 | Lucent-Kintsugi | look=1 | time=22:47:52 batt=100
+words-1 | Lucent-Words | look=2 | time=04:45:20 batt=60
+cockpit-0 | Lucent-Cockpit | |
+cockpit-1 | Lucent-Cockpit | look=2 | time=16:20:10 batt=60
+planets-0 | Lucent-Planets | |
+planets-1 | Lucent-Planets | look=2 | time=22:35:20 batt=60
+mixer-0 | Lucent-Mixer | |
+mixer-1 | Lucent-Mixer | look=2 | time=21:40:20 batt=60
+butterfly-0 | Lucent-Butterfly | |
+butterfly-1 | Lucent-Butterfly | look=2 | time=07:12:20 batt=60
+dome-0 | Lucent-Dome | |
+dome-1 | Lucent-Dome | look=2 | time=20:47:10 batt=60
+theatre-e0 | Lucent-Theatre | look=1 | time=09:59:52 aod=0 batt=60 wait=5.6
+theatre-e1 | Lucent-Theatre | look=1 | time=09:59:52 aod=0 batt=60 wait=6.4
+theatre-e2 | Lucent-Theatre | look=1 | time=09:59:52 aod=0 batt=60 wait=7.2
+paper-e0 | Lucent-Paper | look=2 | time=09:59:52 aod=0 batt=60 wait=5.6
+paper-e1 | Lucent-Paper | look=2 | time=09:59:52 aod=0 batt=60 wait=6.4
+paper-e2 | Lucent-Paper | look=2 | time=09:59:52 aod=0 batt=60 wait=7.2
+beach-e0 | Lucent-Beach | look=3 | time=09:59:52 aod=0 batt=60 wait=5.6
+beach-e1 | Lucent-Beach | look=3 | time=09:59:52 aod=0 batt=60 wait=6.4
+beach-e2 | Lucent-Beach | look=3 | time=09:59:52 aod=0 batt=60 wait=7.2
+shutter-e0 | Lucent-Shutter | look=4 | time=09:59:52 aod=0 batt=60 wait=5.6
+shutter-e1 | Lucent-Shutter | look=4 | time=09:59:52 aod=0 batt=60 wait=6.4
+shutter-e2 | Lucent-Shutter | look=4 | time=09:59:52 aod=0 batt=60 wait=7.2
+cablecar-e0 | Lucent-CableCar | look=1 | time=09:59:52 aod=0 batt=60 wait=5.6
+cablecar-e1 | Lucent-CableCar | look=1 | time=09:59:52 aod=0 batt=60 wait=6.4
+cablecar-e2 | Lucent-CableCar | look=1 | time=09:59:52 aod=0 batt=60 wait=7.2

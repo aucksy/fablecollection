@@ -35,7 +35,7 @@ heart, bolt, step = icons(f, 'heart', 'bolt', 'steps')
 go = lambda n, deg, *k: group(n, deg if '<' in deg else transform('angle', deg), *k, pivotX=0.5, pivotY=0.5)
 D = 92
 spot = ((112, 240), (368, 240))
-gauge = lambda i, v: [disc(*spot[i], D / 2 + 5, '#ff050607'), group(f'gt{i}', arc(*spot[i], D / 2, 0, 360, RIM, 7, cap='BUTT'), alpha=150), arc(*spot[i], D / 2, 0, 0, ACC, 7, end=f'max(1, 360 * {v})')]
+gauge = lambda i, v: [disc(*spot[i], D / 2 + 5, '#ff050607'), group(f'gt{i}', arc(*spot[i], D / 2, 0, 360, RIM, 7, cap='BUTT'), alpha=150), arc(*spot[i], D / 2, 0, 0, ACC, 7, end=f'clamp(360 * {v}, 1, 360)')]
 fld = lambda i, body, ic, name: note(f, i + 1, name, spot[i][0] - D / 2 + 4, spot[i][1] - D / 2, D - 8, D, 'archivo_700', 23, '#ffF2EFE5', body, icon=ic, tint=ACC, stack=True)
 done(f, [
     group('day', fade(), floor_(BG), sprite(rim, tintColor=RIM), sprite(rimT), sprite(tri, tintColor=ACC), sprite(dots, tintColor=FG), *[num(m, 'archivo_700', FG) for m in NUMS],

@@ -15,7 +15,7 @@ glass = svg(f, 'glass', '<g fill="none" stroke="#fff" stroke-linecap="round"><pa
 shine = svg(f, 'shine', '<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".34"><path d="M170 108C172 140 184 160 197 176"/><path d="M280 342C278 312 268 294 256 280"/></g>')
 stream = svg(f, 'stream', '<path d="M225 222V352" stroke="#fff" stroke-width="3.6" stroke-dasharray="8 5"/>')
 hill = svg(f, 'hill', '<path d="M196 10Q225 -14 254 10Z" transform="translate(0 40)" fill="#fff"/>')
-NEXTS = f'min(60, {NEXT})'
+NEXTS = f'clamp({NEXT}, 0, 60)'
 ODD = '[MINUTE] % 2'
 AIR = 129.5 * K  # height of one half inside the glass
 u = f'({NEXTS} / 60)'

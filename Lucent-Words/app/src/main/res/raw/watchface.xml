@@ -632,7 +632,7 @@
         <Rectangle x="0" y="0" width="220" height="2"><Fill color="[CONFIGURATION.look.1]"/></Rectangle>
       </PartDraw>
       <Group name="ink" x="0" y="0" width="480" height="480" pivotX="0.2708" pivotY="0.5">
-        <Transform target="scaleX" value="max(0.004, (([SECOND] + 1) % 60) / 59)">
+        <Transform target="scaleX" value="clamp((([SECOND] + 1) % 60) / 59, 0.004, 1)">
           <Animation duration="1" interpolation="LINEAR"/>
         </Transform>
         <PartDraw x="130" y="391" width="220" height="3">

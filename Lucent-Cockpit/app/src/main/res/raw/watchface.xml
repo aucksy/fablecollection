@@ -82,7 +82,7 @@
       </Group>
       <PartDraw x="0" y="0" width="480" height="480">
         <Arc centerX="112" centerY="240" width="92" height="92" startAngle="0" endAngle="0" direction="CLOCKWISE">
-          <Transform target="endAngle" value="max(1, 360 * [BATTERY_PERCENT] / 100)"/>
+          <Transform target="endAngle" value="clamp(360 * [BATTERY_PERCENT] / 100, 1, 360)"/>
           <Stroke color="[CONFIGURATION.look.3]" thickness="7" cap="ROUND"/>
         </Arc>
       </PartDraw>
@@ -98,7 +98,7 @@
       </Group>
       <PartDraw x="0" y="0" width="480" height="480">
         <Arc centerX="368" centerY="240" width="92" height="92" startAngle="0" endAngle="0" direction="CLOCKWISE">
-          <Transform target="endAngle" value="max(1, 360 * clamp([STEP_COUNT] / 10000, 0, 1))"/>
+          <Transform target="endAngle" value="clamp(360 * clamp([STEP_COUNT] / 10000, 0, 1), 1, 360)"/>
           <Stroke color="[CONFIGURATION.look.3]" thickness="7" cap="ROUND"/>
         </Arc>
       </PartDraw>

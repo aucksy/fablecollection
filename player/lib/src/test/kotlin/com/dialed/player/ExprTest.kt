@@ -87,7 +87,8 @@ class ExprTest {
     }
 
     @Test fun badInput() {
-        for (s in listOf("1 +", "(1", "foo(1)", "[MINUTE", "1 2", "")) assertThrows(s, IllegalArgumentException::class.java) { parse(s) }
+        for (s in listOf("1 +", "(1", "foo(1)", "max(1, 2)", // a real watch knows no max
+             "[MINUTE", "1 2", "")) assertThrows(s, IllegalArgumentException::class.java) { parse(s) }
     }
 
     private fun fmt(f: String, vararg a: Ex) = Template(f, arrayOf(*a)).get(env)

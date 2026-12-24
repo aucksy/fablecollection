@@ -109,6 +109,10 @@ for i, (name, face, conf, opts) in enumerate(rows):
     home()
     print('   on top:', sh('dumpsys activity activities | grep -m1 topResumedActivity')[-100:], '|', sh('dumpsys window | grep -m1 mCurrentFocus')[-90:])
     cap(name)
+    failed = sorted(set(re.findall(r'DWF:Expression: (.*) failed', sh("logcat -d | grep 'DWF:Expression'"))))
+    if failed:  # the watch drops such a part without a word on the screen
+        print(f'::error::{name}: the watch does not understand {failed[:4]}')
+        bad += 1
     for ln in sh("logcat -d | grep -iE 'DWF|wff' | grep -E ' [EW] ' | grep -vE 'Path is empty|FrameTimer|channel'").splitlines()[:12]:
         print('   ', ln[:220])
     if o.get('aod', '1') == '1':

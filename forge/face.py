@@ -49,6 +49,11 @@ def indent(s):
     return '\n'.join('  ' + ln for ln in s.split('\n'))
 
 
+# The words of the format's own arithmetic. There is no min and no max: use clamp. A watch drops the whole expression, with only a line in its log.
+KNOWN = set('round floor ceil fract sin cos tan asin acos atan abs clamp rand log log2 log10 sqrt cbrt exp expm1 deg rad pow numberFormat icuText '
+            'icuBestText subText textLength colorRgb colorArgb extractColorFromColors extractColorFromWeightedColors'.split())
+
+
 def transform(target, value):
     return f'<Transform target="{target}" value="{value}"/>'
 
@@ -244,6 +249,9 @@ class Face:
                   f'<Metadata key="PREVIEW_TIME" value="{preview_time}"/>',
                   tag('UserConfigurations', '', *self.config) if self.config else '',
                   tag('Scene', a(backgroundColor='#ff000000'), scene))
+        strange = {fn for v in re.findall(r'(?:value|expression)="([^"]*)"', xml) for fn in re.findall(r'\b([a-zA-Z]\w*)\(', v)} - KNOWN
+        if strange:
+            raise SystemExit(f'{self.name}: a real watch does not know {sorted(strange)}')
         self._w('app/src/main/res/raw/watchface.xml', '<?xml version="1.0" encoding="utf-8"?>\n' + HEAD + xml + '\n')
         used = {r for r in re.findall(r'resource="([^"]+)"', xml) if r[0] != '['}
         for n in sorted(used - set(self.images)):

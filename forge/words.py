@@ -35,7 +35,7 @@ u = f'({NEXT} % 60) / 59'
 done(f, [
     group('day', fade(), floor_(BG), text(140, 78, 200, 40, template('%s', Q('it is')), IT, 32, SUB), *said('d', FG, FG),
           text(90, 342, 300, 40, template('%s', PART), IT, 31, SUB),
-          rect(X0, Y - 1, X1 - X0, 2, RULE), group('ink', glide('scaleX', f'max(0.004, {u})'), rect(X0, Y - 1.4, X1 - X0, 3, ACC), pivotX=round(X0 / 480, 4), pivotY=0.5),
+          rect(X0, Y - 1, X1 - X0, 2, RULE), group('ink', glide('scaleX', f'clamp({u}, 0.004, 1)'), rect(X0, Y - 1.4, X1 - X0, 3, ACC), pivotX=round(X0 / 480, 4), pivotY=0.5),
           group('nib', glide('x', f'{X1 - X0} * {u}'), put(pen, X0 / K, Y / K, tintColor=ACC))),
     note(f, 1, 'Below the line', 165, 402, 150, 34, 'archivo_600', 23, ACC, TIME, spacing=0.10),
     group('night', awake(1.0), *said('n', '#ffA9A398', '#ffE6E0D2'), alpha=0)])

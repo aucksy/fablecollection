@@ -208,9 +208,6 @@ internal class Clamp(private val v: Ex, private val a: Ex, private val b: Ex) : 
 internal class Fn2(private val name: String, private val a: Ex, private val b: Ex) : Ex() {
     override fun num(e: Env): Double = when (name) {
         "pow" -> Math.pow(a.num(e), b.num(e))
-        "atan2" -> Math.atan2(a.num(e), b.num(e))
-        "min" -> minOf(a.num(e), b.num(e))
-        "max" -> maxOf(a.num(e), b.num(e))
         else -> { val lo = a.num(e); lo + Math.random() * (b.num(e) - lo) }
     }
 }
@@ -470,7 +467,7 @@ internal class ExprParser(private val s: String, private val source: (String) ->
         return when {
             name in Fn1.NAMES && n == 1 -> fold(Fn1(name, a[0]), a[0])
             name == "clamp" && n == 3 -> fold(Clamp(a[0], a[1], a[2]), *a.toTypedArray())
-            name in setOf("pow", "atan2", "min", "max") && n == 2 -> fold(Fn2(name, a[0], a[1]), a[0], a[1])
+            name == "pow" && n == 2 -> fold(Fn2(name, a[0], a[1]), a[0], a[1])
             name == "rand" && n == 2 -> Fn2(name, a[0], a[1])
             name == "subText" && n == 3 -> SubText(a[0], a[1], a[2])
             name == "textLength" && n == 1 -> TextLength(a[0])

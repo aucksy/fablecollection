@@ -42,7 +42,7 @@
         <RoundRectangle x="0" y="0" width="7" height="122" cornerRadiusX="3" cornerRadiusY="3"><Fill color="[CONFIGURATION.look.1]"/></RoundRectangle>
       </PartDraw>
       <Group name="fill0" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.6667">
-        <Transform target="scaleY" value="max(0.01, [HOUR_0_23_MINUTE] / 24)"/>
+        <Transform target="scaleY" value="clamp([HOUR_0_23_MINUTE] / 24, 0.01, 1)"/>
         <PartDraw x="83" y="198" width="7" height="122">
           <RoundRectangle x="0" y="0" width="7" height="122" cornerRadiusX="3" cornerRadiusY="3"><Fill color="[CONFIGURATION.look.2]"/></RoundRectangle>
         </PartDraw>
@@ -60,7 +60,7 @@
         <RoundRectangle x="0" y="0" width="7" height="122" cornerRadiusX="3" cornerRadiusY="3"><Fill color="[CONFIGURATION.look.1]"/></RoundRectangle>
       </PartDraw>
       <Group name="fill1" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.6667">
-        <Transform target="scaleY" value="max(0.01, [MINUTE_SECOND] / 60)"/>
+        <Transform target="scaleY" value="clamp([MINUTE_SECOND] / 60, 0.01, 1)"/>
         <PartDraw x="160" y="198" width="7" height="122">
           <RoundRectangle x="0" y="0" width="7" height="122" cornerRadiusX="3" cornerRadiusY="3"><Fill color="[CONFIGURATION.look.2]"/></RoundRectangle>
         </PartDraw>
@@ -78,7 +78,7 @@
         <RoundRectangle x="0" y="0" width="7" height="122" cornerRadiusX="3" cornerRadiusY="3"><Fill color="[CONFIGURATION.look.1]"/></RoundRectangle>
       </PartDraw>
       <Group name="fill2" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.6667">
-        <Transform target="scaleY" value="max(0.01, (([SECOND] + 1) % 60) / 59)">
+        <Transform target="scaleY" value="clamp((([SECOND] + 1) % 60) / 59, 0.01, 1)">
           <Animation duration="1" interpolation="EASE_IN_OUT"/>
         </Transform>
         <PartDraw x="236" y="198" width="7" height="122">
@@ -100,7 +100,7 @@
         <RoundRectangle x="0" y="0" width="7" height="122" cornerRadiusX="3" cornerRadiusY="3"><Fill color="[CONFIGURATION.look.1]"/></RoundRectangle>
       </PartDraw>
       <Group name="fill3" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.6667">
-        <Transform target="scaleY" value="max(0.01, clamp([STEP_COUNT] / 10000, 0, 1))"/>
+        <Transform target="scaleY" value="clamp(clamp([STEP_COUNT] / 10000, 0, 1), 0.01, 1)"/>
         <PartDraw x="313" y="198" width="7" height="122">
           <RoundRectangle x="0" y="0" width="7" height="122" cornerRadiusX="3" cornerRadiusY="3"><Fill color="[CONFIGURATION.look.4]"/></RoundRectangle>
         </PartDraw>
@@ -118,7 +118,7 @@
         <RoundRectangle x="0" y="0" width="7" height="122" cornerRadiusX="3" cornerRadiusY="3"><Fill color="[CONFIGURATION.look.1]"/></RoundRectangle>
       </PartDraw>
       <Group name="fill4" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.6667">
-        <Transform target="scaleY" value="max(0.01, [BATTERY_PERCENT] / 100)"/>
+        <Transform target="scaleY" value="clamp([BATTERY_PERCENT] / 100, 0.01, 1)"/>
         <PartDraw x="390" y="198" width="7" height="122">
           <RoundRectangle x="0" y="0" width="7" height="122" cornerRadiusX="3" cornerRadiusY="3"><Fill color="[CONFIGURATION.look.4]"/></RoundRectangle>
         </PartDraw>
