@@ -4,17 +4,17 @@ One Python file = one face. `forge/<key>.py` writes `Lucent-<Name>/` (generated:
 Google's rules and writes `_look/<key>.png`: LOOK AT THE PICTURE every time. A build takes about 10 to 20 seconds. Always use go.py, never run a
 face script on its own: go.py keeps the laptop from choking.
 
-## The bar
-Our eleven faces look like PHOTOS OF REAL THINGS or like finished poster art. The new ones stand next to them in a shop. So:
-- Real light: one lamp, top left. Shape -> height -> `metal()`, `lumi()`, `shadow()`. Every part throws a soft shadow and has an edge that catches light.
-  A flat coloured shape on black with thin lines is NOT good enough. Deep colour, texture (`lum_noise`, `grain_dir`), layers, depth.
-- One hero, filling the dial. At arm's length (look at the 118 px pictures) one sees at once what it is, and the TIME IS READ IN ONE SECOND.
-  Digital time: large, high contrast, never hidden by something that moves. Hands: clear difference between hour and minute.
-- Few small texts, each at least 17 px high on the 480 dial, in good contrast. No fake data, no made-up brand names, no "lorem" labels.
-  Only a classic dial may carry the word DIALED. Nothing that looks like a known maker's watch, a film, a game or a logo.
-- Something always moves, in a way that belongs to the thing (see Motion), and something special happens at each new minute or hour.
-- 4 to 6 looks that are truly different worlds (day, night, pale, bright), not only another accent. At least one light look where it fits.
-- Finish: no part cut by the round edge by accident (safe circle radius 225), no text over text, no jagged edges, no banding.
+## The bar (new, 24 Dec 2026: the owner threw out the first 7 "real thing" pictures: "awful", "crap")
+What he likes, in his words: "quite modern, different, and unique": the faces in the shop and his picks on the picker page.
+- **His pick IS the design.** Build it as it looks on the page: same layout, same lines, same calm. Make it sharper, never "richer". Do not repaint it as a photo.
+- One idea in one sentence, and the TIME makes the picture: Bloc (the time is a tile of the painting), Overprint (the figures are the art),
+  Poise (the hands are the mobile). If you can take the clock away and a picture is left, it is a picture with a clock stuck on it: start again.
+- 2 to 4 colours. A lot of empty space. Modern plain letters, large. One small smart movement.
+- Never: a real-looking flower, animal, jewel or carved thing in the middle; silk, velvet, gold trim, beads, dew drops; a fancy old serif; the time under a picture.
+- Real light and metal only on a face that IS a watch dial (Abyss, GT, Soleil), and quiet.
+- The time is read in one second at 118 px. Texts at least 17 px on the 480 dial, good contrast. No fake data, no made-up brands, nothing like a known maker, film, game or logo.
+- 4 to 6 looks, each a different mood. No part cut by the edge by accident (safe radius 225).
+- **Order of work: moving sketch, the owner says yes, then the real face.** At most 3 at a time. No helper draws a face. Nothing goes in the app without his yes on that face.
 
 ## Bones
 ```python
@@ -60,5 +60,5 @@ Under 700 KB on disk and under 14 MB decoded (the script prints both). Full-dial
 Fonts: `ls forge/fonts tools/fonts collection3-tools/fonts`. Another font: only from Google Fonts with an open licence (OFL), static ttf into forge/fonts, and tell it in your report.
 
 ## Before you say "done"
-Look at the sheet at full size and ask: would I pay for this? Is it better than the free faces on the store? What is the weakest part? Fix that, look again. Usually 5 to 10 rounds.
+Put the picture next to his pick on the picker page and next to the eleven faces. Does it look like the same family? Is it as calm? What can go? Take it out, look again.
 Check: time right at 10:08, 22:47, 12:00, 6:20; always-on; every look; 1-digit and 2-digit hours; the film row really moves and the new minute works.

@@ -1,3 +1,6 @@
+**STOPPED (24 Dec 2026). The owner threw out the art direction of this list ("awful", "crap"). Do not build from the texts below: they ask for rich real things.
+The goal stays: 6 groups of 8. The style is in HOWTO.md, "The bar". The list is made again after he says yes to the first 3 faces.**
+
 # The launch: 6 groups of 8 = 48 faces (24 Dec 2026)
 [x] = in the shop now. (id) = the owner's pick, the sketch in the picker page; keep its IDEA, draw it new and rich. NEW = my own design.
 Sketch of a pick: `../../designs/picker/src/m/*.js` (search the id), `../../designs/picker/src/c4.json`. Sketches are thin and flat: take the idea, not the look.
