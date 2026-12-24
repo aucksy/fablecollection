@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Water</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Paper</string>
+    <string name="look_1">Pond</string>
+    <string name="look_2">Copper sea</string>
+    <string name="look_3">Stone</string>
+    <string name="look_4">Night</string>
+    <string name="slot_1">Below the tanks</string>
+</resources>

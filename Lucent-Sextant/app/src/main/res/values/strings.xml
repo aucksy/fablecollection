@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Sextant</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Brass</string>
+    <string name="look_1">Night watch</string>
+    <string name="look_2">Copper</string>
+    <string name="look_3">Steel</string>
+    <string name="look_4">Verdigris</string>
+    <string name="slot_1">At three</string>
+</resources>

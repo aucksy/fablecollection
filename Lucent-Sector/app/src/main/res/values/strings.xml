@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Sector</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Porcelain</string>
+    <string name="look_1">Anthracite</string>
+    <string name="look_2">Sage</string>
+    <string name="look_3">Ivory noir</string>
+    <string name="look_4">Copper</string>
+    <string name="slot_1">Left</string>
+    <string name="slot_2">Right</string>
+    <string name="slot_3">Over the six</string>
+</resources>

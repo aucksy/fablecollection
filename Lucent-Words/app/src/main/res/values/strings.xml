@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Words</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Parchment</string>
+    <string name="look_1">Charcoal</string>
+    <string name="look_2">Rose</string>
+    <string name="look_3">Forest</string>
+    <string name="look_4">Navy</string>
+    <string name="slot_1">Below the line</string>
+</resources>

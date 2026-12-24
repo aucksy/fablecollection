@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Paper</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Kraft</string>
+    <string name="look_1">Indigo</string>
+    <string name="look_2">Night</string>
+    <string name="look_3">Sakura</string>
+    <string name="look_4">Forest</string>
+    <string name="slot_1">Paper label</string>
+    <string name="slot_2">Below</string>
+</resources>

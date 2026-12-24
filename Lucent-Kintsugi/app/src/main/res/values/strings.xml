@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Kintsugi</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Celadon</string>
+    <string name="look_1">Ink</string>
+    <string name="look_2">Indigo</string>
+    <string name="look_3">Oxblood</string>
+    <string name="look_4">Porcelain</string>
+    <string name="slot_1">Below the time</string>
+</resources>
