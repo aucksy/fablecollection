@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Cable car</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Paper</string>
+    <string name="look_1">Night line</string>
+    <string name="look_2">Pine</string>
+    <string name="look_3">Mono</string>
+    <string name="look_4">Snow</string>
+    <string name="slot_1">Upper right</string>
+</resources>

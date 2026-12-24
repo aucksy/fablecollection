@@ -136,3 +136,19 @@ def soft(f, cx, cy, r, key='soft'):
     """The round light of the ground: white, strong at cx, cy (percent), gone at r percent. Tint it with the lighter ground colour."""
     return svg(f, key, '<circle cx="225" cy="225" r="226" fill="url(#g)"/>',
                f'<radialGradient id="g" cx="{cx}%" cy="{cy}%" r="{r}%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>', trim=False)
+
+
+def area(f, key, frag, x, y, w, h, defs='', webp=0):
+    """Like svg(), for art that is larger than the dial or lies partly outside it (a sea, a curtain). x, y, w, h of the 450 drawing."""
+    ss, W, H = 2, round(w * K), round(h * K)
+    s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" preserveAspectRatio="none" width="{W * ss}" height="{H * ss}"><defs>{defs}</defs>{frag}</svg>'
+    im = Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=s, width=W * ss, height=H * ss, skip_system_fonts=True)))).convert('RGBA')
+    v = np.asarray(im, np.float32) / 255
+    pm = np.dstack([v[..., :3] * v[..., 3:4], v[..., 3]]).reshape(H, ss, W, ss, 4).mean((1, 3))
+    rgb = np.where(pm[..., 3:4] > 1e-4, pm[..., :3] / np.maximum(pm[..., 3:4], 1e-4), 0)
+    out = f.art(key, Image.fromarray(np.round(np.dstack([rgb, pm[..., 3]]) * 255).clip(0, 255).astype(np.uint8), 'RGBA'), x=0, y=0, trim=False, webp=webp)
+    return dict(out, x=round(x * K), y=round(y * K))
+
+
+stops = lambda *s: ''.join(f'<stop offset="{o}" stop-color="{c}" stop-opacity="{q}"/>' for o, c, q in s)
+vgrad = lambda i, *s: f'<linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1">{stops(*s)}</linearGradient>'

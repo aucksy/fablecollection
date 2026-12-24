@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Dominoes</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Bone</string>
+    <string name="look_1">Ice</string>
+    <string name="look_2">Table</string>
+    <string name="look_3">Candy</string>
+    <string name="look_4">Ivory</string>
+    <string name="slot_1">Below the time</string>
+</resources>

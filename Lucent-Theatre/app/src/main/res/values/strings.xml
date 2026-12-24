@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Theatre</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Evening</string>
+    <string name="look_1">Royal</string>
+    <string name="look_2">Emerald</string>
+    <string name="look_3">Cabaret</string>
+    <string name="look_4">Matinee</string>
+    <string name="slot_1">Sign over the stage</string>
+    <string name="slot_2">Below the stage</string>
+</resources>
