@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Magnolia</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Blush</string>
+    <string name="look_1">Ivory</string>
+    <string name="look_2">Midnight</string>
+    <string name="look_3">Sage</string>
+    <string name="look_4">Noir rose</string>
+    <string name="slot_1">Under the time</string>
+</resources>

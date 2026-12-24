@@ -343,7 +343,7 @@ class Look:
         k = m @ M(w / W, 0, 0, 0, h / H, 0) @ M(1, 0, 0.5, 0, 1, 0.5)
         k = M(1, 0, -0.5, 0, 1, -0.5) @ k
         scale = math.hypot(k[0, 0], k[1, 0])
-        if scale < 0.7:
+        if scale < 0.7 and (round(W * max(scale, 0.05)) >= 1 and round(H * max(scale, 0.05)) >= 1) and min(W, H) > 3:
             q = max(scale, 0.05)
             nw, nh = max(1, round(W * q)), max(1, round(H * q))
             bmp = cv2.resize(bmp, (nw, nh), interpolation=cv2.INTER_AREA)

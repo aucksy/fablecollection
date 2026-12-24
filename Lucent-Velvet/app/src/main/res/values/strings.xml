@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Velvet</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Bordeaux</string>
+    <string name="look_1">Black</string>
+    <string name="look_2">Emerald</string>
+    <string name="look_3">Midnight</string>
+    <string name="look_4">Mauve</string>
+    <string name="slot_1">Below</string>
+    <string name="slot_2">In the pearl</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Necklace</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Rose gold</string>
+    <string name="look_1">Silver</string>
+    <string name="look_2">Emerald</string>
+    <string name="look_3">Diamond</string>
+    <string name="look_4">Sapphire</string>
+    <string name="slot_1">Below the stone</string>
+</resources>

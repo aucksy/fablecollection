@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Blossom</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Rose</string>
+    <string name="look_1">Cobalt</string>
+    <string name="look_2">Garden</string>
+    <string name="look_3">Amber</string>
+    <string name="look_4">Violet</string>
+    <string name="slot_1">Under the time</string>
+</resources>

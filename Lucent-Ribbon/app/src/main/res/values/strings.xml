@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Ribbon</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Gold</string>
+    <string name="look_1">Rose</string>
+    <string name="look_2">Blush</string>
+    <string name="look_3">Emerald</string>
+    <string name="look_4">Lilac</string>
+    <string name="slot_1">Below</string>
+</resources>
