@@ -51,3 +51,18 @@ jobs:
       - run: pip install -q numpy scipy matplotlib; sudo apt-get install -yqq ffmpeg >/dev/null; mkdir -p out; python ads/music.py out
       - uses: actions/upload-artifact@v4
         with: { name: music, path: out, retention-days: 5 }
+  film:
+    needs: [plan, draw, music]
+    if: ${{ !cancelled() && needs.plan.outputs.film == '1' && needs.draw.result == 'success' && needs.music.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'frames-*', path: frames, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: music, path: music }
+      - run: pip install -q numpy pillow opencv-python-headless; sudo apt-get install -yqq ffmpeg >/dev/null; ls frames | wc -l; python ads/cut.py frames music films $(python ads/plan.py names)
+      - uses: actions/upload-artifact@v4
+        with: { name: films, path: films, retention-days: 30 }

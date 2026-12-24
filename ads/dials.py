@@ -4,6 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [H, os.path.join(os.path.dirname(H), 'forge')]
 import numpy as np
+from PIL import Image
 import shots
 
 
@@ -14,7 +15,15 @@ def state(kind, name, f):
 def one(a):
     from look import look
     n, (d, size), out = a
-    im = look('Lucent-' + d['face'], time=d['time'], tilt=d['tilt'], size=size, conf={k: str(v) for k, v in d['conf'].items()}, ambient=bool(d.get('ambient')))
+    draw = lambda face, conf: look('Lucent-' + face, time=d['time'], tilt=d['tilt'], size=size, conf={k: str(v) for k, v in conf.items()}, ambient=bool(d.get('ambient')))
+    im = draw(d['face'], d['conf'])
+    if d.get('from'):      # the new face opens from the middle, like an iris
+        old, k = draw(d['from'][0], d['from'][1]), d['open']
+        y, x = np.mgrid[:size, :size]
+        r = np.hypot(x - size / 2, y - size / 2) / (size / 2)
+        m = np.clip((k * 1.16 - r) / 0.16, 0, 1)[..., None]
+        m = m * m * (3 - 2 * m)
+        im = Image.fromarray(np.uint8(np.asarray(im.convert('RGB'), np.float32) * m + np.asarray(old.convert('RGB'), np.float32) * (1 - m) + .5))
     p = os.path.join(out, f'{n}.png')
     im.save(p, compress_level=1)
     v = np.asarray(im, np.float32)[: int(size * 0.55), int(size * .2): int(size * .8)] / 255   # the sky: the upper half

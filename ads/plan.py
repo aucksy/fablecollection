@@ -17,6 +17,8 @@ if a is None:
     print('shards=' + json.dumps(list(range(N))))
     print('film=' + ('1' if J.get('reels') and not any('frames' in r for r in J['reels']) else '0'))
     print('music=' + ('1' if J.get('music') else '0'))
+elif a == 'names':
+    print(' '.join(r['name'] for r in J.get('reels', [])))
 elif a == 'fine':
     print(' '.join(J.get('fine', [])))
 elif a == 'quality':

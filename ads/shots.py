@@ -66,13 +66,17 @@ def atelier(f):
     i = max(k for k, a in enumerate(A) if a[0] <= t + 1e-6)
     at, face, conf, col = A[i]
     col = hexc(col)
+    iris = {}
     if i:
         col = mix(hexc(A[i - 1][3]), col, (t - at) / 0.35)
+        n = round((t - at) * FPS)
+        if n < 6:
+            iris = {'from': [A[i - 1][1], A[i - 1][2]], 'open': (n + 1) / 7}
     az = lerp(-30, 26, t / 11.6) if t < 11.6 else 26 - 0.0
     az = ease(-30, 22, (t + 1.6) / 14.5)
     end = ease(0, 1, (t - 10.6) / 1.4)
     sweep = lerp(-1, 1, t / 11)
-    return base(dial=dict(face=face, conf=conf, time=clock(10, 8, 24 + math.floor(t * 15) / 15), tilt=-az * 1.2, ambient=False),
+    return base(dial=dict(face=face, conf=conf, time=clock(10, 8, 24 + math.floor(t * 15) / 15), tilt=-az * 1.2, ambient=False, **iris),
                 cam=dict(az=az, el=ease(13, 5, t / 11), dist=ease(7.9, 7.0, t / 11), shift=(0, 0.06), blur=0.05),
                 case=GRAPHITE, halo=(col, lerp(1.0, 0.25, end)), glow=lerp(1.0, 0.0, end),
                 key=((-4.4 + sweep * 1.6, 2.4 - sweep, 3.6), (0, 0, 0), (1.9, 7.0), (1.0, 0.95, 0.88), lerp(4.8, 1.6, end)),
@@ -121,20 +125,20 @@ def close(f):
     k = lambda a, b: lerp(a, b, u)
     if n == 0:   # the wheel of the tourbillon, from low, sliding
         return base(dial=dict(face='Tourbillon', conf={}, time=clock(10, 9, 20 + sec), tilt=k(-20, 10)), size=1440, case=GOLD,
-                    cam=dict(az=k(-24, -8), el=k(26, 20), dist=k(3.5, 3.1), lens=90, at=(0.0, -0.30, 0), focus=(0, -0.44, 0), blur=0.05),
+                    cam=dict(az=k(-24, -8), el=k(26, 20), dist=k(3.5, 3.1), lens=90, at=(0.0, -0.30, 0), focus=(0, -0.44, 0), blur=0.05, shift=(0, -0.07)),
                     halo=(hexc('#2a3a7a'), 0.8), key=((-3.6 + u * 2.2, 2.6, 3.0), (0, 0, 0), (0.8, 5), (1, 0.92, 0.82), 7))
     if n == 1:   # the lamps of Filament
         return base(dial=dict(face='Filament', conf={}, time=clock(10, 8, 40 + sec), tilt=k(12, -12)), size=1440, case=GRAPHITE,
-                    cam=dict(az=k(30, 18), el=k(14, 10), dist=k(3.6, 3.3), lens=90, at=(0.12, 0.05, 0), focus=(0.1, 0.05, 0), blur=0.06, roll=0),
+                    cam=dict(az=k(30, 18), el=k(14, 10), dist=k(3.6, 3.3), lens=90, at=(0.12, 0.05, 0), focus=(0.1, 0.05, 0), blur=0.06, shift=(0, -0.05)),
                     halo=(hexc('#7a3a14'), 0.8), glow=1.15, key=((3.8, 2.4, 2.4), (0, 0, 0), (0.7, 5), (1, 0.82, 0.62), 4),
                     rim=((-4.2, 0.4, 1.0), (0, 0, 0), (0.6, 4), (0.9, 0.95, 1), 4))
     if n == 2:   # light on the metal of Soleil
         return base(dial=dict(face='Soleil', conf={}, time=clock(10, 8, 52 + sec), tilt=k(-42, 42)), size=1440, case=STEEL,
-                    cam=dict(az=k(-22, 6), el=k(28, 22), dist=k(3.3, 3.6), lens=90, at=(0.18, 0.28, 0), focus=(0.15, 0.25, 0), blur=0.055),
+                    cam=dict(az=k(-22, 6), el=k(28, 22), dist=k(3.3, 3.6), lens=90, at=(0.18, 0.28, 0), focus=(0.15, 0.25, 0), blur=0.055, shift=(0, -0.10)),
                     halo=(hexc('#1d3f78'), 0.8), key=((-4.2 + 4 * u, 2.8, 3.2), (0, 0, 0), (0.8, 5), (1, 0.96, 0.9), 6))
     if n == 3:   # the water and the ring of Abyss
         return base(dial=dict(face='Abyss', conf={}, time=clock(10, 9, 5 + sec), tilt=k(20, -20)), size=1440, case=STEEL,
-                    cam=dict(az=k(36, 24), el=k(18, 24), dist=k(3.7, 3.4), lens=90, at=(0.46, 0.30, 0), focus=(0.5, 0.3, 0), blur=0.06),
+                    cam=dict(az=k(36, 24), el=k(18, 24), dist=k(3.7, 3.4), lens=90, at=(0.46, 0.30, 0), focus=(0.5, 0.3, 0), blur=0.06, shift=(0, -0.10)),
                     halo=(hexc('#0f5560'), 0.9), key=((4.0, 2.0 + u * 1.5, 2.6), (0, 0, 0), (0.7, 5), (0.9, 0.97, 1), 6))
     t2 = t - 4 * cut
     end = ease(0, 1, (t2 - 1.7) / 1.4)
@@ -155,8 +159,8 @@ def hero(face, halo, at='10:08:36', az=-16, el=9, dist=8.0, shift=(0, 0), tilt=2
                 cam=dict(az=az, el=el, dist=dist, shift=shift, blur=0.05, **kw.pop('cam', {})), **kw)
 
 
-LIGHT = dict(set='#e2d6c6', halo=(hexc('#000000'), 0), key=((-5.0, 3.6, 4.2), (0, 0, -0.6), (3.2, 3.2), (1.0, 0.94, 0.86), 27.0),
-             rim=((4.6, 0.6, 2.4), (0, 0, -0.1), (2.6, 6.0), (0.90, 0.95, 1.0), 2.4), top=((0.0, 5.2, 3.0), (0, 0, 0), (6.0, 2.4), (1, 1, 1), 6.0),
+LIGHT = dict(set='#e2d6c6', halo=(hexc('#000000'), 0), key=((-5.0, 3.6, 4.2), (0, 0, -0.6), (3.2, 3.2), (1.0, 0.95, 0.89), 37.0),
+             rim=((4.6, 0.6, 2.4), (0, 0, -0.1), (2.6, 6.0), (0.90, 0.95, 1.0), 2.4), top=((0.0, 5.2, 3.0), (0, 0, 0), (6.0, 2.4), (1, 1, 1), 9.0),
              low=((1.5, -5.2, 3.0), (0, 0, -0.6), (6.5, 2.4), (1.0, 0.97, 0.94), 5.0))
 LAND, SQUARE, TALL = (1200, 628), (1200, 1200), (960, 1200)
 STILLS = {
@@ -165,9 +169,9 @@ STILLS = {
     'c2': (hero('Soleil', '#1d3f78', at='10:08:52', az=-14, el=24, dist=4.3, tilt=6, shift=(0, -0.20), cam=dict(lens=90, at=(0.10, 0.12, 0), focus=(0.15, 0.2, 0))), 1080, 1350),
     'c3': (hero('Horizon', '#5d3a70', at='19:05:10', az=18, el=8, dist=6.8, shift=(0, -0.10)), 1080, 1350),
     'c4': (hero('Magnolia', '#7a3f4a', at='10:08:36', az=-18, el=10, dist=6.8, shift=(0, -0.10), case=GOLD, strap=(0.12, 0.030, 0.038)), 1080, 1350),
-    'c5': (hero('GT', '#e2d6c6', at='10:08:34', az=16, el=12, dist=7.0, shift=(0, -0.09), strap=TAN, **{k: v for k, v in LIGHT.items() if k != 'halo'}, halo_k=0), 1080, 1350),
+    'c5': (hero('GT', '#e2d6c6', at='10:08:34', az=16, el=12, dist=7.0, shift=(0.235, -0.10), strap=TAN, **{k: v for k, v in LIGHT.items() if k != 'halo'}, halo_k=0), 1080, 1350),
 }
-for n, (W, H), d, sh in (('land', LAND, 11.4, (0.215, 0.0)), ('square', SQUARE, 7.9, (0.0, -0.10)), ('tall', TALL, 7.0, (0.0, -0.12))):
+for n, (W, H), d, sh in (('land', LAND, 11.6, (0.232, 0.0)), ('square', SQUARE, 7.9, (0.0, -0.10)), ('tall', TALL, 7.0, (0.0, -0.12))):
     STILLS['d1-' + n] = (hero('Tourbillon', '#27356e', at='10:09:22', az=-20, el=10, dist=d, shift=sh, case=GOLD, strap=NAVY), W, H)
-    STILLS['d2-' + n] = (hero('GT', '#e2d6c6', at='10:08:34', az=16, el=12, dist=d, shift=sh, strap=TAN, **{k: v for k, v in LIGHT.items() if k != 'halo'}, halo_k=0), W, H)
+    STILLS['d2-' + n] = (hero('GT', '#e2d6c6', at='10:08:34', az=16, el=12, dist=d, shift=sh if n == 'land' else (0.225, -0.10), strap=TAN, **{k: v for k, v in LIGHT.items() if k != 'halo'}, halo_k=0), W, H)
     STILLS['d3-' + n] = (hero('Horizon', '#5d3a70', at='19:05:10', az=18, el=8, dist=d, shift=sh), W, H)

@@ -241,7 +241,7 @@ if __name__ == '__main__':
         y.astype('<f4').tofile(raw)
         src = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', raw]
         o = subprocess.run(['ffmpeg', '-hide_banner', *src, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
-        j = json.loads(o[o.rindex('{'):])
+        j = json.loads(o[o.rindex('{'):o.rindex('}') + 1])
         af = f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
         subprocess.run(['ffmpeg', '-v', 'error', '-y', *src, '-af', af, '-ar', str(SR), '-c:a', 'pcm_s24le', os.path.join(OUT, n + '.wav')], check=True)
         os.remove(raw)

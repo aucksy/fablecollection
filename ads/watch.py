@@ -227,7 +227,7 @@ cam.data.dof.aperture_blades = 0
 
 sc.render.engine = 'CYCLES'
 cy = sc.cycles
-cy.device, cy.samples, cy.use_adaptive_sampling, cy.adaptive_threshold = 'CPU', SAMPLES, True, 0.02
+cy.device, cy.samples, cy.use_adaptive_sampling, cy.adaptive_threshold = 'CPU', SAMPLES, True, 0.03
 cy.use_denoising, cy.denoiser = True, 'OPENIMAGEDENOISE'
 cy.max_bounces, cy.glossy_bounces, cy.transparent_max_bounces, cy.caustics_reflective = 6, 4, 6, False
 cy.sample_clamp_indirect = 6
@@ -255,7 +255,7 @@ def place(st, path, sky, W, H):
     light = st['set'] != 'dark'
     bs.inputs['Base Color'].default_value = (*(shots.hexc(st['set']) if light else (0.004, 0.004, 0.005)), 1)
     g_ = 0.3 * col[0] + 0.59 * col[1] + 0.11 * col[2]
-    col = tuple(0.46 * c + 0.54 * g_ * w_ for c, w_ in zip(col, (1.12, 1.0, 0.9)))     # calm colours
+    col = tuple(0.41 * c + 0.59 * g_ * w_ for c, w_ in zip(col, (1.12, 1.0, 0.9)))     # calm colours
     hue.inputs[0].default_value = (*col, 1)
     mu.inputs[1].default_value = 0.0 if light else 0.46 * k
     for n in BOX:

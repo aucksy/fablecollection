@@ -1,1 +1,1 @@
-{"machines": 14, "samples": 64, "percent": 60, "music": 1, "fine": ["soleil", "tourbillon", "filament", "abyss", "gt"], "reels": [{"name": "atelier", "frames": [0, 100, 200]}, {"name": "day", "frames": [225]}, {"name": "close", "frames": [50, 320]}], "stills": ["c1", "c2", "c3", "c4", "c5", "d1-land", "d2-land", "d3-land"]}
+{"machines": 20, "samples": 12, "percent": 34, "music": 1, "fine": ["soleil", "tourbillon", "filament", "abyss", "gt"], "reels": [{"name": "atelier"}, {"name": "day"}, {"name": "close"}], "stills": ["c5", "d2-square"]}
