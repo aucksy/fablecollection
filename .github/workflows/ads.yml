@@ -3,12 +3,12 @@ name: ads
 on:
   push:
     branches: ['ads/**']
-permissions: { contents: read }
+permissions: { contents: read, actions: read }
 concurrency: { group: '${{ github.ref }}', cancel-in-progress: true }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { shards: '${{ steps.p.outputs.shards }}', film: '${{ steps.p.outputs.film }}', music: '${{ steps.p.outputs.music }}' }
+    outputs: { shards: '${{ steps.p.outputs.shards }}', film: '${{ steps.p.outputs.film }}', music: '${{ steps.p.outputs.music }}', again: '${{ steps.p.outputs.again }}' }
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -53,16 +53,19 @@ jobs:
         with: { name: music, path: out, retention-days: 5 }
   film:
     needs: [plan, draw, music]
-    if: ${{ !cancelled() && needs.plan.outputs.film == '1' && needs.draw.result == 'success' && needs.music.result == 'success' }}
+    if: ${{ !cancelled() && needs.plan.outputs.film == '1' && (needs.draw.result == 'success' || needs.plan.outputs.again != '') && needs.music.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/download-artifact@v4
-        with: { pattern: 'frames-*', path: frames, merge-multiple: true }
+        with: { pattern: 'frames-*', path: frames, merge-multiple: true, run-id: '${{ needs.plan.outputs.again || github.run_id }}', github-token: '${{ github.token }}' }
       - uses: actions/download-artifact@v4
         with: { name: music, path: music }
       - run: pip install -q numpy pillow opencv-python-headless; sudo apt-get install -yqq ffmpeg >/dev/null; ls frames | wc -l; python ads/cut.py frames music films $(python ads/plan.py names)
+      - run: python ads/cards.py frames films/cards; mkdir -p stills; cp frames/c[0-9].png frames/d[0-9]-*.png stills/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with: { name: stills, path: stills, retention-days: 30, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         with: { name: films, path: films, retention-days: 30 }

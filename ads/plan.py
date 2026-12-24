@@ -10,12 +10,15 @@ for r in J.get('reels', []):
     a, b, step = r.get('from', 0), r.get('to', shots.REELS[r['name']][1]), r.get('step', 1)
     work += [['reel', r['name'], f] for f in (r['frames'] if 'frames' in r else range(a, b, step))]
 work += [['still', s, 0] for s in (shots.STILLS if J.get('stills') == 'all' else J.get('stills', []))]
+if J.get('again'):      # the pictures of an earlier run, cut again: other words, other sound
+    work = []
 N = min(N, len(work))
 a = sys.argv[1] if len(sys.argv) > 1 else None
 mine = lambda i: work[i::N]
 if a is None:
     print('shards=' + json.dumps(list(range(N))))
     print('film=' + ('1' if J.get('reels') and not any('frames' in r for r in J['reels']) else '0'))
+    print('again=' + str(J.get('again', '')))
     print('music=' + ('1' if J.get('music') else '0'))
 elif a == 'names':
     print(' '.join(r['name'] for r in J.get('reels', [])))

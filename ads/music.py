@@ -106,7 +106,7 @@ class Mix:
         self.dry[a:a + len(y)] += y * g
         self.wet[a:a + len(y)] += y * g * room
 
-    def out(self, decay=2.6, drive=1.0):
+    def out(self, decay=2.6, drive=1.0, deep=1.0, air=0.0):
         r = np.random.default_rng(3)
         n = int(decay * 1.4 * SR)
         t = np.arange(n) / SR
@@ -120,6 +120,9 @@ class Mix:
         w = np.stack([signal.fftconvolve(self.wet[:, k], ir[:, k])[:self.n] for k in (0, 1)], 1)
         y = self.dry + w
         y = signal.sosfilt(signal.butter(2, 28, 'high', fs=SR, output='sos'), y, axis=0)
+        lo = signal.sosfiltfilt(signal.butter(2, 130, 'low', fs=SR, output='sos'), y, axis=0)     # a phone cannot play the deep notes: they must not eat the loudness
+        hi = signal.sosfiltfilt(signal.butter(1, 1800, 'high', fs=SR, output='sos'), y, axis=0)
+        y = y - (1 - deep) * lo + air * hi
         y /= np.abs(y).max()
         y = np.tanh(y * drive) / np.tanh(drive)
         k = int(1.6 * SR)
@@ -167,17 +170,17 @@ def atelier(P):
             for b, v in ((.25, .55), (1.0, .42), (1.375, .50)):
                 if t0 + b < 10.9:
                     for j, q in enumerate(N(top)):
-                        m.add(t0 + b + j * .006, lowpass(P['piano'].note(q, .22, v, release=.18), 2600), .30, (j - 1.5) * .22, .42)
+                        m.add(t0 + b + j * .006, lowpass(P['piano'].note(q, .22, v, release=.18), 3400), .42, (j - 1.5) * .22, .42)
         dur = 2.0 if t0 < 10 else 1.0
         lift = .22 + .05 * i
         for q in N(top)[-2:]:
-            m.add(t0, P['violins'].note(q + 12, dur, .5, attack=.5, release=.5), lift * .62, .35, .7)
+            m.add(t0, P['violins'].note(q + 12, dur, .5, attack=.5, release=.5), lift * .85, .35, .7)
         m.add(t0, P['cello'].note(r + 12, dur, .5, attack=.35, release=.5), lift * 1.1, -.35, .5)
     m.add(11, boom(38, 1.9, .9), .85, 0, .25)
     for j, q in enumerate(N('D2 A2 F3 C4 E4 A4')):
         m.add(11 + j * .018, lowpass(P['piano'].note(q, 3.4, .62, release=.8), 3600), .46, (j - 2.5) * .15, .8)
     m.add(11, P['cello'].note(midi('D3'), 2.6, .5, attack=.3, release=.9), .42, -.3, .8)
-    return m.out(2.8)
+    return m.out(2.8, 1.2, .42, .5)
 
 
 def day(P):
@@ -200,7 +203,7 @@ def day(P):
         m.add(12 + j * .05, lowpass(P['piano'].note(q, 2.6, .5, release=.8), 3000), .46, (j - 3) * .12, .75)
     for j, q in enumerate(N('D4 E4 F#4 A4 D5 E5')):
         m.add(.02 + j * .07, P['harp'].note(q, 1.5, .5, release=.8), .20, .3, .8)
-    return m.out(3.4, .5)
+    return m.out(3.4, .5, 1.0, .9)
 
 
 def close(P):
@@ -224,7 +227,7 @@ def close(P):
     m.add(9.6, P['cello'].note(midi('D3'), 3.0, .5, attack=.10, release=.8), .50, -.3, .7)
     for j, q in enumerate(N('D3 A3 D4 F4 A4 D5 E5')):
         m.add(9.6 + j * .075, P['harp'].note(q, 3.0, .6, release=1.0), .44, .3 - .1 * j, .8)
-    return m.out(3.0, .75)
+    return m.out(3.0, .75, .55, .5)
 
 
 if __name__ == '__main__':
