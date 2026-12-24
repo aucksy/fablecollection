@@ -26,8 +26,12 @@
     </PartImage>
     <PartImage x="152" y="40" width="174" height="173" tintColor="[CONFIGURATION.inks.2]" blendMode="MULTIPLY">
       <Transform target="alpha" value="(([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [CONFIGURATION.dots]) ? 255 : 0"/>
-      <Transform target="x" value="152 + 112 * sin(rad([SECOND_MILLISECOND] * 6))"/>
-      <Transform target="y" value="152 - 112 * cos(rad([SECOND_MILLISECOND] * 6))"/>
+      <Transform target="x" value="152 + 112 * sin(rad(([SECOND] + 1) * 6))">
+        <Animation duration="1" interpolation="LINEAR"/>
+      </Transform>
+      <Transform target="y" value="152 - 112 * cos(rad(([SECOND] + 1) * 6))">
+        <Animation duration="1" interpolation="LINEAR"/>
+      </Transform>
       <Image resource="dots"/>
     </PartImage>
     <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="MULTIPLY">
@@ -292,8 +296,12 @@
     </PartImage>
     <PartImage x="152" y="40" width="174" height="173" tintColor="[CONFIGURATION.inks.2]" blendMode="SCREEN">
       <Transform target="alpha" value="(!([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19)) &amp;&amp; [CONFIGURATION.dots]) ? 255 : 0"/>
-      <Transform target="x" value="152 + 112 * sin(rad([SECOND_MILLISECOND] * 6))"/>
-      <Transform target="y" value="152 - 112 * cos(rad([SECOND_MILLISECOND] * 6))"/>
+      <Transform target="x" value="152 + 112 * sin(rad(([SECOND] + 1) * 6))">
+        <Animation duration="1" interpolation="LINEAR"/>
+      </Transform>
+      <Transform target="y" value="152 - 112 * cos(rad(([SECOND] + 1) * 6))">
+        <Animation duration="1" interpolation="LINEAR"/>
+      </Transform>
       <Image resource="dots"/>
     </PartImage>
     <PartImage x="64" y="70" width="168" height="190" tintColor="[CONFIGURATION.inks.0]" blendMode="SCREEN">

@@ -22,10 +22,7 @@ DEEP, SILK1, SILK2, RIM, SOFT = (cfg('look', i) for i in range(5))
 # ---------- the heart ----------
 BPM = '([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60)'  # no reading yet: a calm breath
 S = '[SECOND_MILLISECOND]'
-P1 = f'fract({S} * {BPM} / 60)'
-P2 = f'fract({S} * {BPM} / 60 + 0.70)'
-thump = lambda p, k: f'({k} * {p} * exp(1 - {k} * {p}))'
-BEAT = f'({thump(P1, 13)} + 0.55 * {thump(P2, 15)})'  # lub, dub
+beat = lambda target, rest, hit: glide(target, f'fract({S} * {BPM} / 60) &lt; 0.32 ? {hit:g} : {rest:g}', 0.3, 'EASE_OUT')
 
 # ---------- light ----------
 q = cv.sub(-R - 6, -R - 6, R + 6, R + 6)
@@ -108,14 +105,14 @@ def orb(deep, a_, b_, rim_):
     """Each colour is either a fixed tint or a Transform that lives inside the image."""
     def lay(spr, col, *kids, **kw):
         return sprite(spr, *([col] if col.startswith('<') else []), *kids, **({} if col.startswith('<') else dict(tintColor=col)), **kw)
-    grow = lambda k: [transform('scaleX', f'1 + {k} * {BEAT}'), transform('scaleY', f'1 + {k} * {BEAT}')]
+    grow = lambda k: [beat('scaleX', 1, 1 + k), beat('scaleY', 1, 1 + k)]
     mid = dict(pivotX=0.5, pivotY=0.5)
     out = lambda s: ambient('alpha', 0, s)
-    turn_ = lambda n, spr, col, secs, sgn: group(n, transform('angle', f'{sgn}{S} * {360 / secs:g}'), lay(spr, col, blendMode='SCREEN'), **mid)
+    turn_ = lambda n, spr, col, secs, sgn: group(n, turn(sgn * 360 / secs), lay(spr, col, blendMode='SCREEN'), **mid)
     return group('orb', *[
-        group('haloG', *grow(0.07), out(0.8), lay(halo, a_, transform('alpha', f'clamp(105 + 150 * {BEAT}, 0, 255)')), **mid),
-        group('ballG', *grow(0.028), out(0.6), lay(core, deep), turn_('silkA', s1, a_, 60, ''), turn_('silkB', s2, b_, 30, '-'),
-              lay(core, a_, transform('alpha', f'clamp(150 * {BEAT}, 0, 160)'), blendMode='SCREEN'), lay(rim, rim_, blendMode='SCREEN'), **mid),
+        group('haloG', *grow(0.07), out(0.8), lay(halo, a_, beat('alpha', 105, 255)), **mid),
+        group('ballG', *grow(0.028), out(0.6), lay(core, deep), turn_('silkA', s1, a_, 60, 1), turn_('silkB', s2, b_, 30, -1),
+              lay(core, a_, beat('alpha', 0, 150), blendMode='SCREEN'), lay(rim, rim_, blendMode='SCREEN'), **mid),
         spin('glossTurn', f'{TILT} * 0.35', sprite(gloss, alpha=210), out(0.4)),
     ])
 
@@ -159,7 +156,7 @@ scene = [
     gauge(2, 'Right arc', False, '[BATTERY_PERCENT] / 100', ('%d%%', '[BATTERY_PERCENT]'), batS),
     group('small', fade(0.6),
           text(160, 138, 160, 26, tag('Upper', '', template('%s %d', '[DAY_OF_WEEK_S]', '[DAY]')), SMALL, 19, '#ffffffff', spacing=0.10),
-          image(heart['res'], 206, 311, heart['w'], heart['h'], transform('alpha', f'clamp(150 + 105 * {BEAT}, 0, 255)'), tintColor='#ffffffff'),
+          image(heart['res'], 206, 311, heart['w'], heart['h'], beat('alpha', 150, 255), tintColor='#ffffffff'),
           text(230, 305, 60, 28, template('%s', '[HEART_RATE] &gt; 30 ? [HEART_RATE] : &quot;--&quot;'), SMALL, 21, '#ffffffff', align='START')),
     group('time', sprite(shade, ambient('alpha', 0)), text(80, 180, 320, 120, TIME, NUM, 100, '#ffffffff')),
 ]

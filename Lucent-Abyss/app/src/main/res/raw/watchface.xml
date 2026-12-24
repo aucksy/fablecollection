@@ -36,16 +36,30 @@
             <PartImage x="0" y="0" width="480" height="480" renderMode="MASK">
               <Image resource="water_mask"/>
             </PartImage>
-            <PartImage x="30" y="30" width="420" height="420" tintColor="[CONFIGURATION.tone.4]" alpha="105">
-              <Transform target="x" value="30 + 16 * sin(rad([SECOND_MILLISECOND] * 6)) + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 0.35"/>
-              <Transform target="y" value="20 + 9 * cos(rad([SECOND_MILLISECOND] * 6))"/>
-              <Image resource="water_0"/>
-            </PartImage>
-            <PartImage x="30" y="30" width="420" height="420" tintColor="[CONFIGURATION.tone.4]" alpha="105">
-              <Transform target="x" value="30 + -13 * sin(rad([SECOND_MILLISECOND] * 6)) + (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 0.6"/>
-              <Transform target="y" value="20 + 12 * cos(rad([SECOND_MILLISECOND] * 6))"/>
-              <Image resource="water_1"/>
-            </PartImage>
+            <Group name="water_0G" x="0" y="0" width="480" height="480">
+              <Transform target="x" value="(clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 0.35"/>
+              <PartImage x="30" y="30" width="420" height="420" tintColor="[CONFIGURATION.tone.4]" alpha="105">
+                <Transform target="x" value="30 + 16 * sin(rad(([SECOND] + 1) * 6))">
+                  <Animation duration="1" interpolation="LINEAR"/>
+                </Transform>
+                <Transform target="y" value="20 + 9 * cos(rad(([SECOND] + 1) * 6))">
+                  <Animation duration="1" interpolation="LINEAR"/>
+                </Transform>
+                <Image resource="water_0"/>
+              </PartImage>
+            </Group>
+            <Group name="water_1G" x="0" y="0" width="480" height="480">
+              <Transform target="x" value="(clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 0.6"/>
+              <PartImage x="30" y="30" width="420" height="420" tintColor="[CONFIGURATION.tone.4]" alpha="105">
+                <Transform target="x" value="30 + -13 * sin(rad(([SECOND] + 1) * 6))">
+                  <Animation duration="1" interpolation="LINEAR"/>
+                </Transform>
+                <Transform target="y" value="20 + 12 * cos(rad(([SECOND] + 1) * 6))">
+                  <Animation duration="1" interpolation="LINEAR"/>
+                </Transform>
+                <Image resource="water_1"/>
+              </PartImage>
+            </Group>
           </Group>
         </Group>
       </BooleanOption>

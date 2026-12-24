@@ -168,9 +168,8 @@ f.toggle('water', 'Water light')
 f.toggle('night', 'Glow after dark')
 
 # ---------- scene ----------
-SECS = '[SECOND_MILLISECOND]'
-drift = lambda res, sx, sy, k: image(res, 30, 30, 420, 420, transform('x', f'30 + {sx} * sin(rad({SECS} * 6)) + {TILT} * {k}'),
-                                    transform('y', f'20 + {sy} * cos(rad({SECS} * 6))'), tintColor=INK, alpha=105)
+drift = lambda res, sx, sy, k: group(res + 'G', transform('x', f'{TILT} * {k}'), image(res, 30, 30, 420, 420, glide('x', f'30 + {sx} * sin(rad({NEXT} * 6))'),
+                                                                                    glide('y', f'20 + {sy} * cos(rad({NEXT} * 6))'), tintColor=INK, alpha=105))
 dark = '([HOUR_0_23] &gt;= 20 || [HOUR_0_23] &lt; 6)'
 hs, hh = lit_hand('hour', HOUR_DEG, hour, (2, 4))
 ms, mh = lit_hand('minute', MIN_DEG, minute, (3, 6))

@@ -92,29 +92,36 @@ f.toggle('seconds', 'Seconds seed')
 
 # ---------- scene ----------
 AX, AY = 'clamp([ACCELEROMETER_ANGLE_X], -45, 45)', 'clamp([ACCELEROMETER_ANGLE_Y], -45, 45)'
-SEC = '[SECOND_MILLISECOND] * 6'
-HANG = f'1.6 * sin(rad([SECOND_MILLISECOND] * 78)) + {AX} * 0.30'  # it breathes, and it feels the wrist
+LEAN = f'{AX} * 0.30'  # the plumb line feels the wrist, and inside that it breathes: BREATH
+BREATH = sway('angle', -1.6, 1.6, 2)
+SEC = turn(6)
+
+
+def moved(name, deg, *kids):
+    """deg is an expression, or a ready motion."""
+    return group(name, deg, *kids, pivotX=0.5, pivotY=0.5) if deg.startswith('<') else spin(name, deg, *kids)
 
 
 def cast(name, deg, p, depth):
     """The far shadow of a piece. The deeper the piece hangs, the further the shadow goes."""
-    return group(name, transform('x', f'{depth * 0.62:g} + {AX} * {depth * 0.016:g}'), transform('y', f'{depth} + {AY} * {depth * 0.016:g}'), spin(name + 'T', deg, sprite(p['far'])))
+    return group(name, transform('x', f'{depth * 0.62:g} + {AX} * {depth * 0.016:g}'), transform('y', f'{depth} + {AY} * {depth * 0.016:g}'), moved(name + 'T', deg, sprite(p['far'])))
 
 
 def hang(name, deg, p, col, *extra):
-    return [group(name + 'N', spin(name + 'NT', deg, sprite(p['near'])), x=1, y=3), spin(name, deg, sprite(p['wire'], tintColor=WIRE), sprite(p['body'], tintColor=col), *extra)]
+    return [group(name + 'N', moved(name + 'NT', deg, sprite(p['near'])), x=1, y=3), moved(name, deg, sprite(p['wire'], tintColor=WIRE), sprite(p['body'], tintColor=col), *extra)]
 
 
 label = lambda *t_: text(6, 17, 52, 30, template(*t_), SMALL, 25, WALL, fit=1)
+ride = lambda n, k: group(n, transform('x', f'-1.89 * {LEAN}'), group(n + 'b', sway('x', 3.02, -3.02, 2), k, w=64, h=64), w=64, h=64)
 date = f.slot(1, 'Hanging disc', 208, 316, 64, 64, ['SHORT_TEXT', 'EMPTY'], 'EMPTY', 'EMPTY', [
-    tag('Complication', a(type='EMPTY'), group('swing', transform('x', f'-1.89 * ({HANG})'), label('%d', '[DAY]'), w=64, h=64)),
-    tag('Complication', a(type='SHORT_TEXT'), group('swing2', transform('x', f'-1.89 * ({HANG})'), label('%s', '[COMPLICATION.TEXT]'), w=64, h=64)),
+    tag('Complication', a(type='EMPTY'), ride('swing', label('%d', '[DAY]'))),
+    tag('Complication', a(type='SHORT_TEXT'), ride('swing2', label('%s', '[COMPLICATION.TEXT]'))),
 ], ambient('alpha', 0), isCustomizable='TRUE')
 scene = [
     group('room', fade(1.0), sprite(wall, tintColor=WALL), sprite(pitsS),
-          group('lineS', transform('x', f'9 + {AX} * 0.2'), sprite(lineF), y=0), cast('plumbS', HANG, plumb, 12), cast('hourS', HOUR_DEG, hour, 17), cast('minuteS', MIN_DEG, minute, 24)),
+          group('lineS', transform('x', f'9 + {AX} * 0.2'), sprite(lineF), y=0), spin('plumbSL', LEAN, cast('plumbS', BREATH, plumb, 12)), cast('hourS', HOUR_DEG, hour, 17), cast('minuteS', MIN_DEG, minute, 24)),
     Face.when('seconds', group('secS', cast('secondS', SEC, second, 29), fade(0.4))),
-    group('plumbG', fade(0.5), sprite(line, tintColor=WIRE), *hang('plumb', HANG, plumb, WIRE)),
+    group('plumbG', fade(0.5), sprite(line, tintColor=WIRE), spin('plumbL', LEAN, *hang('plumb', BREATH, plumb, WIRE))),
     date,
     group('arms', fade(0.7), *hang('hour', HOUR_DEG, hour, HOUR), *hang('minute', MIN_DEG, minute, MINUTE)),
     Face.when('seconds', group('secG', *hang('second', SEC, second, SECOND), fade(0.4))),

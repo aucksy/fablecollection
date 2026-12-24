@@ -4,6 +4,7 @@
 
 It covers the parts of Watch Face Format that our faces use. The lab photos stay the judge.
 """
+import copy
 import datetime
 import math
 import os
@@ -231,11 +232,24 @@ class Look:
             if fn:
                 fn(ch, m, dst)
 
+    def walk(self, t):
+        """A Transform with an Animation is on its way from the second before."""
+        now, an = self.env.ev(t.get('value')), t.find('Animation')
+        if an is None or isinstance(now, str):
+            return now
+        s = self.env.v['SECOND_MILLISECOND']
+        old = copy.copy(self.env)
+        old.v = {**self.env.v, 'SECOND': (int(s) - 1) % 60, 'SECOND_MILLISECOND': (int(s) - 0.001) % 60}
+        a, k = old.ev(t.get('value')), min(1, s % 1 / float(an.get('duration')))
+        way = an.get('angleDirection')
+        now += 360 if way == 'CLOCKWISE' and now < a else -360 if way == 'COUNTER_CLOCKWISE' and now > a else 0
+        return a + (now - a) * k
+
     # attributes after transforms and the ambient variant
     def attrs(self, n):
         at = dict(n.attrib)
         for t in n.findall('Transform'):
-            at[t.get('target')] = self.env.ev(t.get('value'))
+            at[t.get('target')] = self.walk(t)
         if self.ambient:
             for v in n.findall('Variant'):
                 s = v.get('value')

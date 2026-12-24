@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How many pictures a second does the watch really draw, and what does each one cost?
 
-  speed.py <shard> <shards>
+  speed.py <shard> <shards> [small tests by name]
 
 Small test scenes and every Lucent face. For each: frames per second (SurfaceFlinger) and the processor time per frame.
 The numbers of the emulator are not those of a watch, but its limits are the runtime's own, and the costs compare.
@@ -24,10 +24,7 @@ TESTS = {
     't-msX60': ''.join(rect(f'<Transform target="angle" value="{MS} * 6 + {i}"/>', 4, 4) for i in range(60)),
     't-tilt': rect('<Transform target="x" value="[ACCELEROMETER_ANGLE_X]"/>'),
 }
-jobs = [(k, 'Zz-Probe', v) for k, v in TESTS.items()] + [(os.path.basename(f)[7:], f, None) for f in sorted(glob.glob('Lucent-*'))]
-bloc = open('Lucent-Bloc/app/src/main/res/raw/watchface.xml', encoding='utf-8').read()
-jobs += [('Bloc-nocanvas', 'Lucent-Bloc', ('raw', re.sub(r'<PartImage[^>]*MULTIPLY.*?</PartImage>', '', bloc, flags=re.S))),
-         ('Bloc-notraffic', 'Lucent-Bloc', ('raw', bloc.replace('defaultValue="TRUE"', 'defaultValue="FALSE"')))]
+jobs = [(k, 'Zz-Probe', v) for k, v in TESTS.items() if k in sys.argv[3:]] + [(os.path.basename(f)[7:], f, None) for f in sorted(glob.glob('Lucent-*'))]
 
 
 def cpu():
@@ -65,6 +62,7 @@ for i, (name, face, body) in list(enumerate(jobs))[shard::shards]:
     layers = [(int(m[2]), m[1]) for m in re.finditer(r'layerName = (.*?)\n.*?totalFrames = (\d+)', st, re.S)]
     n = max(layers, default=(0, '?'))
     used = {k: b[k] - a.get(k, 0) for k in b}
+    adb('shell', 'screenrecord', '--time-limit', '8', '--bit-rate', '16000000', '/sdcard/w.mp4', t=25); adb('pull', '/sdcard/w.mp4', f'shots/{name}.mp4')  # to look at, frame by frame
     print(f'SPEED {name:18} {"ok" if "result=1" in res else "NOT SET"} fps {n[0] / dt:5.1f}  layer {n[1][-60:]} | cpu ms/s ' + ' '.join(f'{k}={v / dt:.0f}' for k, v in sorted(used.items(), key=lambda q: -q[1]) if v), flush=True)
     if first:
         first = False

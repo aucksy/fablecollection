@@ -85,7 +85,6 @@ f.toggle('dots', 'Moving dots')
 HR = '([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])'
 DIG = [f'floor({HR} / 10)', f'{HR} % 10', 'floor([MINUTE] / 10)', '[MINUTE] % 10']
 SLIP = lambda axis, k: f'clamp([ACCELEROMETER_ANGLE_{axis}], -45, 45) * {k}'
-S = '[SECOND_MILLISECOND]'
 
 
 IS_DAY = '([CONFIGURATION.sheet] == 1 || ([CONFIGURATION.sheet] == 0 &amp;&amp; [HOUR_0_23] &gt;= 7 &amp;&amp; [HOUR_0_23] &lt; 19))'
@@ -104,7 +103,7 @@ def plate(which, X, Y, slip, col, day, how):
 
 def sheet_of(pap, how, small, day):
     show = lambda extra='': transform('alpha', f'({day}{extra}) ? 255 : 0')
-    orbit = [transform('x', f'{240 - RD} + 112 * sin(rad({S} * 6))'), transform('y', f'{240 - RD} - 112 * cos(rad({S} * 6))')]
+    orbit = [glide('x', f'{240 - RD} + 112 * sin(rad({NEXT} * 6))'), glide('y', f'{240 - RD} - 112 * cos(rad({NEXT} * 6))')]
     return [
         sprite(pap, show()),
         image(dots['res'], 240 - RD, 128 - RD, dots['w'], dots['h'], show(' &amp;&amp; [CONFIGURATION.dots]'), *orbit, tintColor=C, blendMode=how),
