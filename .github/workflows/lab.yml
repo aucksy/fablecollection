@@ -83,7 +83,7 @@ jobs:
         run: bash lab/boot.sh "$IMG" wearos_large_round
       - name: Speed
         timeout-minutes: 14
-        run: python3 lab/speed.py ${{ matrix.shard }} 6
+        run: pip install -q numpy pillow; python3 lab/speed2.py ${{ matrix.shard }} 6
       - uses: actions/upload-artifact@v4
         if: always()
         with:
