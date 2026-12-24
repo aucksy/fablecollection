@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Map</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Basecamp</string>
+    <string name="look_1">Alpine</string>
+    <string name="look_2">Rainforest</string>
+    <string name="look_3">Slate</string>
+    <string name="look_4">Ember</string>
+    <string name="slot_1">Lower right, above</string>
+    <string name="slot_2">Lower right, below</string>
+</resources>

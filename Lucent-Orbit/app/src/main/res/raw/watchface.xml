@@ -37,22 +37,26 @@
         </PartImage>
       </Group>
       <Group name="gauges" x="0" y="0" width="480" height="480">
-        <PartDraw x="0" y="0" width="480" height="480">
-          <Arc centerX="134" centerY="350" width="122" height="122" startAngle="-140" endAngle="140" direction="CLOCKWISE">
-            <Stroke color="[CONFIGURATION.look.3]" thickness="5" cap="ROUND"/>
-          </Arc>
-        </PartDraw>
+        <Group name="track1" x="0" y="0" width="480" height="480" alpha="80">
+          <PartDraw x="0" y="0" width="480" height="480">
+            <Arc centerX="134" centerY="350" width="122" height="122" startAngle="-140" endAngle="140" direction="CLOCKWISE">
+              <Stroke color="[CONFIGURATION.look.3]" thickness="5" cap="ROUND"/>
+            </Arc>
+          </PartDraw>
+        </Group>
         <PartDraw x="0" y="0" width="480" height="480">
           <Arc centerX="134" centerY="350" width="122" height="122" startAngle="-140" endAngle="-140" direction="CLOCKWISE">
             <Transform target="endAngle" value="-140 + 280 * clamp(([HEART_RATE] - 40) / 140, 0, 1)"/>
             <Stroke color="[CONFIGURATION.look.4]" thickness="5" cap="ROUND"/>
           </Arc>
         </PartDraw>
-        <PartDraw x="0" y="0" width="480" height="480">
-          <Arc centerX="346" centerY="350" width="122" height="122" startAngle="-140" endAngle="140" direction="CLOCKWISE">
-            <Stroke color="[CONFIGURATION.look.3]" thickness="5" cap="ROUND"/>
-          </Arc>
-        </PartDraw>
+        <Group name="track2" x="0" y="0" width="480" height="480" alpha="80">
+          <PartDraw x="0" y="0" width="480" height="480">
+            <Arc centerX="346" centerY="350" width="122" height="122" startAngle="-140" endAngle="140" direction="CLOCKWISE">
+              <Stroke color="[CONFIGURATION.look.3]" thickness="5" cap="ROUND"/>
+            </Arc>
+          </PartDraw>
+        </Group>
         <PartDraw x="0" y="0" width="480" height="480">
           <Arc centerX="346" centerY="350" width="122" height="122" startAngle="-140" endAngle="-140" direction="CLOCKWISE">
             <Transform target="endAngle" value="-140 + 280 * clamp([STEP_COUNT] / 10000, 0, 1)"/>

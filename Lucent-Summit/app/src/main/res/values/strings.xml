@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Summit</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Gunmetal</string>
+    <string name="look_1">Sandstorm</string>
+    <string name="look_2">Olive</string>
+    <string name="look_3">Glacier</string>
+    <string name="look_4">Night ops</string>
+    <string name="slot_1">Left</string>
+    <string name="slot_2">Right</string>
+    <string name="slot_3">Below the twelve</string>
+</resources>

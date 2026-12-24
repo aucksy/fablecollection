@@ -30,4 +30,4 @@ done(f, [
     note(f, 1, 'Top', spot[0][0] - D / 2, spot[0][1] - D / 2, D, D, 'outfit_600', 27, FG, up(template('%s %d', '[DAY_OF_WEEK_S]', '[DAY]')), under=pill(D, D, DISC), pad=8),
     fld(1, PULSE_, heart, 'Left'), fld(2, STEPS, step, 'Right'),
     group('night', awake(1.0), arc(240, 240, R * K, 0, 360, '#ff26282D', 1.6, cap='BUTT'), text(20, 160, 440, 136, TIME, 'outfit_300', SZ, '#ffE2E4E8', spacing=-0.01),
-          group('mn', transform('angle', '[MINUTE] * 6'), sprite(bead, tintColor=ACC, alpha=210), pivotX
+          group('mn', transform('angle', '[MINUTE] * 6'), sprite(bead, tintColor=ACC, alpha=210), pivotX=0.5, pivotY=0.5), alpha=0)])
