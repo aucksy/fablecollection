@@ -5,6 +5,11 @@ warm-c | Zz-Probe | | aod=0
 warm-d | Zz-Probe | | aod=0
 warm-e | Zz-Probe | | aod=0
 warm-f | Zz-Probe | | aod=0
-horizon-3 | Lucent-Horizon | | time=22:40:10 date=2026-06-24
-horizon-6 | Lucent-Horizon | | time=19:40:10 date=2026-06-19
-horizon-7 | Lucent-Horizon | | time=20:20:10 date=2026-06-17 aod=0
+bloc-0 | Lucent-Bloc | |
+poise-0 | Lucent-Poise | |
+overprint-0 | Lucent-Overprint | |
+pulse-1 | Lucent-Pulse | effort=FALSE look=1 | time=17:47:20
+abyss-0 | Lucent-Abyss | |
+selene-1 | Lucent-Selene | side=1 | date=2026-06-26
+tourbillon-1 | Lucent-Tourbillon | tone=2 | time=07:22:10
+horizon-0 | Lucent-Horizon | | time=17:32:10
