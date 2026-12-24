@@ -106,7 +106,7 @@ class Mix:
         self.dry[a:a + len(y)] += y * g
         self.wet[a:a + len(y)] += y * g * room
 
-    def out(self, decay=2.6):
+    def out(self, decay=2.6, drive=1.0):
         r = np.random.default_rng(3)
         n = int(decay * 1.4 * SR)
         t = np.arange(n) / SR
@@ -121,7 +121,7 @@ class Mix:
         y = self.dry + w
         y = signal.sosfilt(signal.butter(2, 28, 'high', fs=SR, output='sos'), y, axis=0)
         y /= np.abs(y).max()
-        y = np.tanh(y * 1.5) / np.tanh(1.5)
+        y = np.tanh(y * drive) / np.tanh(drive)
         k = int(1.6 * SR)
         y[-k:] *= (np.cos(np.linspace(0, math.pi, k)) * .5 + .5)[:, None]
         return y
@@ -200,7 +200,7 @@ def day(P):
         m.add(12 + j * .05, lowpass(P['piano'].note(q, 2.6, .5, release=.8), 3000), .46, (j - 3) * .12, .75)
     for j, q in enumerate(N('D4 E4 F#4 A4 D5 E5')):
         m.add(.02 + j * .07, P['harp'].note(q, 1.5, .5, release=.8), .20, .3, .8)
-    return m.out(3.2)
+    return m.out(3.4, .5)
 
 
 def close(P):
@@ -224,7 +224,7 @@ def close(P):
     m.add(9.6, P['cello'].note(midi('D3'), 3.0, .5, attack=.10, release=.8), .50, -.3, .7)
     for j, q in enumerate(N('D3 A3 D4 F4 A4 D5 E5')):
         m.add(9.6 + j * .075, P['harp'].note(q, 3.0, .6, release=1.0), .44, .3 - .1 * j, .8)
-    return m.out(3.0)
+    return m.out(3.0, .75)
 
 
 if __name__ == '__main__':

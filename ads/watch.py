@@ -117,7 +117,7 @@ Lk.new(img.outputs[0], em.inputs[0]); Lk.new(em.outputs[0], N['Material Output']
 glass, N, Lk = new('glass')
 N.remove(N['Principled BSDF'])
 fr, tr, gl, mx = N.new('ShaderNodeFresnel'), N.new('ShaderNodeBsdfTransparent'), N.new('ShaderNodeBsdfGlossy'), N.new('ShaderNodeMixShader')
-fr.inputs[0].default_value, gl.inputs['Roughness'].default_value = 1.42, 0.0
+fr.inputs[0].default_value, gl.inputs['Roughness'].default_value = 1.58, 0.0
 Lk.new(fr.outputs[0], mx.inputs[0]); Lk.new(tr.outputs[0], mx.inputs[1]); Lk.new(gl.outputs[0], mx.inputs[2]); Lk.new(mx.outputs[0], N['Material Output'].inputs[0])
 
 # ---------- the watch ----------
@@ -130,7 +130,8 @@ for r in (0.5, 1.0):
 F = [(0, 1 + i, 1 + (i + 1) % seg) for i in range(seg)] + [(1 + i, 1 + seg + i, 1 + seg + (i + 1) % seg, 1 + (i + 1) % seg) for i in range(seg)]
 obj('dial', V, F, dial, uvs=[(0.5 + x / 2, 0.5 + y / 2) for x, y, z in V])
 lathe('edge', [(0.997, -0.004), (1.07, -0.004)], black)
-lathe('glass', [(max(1e-4, 1.062 * k / 40), 0.020 + 0.050 * (1 - (k / 40) ** 2)) for k in range(41)] + [(1.066, 0.0)], glass)
+# from the rim to the middle: so the outside looks out. The other way round it is a mirror from 45 degrees on.
+lathe('glass', [(1.066, 0.0)] + [(max(1e-4, 1.062 * k / 40), 0.020 + 0.050 * (1 - (k / 40) ** 2)) for k in range(40, -1, -1)], glass)
 lathe('bezel', rounded([(1.062, -0.02), (1.062, 0.034), (1.085, 0.046), (1.175, 0.004), (1.205, -0.055)], 0.016), polish)
 lathe('groove', rounded([(1.205, -0.055), (1.186, -0.066), (1.186, -0.078), (1.212, -0.088)], 0.006), black)
 lathe('body', rounded([(1.212, -0.088), (1.222, -0.13), (1.222, -0.27), (1.13, -0.37), (0.2, -0.40)], 0.035), satin)
@@ -292,6 +293,7 @@ for kind, name, f in work:
         out = f'{name}.png'
     path, sky = index[f'{kind}/{name}/{f}']
     cy.seed = f
+    cy.samples = SAMPLES if kind == 'reel' or PERCENT < 100 else max(96, SAMPLES)
     place(st, path, sky, W, H)
     sc.render.filepath = os.path.join(OUT, out)
     bpy.ops.render.render(write_still=True)

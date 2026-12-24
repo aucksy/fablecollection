@@ -61,7 +61,7 @@ def atelier(img, t, st):
 def day(img, t, st):
     say(img, t, 0.35, 5.2, 'The sky of your hour,', 338, 88)
     say(img, t, 0.95, 5.2, 'on your wrist.', 446, 88)
-    say(img, t, 5.7, 10.7, '24 hours in 11 seconds', 400, 40, 'text', T.IVORY, .10, .04)
+    say(img, t, 5.7, 10.7, 'Dawn to night, in eleven seconds', 400, 40, 'text', T.IVORY, .10, .04)
     end(img, t, 12.0, st)
 
 

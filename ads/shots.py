@@ -125,11 +125,11 @@ def close(f):
     k = lambda a, b: lerp(a, b, u)
     if n == 0:   # the wheel of the tourbillon, from low, sliding
         return base(dial=dict(face='Tourbillon', conf={}, time=clock(10, 9, 20 + sec), tilt=k(-20, 10)), size=1440, case=GOLD,
-                    cam=dict(az=k(-24, -8), el=k(26, 20), dist=k(3.5, 3.1), lens=90, at=(0.0, -0.30, 0), focus=(0, -0.44, 0), blur=0.05, shift=(0, -0.07)),
+                    cam=dict(az=k(-24, -8), el=k(26, 20), dist=k(3.5, 3.1), lens=90, at=(0.0, -0.30, 0), focus=(0, -0.44, 0), blur=0.05, shift=(0, k(-0.10, -0.19))),
                     halo=(hexc('#2a3a7a'), 0.8), key=((-3.6 + u * 2.2, 2.6, 3.0), (0, 0, 0), (0.8, 5), (1, 0.92, 0.82), 7))
     if n == 1:   # the lamps of Filament
         return base(dial=dict(face='Filament', conf={}, time=clock(10, 8, 40 + sec), tilt=k(12, -12)), size=1440, case=GRAPHITE,
-                    cam=dict(az=k(30, 18), el=k(14, 10), dist=k(3.6, 3.3), lens=90, at=(0.12, 0.05, 0), focus=(0.1, 0.05, 0), blur=0.06, shift=(0, -0.05)),
+                    cam=dict(az=k(30, 18), el=k(14, 10), dist=k(3.6, 3.3), lens=90, at=(0.12, 0.05, 0), focus=(0.1, 0.05, 0), blur=0.06, shift=(0, -0.13)),
                     halo=(hexc('#7a3a14'), 0.8), glow=1.15, key=((3.8, 2.4, 2.4), (0, 0, 0), (0.7, 5), (1, 0.82, 0.62), 4),
                     rim=((-4.2, 0.4, 1.0), (0, 0, 0), (0.6, 4), (0.9, 0.95, 1), 4))
     if n == 2:   # light on the metal of Soleil
