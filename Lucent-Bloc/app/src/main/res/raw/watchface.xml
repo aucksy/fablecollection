@@ -21,26 +21,36 @@
         <Rectangle x="0" y="0" width="480" height="480"><Fill color="[CONFIGURATION.paint.0]"/></Rectangle>
       </PartDraw>
       <Group name="upper" x="0" y="0" width="480" height="480">
-        <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+        <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1))">
+          <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+        </Transform>
         <PartDraw x="-10" y="-200" width="500" height="200">
           <Rectangle x="0" y="0" width="500" height="200"><Fill color="[CONFIGURATION.paint.1]"/></Rectangle>
         </PartDraw>
         <Group name="u2" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="(96 + 118 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.31) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.31) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.31)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+          <Transform target="x" value="(96 + 118 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.31))">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartDraw x="0" y="-200" width="480" height="200">
             <Rectangle x="0" y="0" width="480" height="200"><Fill color="[CONFIGURATION.paint.0]"/></Rectangle>
           </PartDraw>
         </Group>
         <Group name="u3" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="(268 + 130 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.56984 + 0.77) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.56984 + 0.77) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.56984 + 0.77)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+          <Transform target="x" value="(268 + 130 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.56984 + 0.77))">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartDraw x="0" y="-200" width="300" height="200">
             <Rectangle x="0" y="0" width="300" height="200"><Fill color="[CONFIGURATION.paint.3]"/></Rectangle>
           </PartDraw>
         </Group>
         <Group name="u3b" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="(268 + 130 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.56984 + 0.77) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.56984 + 0.77) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.56984 + 0.77)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+          <Transform target="x" value="(268 + 130 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.56984 + 0.77))">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <Group name="u3c" x="0" y="0" width="480" height="480">
-            <Transform target="y" value="(-92 + 58 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.44) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.44) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.44)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+            <Transform target="y" value="(-92 + 58 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.44))">
+              <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+            </Transform>
             <PartDraw x="0" y="-200" width="300" height="200">
               <Rectangle x="0" y="0" width="300" height="200"><Fill color="[CONFIGURATION.paint.0]"/></Rectangle>
             </PartDraw>
@@ -50,39 +60,53 @@
           </Group>
         </Group>
         <Group name="ub1" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="(96 + 118 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.31) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.31) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.31)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+          <Transform target="x" value="(96 + 118 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.31))">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartDraw x="-7" y="-200" width="13" height="200">
             <Rectangle x="0" y="0" width="13" height="200"><Fill color="[CONFIGURATION.paint.4]"/></Rectangle>
           </PartDraw>
         </Group>
         <Group name="ub2" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="(268 + 130 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.56984 + 0.77) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.56984 + 0.77) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.56984 + 0.77)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+          <Transform target="x" value="(268 + 130 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.56984 + 0.77))">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartDraw x="-7" y="-200" width="13" height="200">
             <Rectangle x="0" y="0" width="13" height="200"><Fill color="[CONFIGURATION.paint.4]"/></Rectangle>
           </PartDraw>
         </Group>
       </Group>
       <Group name="lower" x="0" y="0" width="480" height="480">
-        <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1))))) + 150"/>
+        <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1)) + 150">
+          <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+        </Transform>
         <PartDraw x="-10" y="0" width="500" height="240">
           <Rectangle x="0" y="0" width="500" height="240"><Fill color="[CONFIGURATION.paint.0]"/></Rectangle>
         </PartDraw>
         <Group name="l2" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="(78 + 112 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.56984 + 0.52) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.56984 + 0.52) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.56984 + 0.52)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+          <Transform target="x" value="(78 + 112 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.56984 + 0.52))">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartDraw x="0" y="0" width="480" height="240">
             <Rectangle x="0" y="0" width="480" height="240"><Fill color="[CONFIGURATION.paint.2]"/></Rectangle>
           </PartDraw>
         </Group>
         <Group name="l3" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="(250 + 142 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.05) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.05) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.05)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+          <Transform target="x" value="(250 + 142 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.05))">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartDraw x="0" y="0" width="300" height="240">
             <Rectangle x="0" y="0" width="300" height="240"><Fill color="[CONFIGURATION.paint.0]"/></Rectangle>
           </PartDraw>
         </Group>
         <Group name="l3b" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="(250 + 142 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.05) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.05) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.05)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+          <Transform target="x" value="(250 + 142 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.05))">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <Group name="l3c" x="0" y="0" width="480" height="480">
-            <Transform target="y" value="(44 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.63) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.63) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.63)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+            <Transform target="y" value="(44 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.63))">
+              <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+            </Transform>
             <PartDraw x="0" y="0" width="300" height="240">
               <Rectangle x="0" y="0" width="300" height="240"><Fill color="[CONFIGURATION.paint.1]"/></Rectangle>
             </PartDraw>
@@ -92,26 +116,34 @@
           </Group>
         </Group>
         <Group name="lb1" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="(78 + 112 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.56984 + 0.52) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.56984 + 0.52) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.56984 + 0.52)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+          <Transform target="x" value="(78 + 112 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.56984 + 0.52))">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartDraw x="-7" y="0" width="13" height="240">
             <Rectangle x="0" y="0" width="13" height="240"><Fill color="[CONFIGURATION.paint.4]"/></Rectangle>
           </PartDraw>
         </Group>
         <Group name="lb2" x="0" y="0" width="480" height="480">
-          <Transform target="x" value="(250 + 142 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.05) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.05) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.05)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+          <Transform target="x" value="(250 + 142 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.05))">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartDraw x="-7" y="0" width="13" height="240">
             <Rectangle x="0" y="0" width="13" height="240"><Fill color="[CONFIGURATION.paint.4]"/></Rectangle>
           </PartDraw>
         </Group>
       </Group>
       <Group name="hb1" x="0" y="0" width="480" height="480">
-        <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+        <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1))">
+          <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+        </Transform>
         <PartDraw x="-10" y="-7" width="500" height="13">
           <Rectangle x="0" y="0" width="500" height="13"><Fill color="[CONFIGURATION.paint.4]"/></Rectangle>
         </PartDraw>
       </Group>
       <Group name="hb2" x="0" y="0" width="480" height="480">
-        <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1))))) + 150"/>
+        <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1)) + 150">
+          <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+        </Transform>
         <PartDraw x="-10" y="-7" width="500" height="13">
           <Rectangle x="0" y="0" width="500" height="13"><Fill color="[CONFIGURATION.paint.4]"/></Rectangle>
         </PartDraw>
@@ -120,48 +152,74 @@
         <BooleanOption id="TRUE">
           <Group name="traffic" x="0" y="0" width="480" height="480">
             <Group name="t1" x="0" y="0" width="480" height="480">
-              <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+              <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1))">
+                <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+              </Transform>
               <Group name="t1x" x="0" y="0" width="480" height="480">
-                <Transform target="x" value="-12 + 504 * fract([SECOND_MILLISECOND] / 15 + 0.2)"/>
+                <Transform target="x" value="-12 + ((([SECOND] + 1) + 3) % 15) * 36.0000">
+                  <Animation duration="1" interpolation="LINEAR"/>
+                </Transform>
+                <Transform target="alpha" value="((([SECOND] + 1) + 3) % 15) == 0 ? 0 : 255"/>
                 <PartDraw x="-6" y="-6" width="11" height="11">
                   <Rectangle x="0" y="0" width="11" height="11"><Fill color="[CONFIGURATION.paint.3]"/></Rectangle>
                 </PartDraw>
               </Group>
               <Group name="t2x" x="0" y="0" width="480" height="480">
-                <Transform target="x" value="-12 + 504 * (1 - fract([SECOND_MILLISECOND] / 20 + 0.7))"/>
+                <Transform target="x" value="492 + ((([SECOND] + 1) + 14) % 20) * -26.5263">
+                  <Animation duration="1" interpolation="LINEAR"/>
+                </Transform>
+                <Transform target="alpha" value="((([SECOND] + 1) + 14) % 20) == 0 ? 0 : 255"/>
                 <PartDraw x="-6" y="-6" width="11" height="11">
                   <Rectangle x="0" y="0" width="11" height="11"><Fill color="[CONFIGURATION.paint.1]"/></Rectangle>
                 </PartDraw>
               </Group>
             </Group>
             <Group name="t3" x="0" y="0" width="480" height="480">
-              <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1))))) + 150"/>
+              <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1)) + 150">
+                <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+              </Transform>
               <Group name="t3x" x="0" y="0" width="480" height="480">
-                <Transform target="x" value="-12 + 504 * (1 - fract([SECOND_MILLISECOND] / 12 + 0.5))"/>
+                <Transform target="x" value="492 + ((([SECOND] + 1) + 6) % 12) * -45.8182">
+                  <Animation duration="1" interpolation="LINEAR"/>
+                </Transform>
+                <Transform target="alpha" value="((([SECOND] + 1) + 6) % 12) == 0 ? 0 : 255"/>
                 <PartDraw x="-6" y="-6" width="11" height="11">
                   <Rectangle x="0" y="0" width="11" height="11"><Fill color="[CONFIGURATION.paint.3]"/></Rectangle>
                 </PartDraw>
               </Group>
               <Group name="t4x" x="0" y="0" width="480" height="480">
-                <Transform target="x" value="-12 + 504 * fract([SECOND_MILLISECOND] / 30 + 0.1)"/>
+                <Transform target="x" value="-12 + ((([SECOND] + 1) + 3) % 30) * 17.3793">
+                  <Animation duration="1" interpolation="LINEAR"/>
+                </Transform>
+                <Transform target="alpha" value="((([SECOND] + 1) + 3) % 30) == 0 ? 0 : 255"/>
                 <PartDraw x="-6" y="-6" width="11" height="11">
                   <Rectangle x="0" y="0" width="11" height="11"><Fill color="[CONFIGURATION.paint.2]"/></Rectangle>
                 </PartDraw>
               </Group>
             </Group>
             <Group name="t5" x="0" y="0" width="480" height="480">
-              <Transform target="x" value="(96 + 118 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.31) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.31) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.31)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+              <Transform target="x" value="(96 + 118 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.31))">
+                <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+              </Transform>
               <Group name="t5y" x="0" y="0" width="480" height="480">
-                <Transform target="y" value="-12 + 142 * fract([SECOND_MILLISECOND] / 10 + 0.3)"/>
+                <Transform target="y" value="-12 + ((([SECOND] + 1) + 3) % 10) * 15.7778">
+                  <Animation duration="1" interpolation="LINEAR"/>
+                </Transform>
+                <Transform target="alpha" value="((([SECOND] + 1) + 3) % 10) == 0 ? 0 : 255"/>
                 <PartDraw x="-6" y="-6" width="11" height="11">
                   <Rectangle x="0" y="0" width="11" height="11"><Fill color="[CONFIGURATION.paint.2]"/></Rectangle>
                 </PartDraw>
               </Group>
             </Group>
             <Group name="t6" x="0" y="0" width="480" height="480">
-              <Transform target="x" value="(250 + 142 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.05) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.05) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.05)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+              <Transform target="x" value="(250 + 142 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.05))">
+                <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+              </Transform>
               <Group name="t6y" x="0" y="0" width="480" height="480">
-                <Transform target="y" value="330 + 162 * (1 - fract([SECOND_MILLISECOND] / 12 + 0.6))"/>
+                <Transform target="y" value="492 + ((([SECOND] + 1) + 7) % 12) * -14.7273">
+                  <Animation duration="1" interpolation="LINEAR"/>
+                </Transform>
+                <Transform target="alpha" value="((([SECOND] + 1) + 7) % 12) == 0 ? 0 : 255"/>
                 <PartDraw x="-6" y="-6" width="11" height="11">
                   <Rectangle x="0" y="0" width="11" height="11"><Fill color="[CONFIGURATION.paint.3]"/></Rectangle>
                 </PartDraw>
@@ -175,18 +233,27 @@
       </PartImage>
     </Group>
     <Group name="second" x="0" y="0" width="480" height="480">
-      <Transform target="x" value="-8 + 496 * fract([SECOND_MILLISECOND] / 60 + 0)"/>
-      <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1))))) + 150"/>
+      <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1)) + 150">
+        <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+      </Transform>
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" interpolation="EASE_IN_OUT"/>
-      <PartDraw x="-9" y="-9" width="18" height="18">
-        <Rectangle x="0" y="0" width="18" height="18"><Fill color="[CONFIGURATION.paint.4]"/></Rectangle>
-      </PartDraw>
-      <PartDraw x="-5" y="-5" width="10" height="10">
-        <Rectangle x="0" y="0" width="10" height="10"><Fill color="[CONFIGURATION.paint.0]"/></Rectangle>
-      </PartDraw>
+      <Group name="secondX" x="0" y="0" width="480" height="480">
+        <Transform target="x" value="-8 + ((([SECOND] + 1) + 0) % 60) * 8.4068">
+          <Animation duration="1" interpolation="LINEAR"/>
+        </Transform>
+        <Transform target="alpha" value="((([SECOND] + 1) + 0) % 60) == 0 ? 0 : 255"/>
+        <PartDraw x="-9" y="-9" width="18" height="18">
+          <Rectangle x="0" y="0" width="18" height="18"><Fill color="[CONFIGURATION.paint.4]"/></Rectangle>
+        </PartDraw>
+        <PartDraw x="-5" y="-5" width="10" height="10">
+          <Rectangle x="0" y="0" width="10" height="10"><Fill color="[CONFIGURATION.paint.0]"/></Rectangle>
+        </PartDraw>
+      </Group>
     </Group>
     <Group name="time" x="0" y="0" width="480" height="480">
-      <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+      <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1))">
+        <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+      </Transform>
       <PartText x="20" y="6" width="440" height="112">
         <Variant mode="AMBIENT" target="alpha" value="0"/>
         <Text align="CENTER" ellipsis="FALSE">
@@ -200,7 +267,9 @@
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <Complication type="EMPTY">
         <Group name="ride" x="0" y="0" width="150" height="80">
-          <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1))))) + 114 - 238"/>
+          <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1)) + 114 - 238">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartText x="0" y="0" width="150" height="26">
             <Text align="START" ellipsis="FALSE">
               <Font family="archivo_700" size="20" color="[CONFIGURATION.paint.4]" letterSpacing="0.07"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font>
@@ -210,7 +279,9 @@
       </Complication>
       <Complication type="SHORT_TEXT">
         <Group name="ride2" x="0" y="0" width="150" height="80">
-          <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1))))) + 114 - 238"/>
+          <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1)) + 114 - 238">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartText x="0" y="0" width="150" height="26">
             <Text align="START" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
               <Font family="archivo_700" size="20" color="[CONFIGURATION.paint.4]"><Upper><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Upper></Font>
@@ -225,7 +296,9 @@
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <Complication type="EMPTY">
         <Group name="ride" x="0" y="0" width="150" height="80">
-          <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1))))) + 114 - 238"/>
+          <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1)) + 114 - 238">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartText x="0" y="0" width="150" height="26">
             <Text align="END" ellipsis="FALSE">
               <Font family="archivo_700" size="20" color="[CONFIGURATION.paint.4]" letterSpacing="0.07"><Upper><Template>%d%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Upper></Font>
@@ -235,7 +308,9 @@
       </Complication>
       <Complication type="SHORT_TEXT">
         <Group name="ride2" x="0" y="0" width="150" height="80">
-          <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1))))) + 114 - 238"/>
+          <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1)) + 114 - 238">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartText x="0" y="0" width="150" height="26">
             <Text align="END" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
               <Font family="archivo_700" size="20" color="[CONFIGURATION.paint.4]"><Upper><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Upper></Font>
@@ -247,7 +322,9 @@
     <Group name="aod" x="0" y="0" width="480" height="480" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255" duration="1.0" startOffset="0.0" interpolation="EASE_IN_OUT"/>
       <Group name="aodBand" x="0" y="0" width="480" height="480">
-        <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+        <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1))">
+          <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+        </Transform>
         <PartDraw x="-10" y="-1" width="500" height="2">
           <Rectangle x="0" y="0" width="500" height="2"><Fill color="#ff8d8a84"/></Rectangle>
         </PartDraw>
@@ -258,24 +335,34 @@
         </PartText>
       </Group>
       <Group name="aodLow" x="0" y="0" width="480" height="480">
-        <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1))))) + 150"/>
+        <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1)) + 150">
+          <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+        </Transform>
         <PartDraw x="-10" y="-1" width="500" height="2">
           <Rectangle x="0" y="0" width="500" height="2"><Fill color="#ff8d8a84"/></Rectangle>
         </PartDraw>
       </Group>
       <Group name="a1" x="0" y="0" width="480" height="480">
-        <Transform target="x" value="(96 + 118 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.31) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.31) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.31)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+        <Transform target="x" value="(96 + 118 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.31))">
+          <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+        </Transform>
         <Group name="a1y" x="0" y="0" width="480" height="480">
-          <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1))))) - 200"/>
+          <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1)) - 200">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartDraw x="-1" y="0" width="2" height="200">
             <Rectangle x="0" y="0" width="2" height="200"><Fill color="[CONFIGURATION.paint.1]"/></Rectangle>
           </PartDraw>
         </Group>
       </Group>
       <Group name="a2" x="0" y="0" width="480" height="480">
-        <Transform target="x" value="(250 + 142 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.05) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.05) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.618034 + 0.05)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1)))))"/>
+        <Transform target="x" value="(250 + 142 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.618034 + 0.05))">
+          <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+        </Transform>
         <Group name="a2y" x="0" y="0" width="480" height="480">
-          <Transform target="y" value="(132 + 54 * (fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1) + (fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1) - fract((([HOUR_0_23] * 60 + [MINUTE]) + 9) * 0.754878 + 0.1)) * (clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * clamp([SECOND_MILLISECOND] / 1.4, 0, 1) * (3 - 2 * clamp([SECOND_MILLISECOND] / 1.4, 0, 1))))) + 150"/>
+          <Transform target="y" value="(132 + 54 * fract((([HOUR_0_23] * 60 + [MINUTE]) + 10) * 0.754878 + 0.1)) + 150">
+            <Animation duration="1.4" interpolation="EASE_IN_OUT"/>
+          </Transform>
           <PartDraw x="-1" y="0" width="2" height="240">
             <Rectangle x="0" y="0" width="2" height="240"><Fill color="[CONFIGURATION.paint.3]"/></Rectangle>
           </PartDraw>

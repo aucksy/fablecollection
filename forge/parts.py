@@ -158,12 +158,12 @@ def relit(f, key, cv, h, sd, body=0.20, spec=1.5, sharp=7.0, tilt=0.66, blur=0.5
 LAMP = -36  # where the lamp stands, clockwise from twelve
 
 
-def turning(name, deg, part, cx=0, cy=0, tint=None, *top):
-    """Place a relit part (drawn round the origin) at cx, cy and turn it by the expression deg."""
+def turning(name, deg, part, cx=0, cy=0, tint=None, *top, move=None, light=transform):
+    """Place a relit part (drawn round the origin) at cx, cy and turn it by the expression deg (or by move)."""
     kids = [sprite(part['base'], tintColor=tint)]
     for i, s in enumerate(part['lights']):
-        kids.append(sprite(s, transform('alpha', f'clamp(255 * cos(rad({deg} + {i * 90 - LAMP} - {TILT} * 1.2)), 0, 255)'), tintColor=tint, blendMode='PLUS'))
-    return group(name, transform('angle', deg), *kids, *top, x=cx, y=cy, pivotX=0.5, pivotY=0.5)
+        kids.append(sprite(s, light('alpha', f'clamp(255 * cos(rad({deg} + {i * 90 - LAMP} - {TILT} * 1.2)), 0, 255)'), tintColor=tint, blendMode='PLUS'))
+    return group(name, move or transform('angle', deg), *kids, *top, x=cx, y=cy, pivotX=0.5, pivotY=0.5)
 
 
 def sd_mask(m, ss):

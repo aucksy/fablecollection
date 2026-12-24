@@ -18,6 +18,36 @@ internal class Travel(val to: Ex, private val start: Float, private val dur: Flo
     }
 }
 
+/**
+ * A Transform with an Animation: when its value changes, it walks from the old value to the new one.
+ * Nothing is remembered between frames: the player looks back in time for the change, so any moment can be drawn by itself.
+ * [fine] = the expression reads milliseconds, so it can change at any time. All others change on a full second.
+ */
+internal class Walk(private val x: Ex, dur: Float, private val ease: Ease, dir: Int, private val fine: Boolean) {
+    private val ms = (dur * 1000).toLong().coerceIn(1, 10_000)
+    private val way = Travel(x, 0f, 1f, ease, dir)
+
+    fun get(e: Env, angle: Boolean): Float {
+        val now = x.num(e)
+        val t = e.state.epochMillis
+        var ago = if (fine) STEP else Math.floorMod(t, 1000L)
+        while (ago < ms || fine && ago < ms + STEP) {
+            val old = e.numAt(x, if (fine) t - ago else t - ago - 1)
+            if (old != now) {
+                if (fine) {  // the change is somewhere in this step: find it
+                    var near = ago - STEP
+                    while (ago - near > 2) { val m = (ago + near) / 2; if (e.numAt(x, t - m) == now) near = m else ago = m }
+                }
+                return way.mix(old.toFloat(), now.toFloat(), ease.at(ago.toFloat() / ms), angle)
+            }
+            ago += if (fine) STEP else 1000L
+        }
+        return now.toFloat()
+    }
+
+    private companion object { const val STEP = 40L }
+}
+
 internal class Ease(private val kind: String, private val x1: Float, private val y1: Float, private val x2: Float, private val y2: Float) {
     fun at(t: Float): Float {
         if (t <= 0f) return 0f
@@ -57,13 +87,16 @@ internal fun bezier(t: Float, x1: Float, y1: Float, x2: Float, y2: Float): Float
 
 /** A number attribute: its written value, then Transform, then Gyro, then the ambient Variant. */
 internal class Num(private val base: Ex, private val tx: Ex?, private val by: Boolean, private val gyro: Ex?, private val scales: Boolean,
-                   private val amb: Travel?, private val angle: Boolean) {
+                   private val amb: Travel?, private val angle: Boolean, private val walk: Walk? = null) {
     val constant = base.constant && tx == null && gyro == null && amb == null
     private val fixed = if (constant) base.num(NO_ENV).toFloat() else 0f
 
     fun get(e: Env): Float {
         if (constant) return fixed
-        var v = (if (tx == null) base.num(e) else if (by) base.num(e) + tx.num(e) else tx.num(e)).toFloat()
+        var v = if (tx == null) base.num(e).toFloat() else {
+            val to = walk?.get(e, angle) ?: tx.num(e).toFloat()
+            if (by) base.num(e).toFloat() + to else to
+        }
         if (gyro != null) v = if (scales) v * gyro.num(e).toFloat() else v + gyro.num(e).toFloat()
         val p = e.state.ambient
         if (amb != null && p > 0f) v = amb.mix(v, amb.to.num(e).toFloat(), amb.at(p), angle)

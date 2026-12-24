@@ -471,11 +471,24 @@
             <Compare expression="wet">
               <Group name="rainG" x="0" y="0" width="480" height="480">
                 <PartImage x="0" y="0" width="480" height="480">
-                  <Transform target="y" value="0 + ([SECOND_MILLISECOND] * 480.0) % 480"/>
+                  <Transform target="y" value="-480 + 480 * ((([SECOND] + 1) + 0) % 3)">
+                    <Animation duration="1" interpolation="LINEAR"/>
+                  </Transform>
+                  <Transform target="alpha" value="((([SECOND] + 1) + 0) % 3) == 0 ? 0 : 255"/>
                   <Image resource="rain"/>
                 </PartImage>
-                <PartImage x="0" y="-480" width="480" height="480">
-                  <Transform target="y" value="-480 + ([SECOND_MILLISECOND] * 480.0) % 480"/>
+                <PartImage x="0" y="0" width="480" height="480">
+                  <Transform target="y" value="-480 + 480 * ((([SECOND] + 1) + 1) % 3)">
+                    <Animation duration="1" interpolation="LINEAR"/>
+                  </Transform>
+                  <Transform target="alpha" value="((([SECOND] + 1) + 1) % 3) == 0 ? 0 : 255"/>
+                  <Image resource="rain"/>
+                </PartImage>
+                <PartImage x="0" y="0" width="480" height="480">
+                  <Transform target="y" value="-480 + 480 * ((([SECOND] + 1) + 2) % 3)">
+                    <Animation duration="1" interpolation="LINEAR"/>
+                  </Transform>
+                  <Transform target="alpha" value="((([SECOND] + 1) + 2) % 3) == 0 ? 0 : 255"/>
                   <Image resource="rain"/>
                 </PartImage>
               </Group>
@@ -488,11 +501,24 @@
                 <Compare expression="white">
                   <Group name="snowG" x="0" y="0" width="480" height="480">
                     <PartImage x="0" y="0" width="480" height="480">
-                      <Transform target="y" value="0 + ([SECOND_MILLISECOND] * 48) % 480"/>
+                      <Transform target="y" value="-480 + 48 * ((([SECOND] + 1) + 0) % 30)">
+                        <Animation duration="1" interpolation="LINEAR"/>
+                      </Transform>
+                      <Transform target="alpha" value="((([SECOND] + 1) + 0) % 30) == 0 ? 0 : 255"/>
                       <Image resource="snow"/>
                     </PartImage>
-                    <PartImage x="0" y="-480" width="480" height="480">
-                      <Transform target="y" value="-480 + ([SECOND_MILLISECOND] * 48) % 480"/>
+                    <PartImage x="0" y="0" width="480" height="480">
+                      <Transform target="y" value="-480 + 48 * ((([SECOND] + 1) + 10) % 30)">
+                        <Animation duration="1" interpolation="LINEAR"/>
+                      </Transform>
+                      <Transform target="alpha" value="((([SECOND] + 1) + 10) % 30) == 0 ? 0 : 255"/>
+                      <Image resource="snow"/>
+                    </PartImage>
+                    <PartImage x="0" y="0" width="480" height="480">
+                      <Transform target="y" value="-480 + 48 * ((([SECOND] + 1) + 20) % 30)">
+                        <Animation duration="1" interpolation="LINEAR"/>
+                      </Transform>
+                      <Transform target="alpha" value="((([SECOND] + 1) + 20) % 30) == 0 ? 0 : 255"/>
                       <Image resource="snow"/>
                     </PartImage>
                   </Group>

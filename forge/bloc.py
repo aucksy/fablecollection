@@ -35,15 +35,15 @@ f.colors('paint', 'Paint', [(n_, argbs(*c)) for n_, *c in PAINTS])
 f.toggle('traffic', 'Moving squares')
 
 # ---------- where the bars go ----------
-S = '[SECOND_MILLISECOND]'
 N = '([HOUR_0_23] * 60 + [MINUTE])'
-GLIDE = f'(clamp({S} / 1.4, 0, 1) * clamp({S} / 1.4, 0, 1) * (3 - 2 * clamp({S} / 1.4, 0, 1)))'
 
 
 def place(lo, hi, seed, step=0.618034):
-    """A place for this minute, and a soft walk to it from the place of the minute before."""
-    at = lambda m: f'fract(({m}) * {step} + {seed})'
-    return f'({lo} + {hi - lo} * ({at(N + " + 9")} + ({at(N + " + 10")} - {at(N + " + 9")}) * {GLIDE}))'
+    """A place for this minute. walk() takes the bar there from the place of the minute before."""
+    return f'({lo} + {hi - lo} * fract(({N} + 10) * {step} + {seed}))'
+
+
+walk = lambda target, v: glide(target, v, 1.4, 'EASE_IN_OUT')
 
 
 TOP = place(132, 186, 0.10, 0.754878)  # upper edge of the band that holds the time
@@ -54,16 +54,17 @@ UM = place(-92, -34, 0.44)   # a bar inside the upper left block, measured from 
 LM = place(44, 98, 0.63)     # and one inside the lower right block
 C_ = lambda col: f'<Fill color="{col}"/>'
 rect = lambda x, y, w, h, col: draw(x, y, w, h, f'<Rectangle x="0" y="0" width="{w}" height="{h}">{C_(col)}</Rectangle>')
-at = lambda name, tx, ty, *k: group(name, *([transform('x', tx)] if tx else []), *([transform('y', ty)] if ty else []), *k)
+at = lambda name, tx, ty, *k: group(name, *([walk('x', tx)] if tx else []), *([walk('y', ty)] if ty else []), *k)
 vbar = lambda y0, y1: rect(-T // 2, y0, T, y1 - y0, BAR)
 hbar = lambda x0, x1: rect(x0, -T // 2, x1 - x0, T, BAR)
 spot = lambda col, k=11: rect(-k // 2, -k // 2, k, k, col)
 
 
-def run(name, along, period, seed, lo, hi, back=False):
-    """A square that crosses the picture and starts again out of sight."""
-    t_ = f'fract({S} / {period} + {seed})'
-    return f'{lo} + {hi - lo} * {"(1 - " + t_ + ")" if back else t_}'
+def run(name, along, period, off, lo, hi, back, *k):
+    """A square that crosses the picture in period seconds. It is clear in the one second that takes it back to its start."""
+    p = f'(({NEXT} + {off}) % {period})'
+    lo, hi = (hi, lo) if back else (lo, hi)
+    return group(name, glide(along, f'{lo} + {p} * {(hi - lo) / (period - 1):.4f}'), transform('alpha', f'{p} == 0 ? 0 : 255'), *k)
 
 
 # Everything above the band is drawn from the band's upper edge; everything below, from its lower edge.
@@ -82,10 +83,10 @@ lower = at('lower', None, f'{TOP} + {BAND}',
 bars = [at('hb1', None, TOP, hbar(-10, 490)), at('hb2', None, f'{TOP} + {BAND}', hbar(-10, 490))]
 traffic = Face.when('traffic', group(
     'traffic',
-    at('t1', None, TOP, at('t1x', run('a', 'x', 15, 0.2, -12, 492), None, spot(P3)), at('t2x', run('b', 'x', 20, 0.7, -12, 492, True), None, spot(P1))),
-    at('t3', None, f'{TOP} + {BAND}', at('t3x', run('c', 'x', 12, 0.5, -12, 492, True), None, spot(P3)), at('t4x', run('d', 'x', 30, 0.1, -12, 492), None, spot(P2))),
-    at('t5', U1, None, at('t5y', None, run('e', 'y', 10, 0.3, -12, 130), spot(P2))),
-    at('t6', L2, None, at('t6y', None, run('g', 'y', 12, 0.6, 330, 492, True), spot(P3)))))
+    at('t1', None, TOP, run('t1x', 'x', 15, 3, -12, 492, False, spot(P3)), run('t2x', 'x', 20, 14, -12, 492, True, spot(P1))),
+    at('t3', None, f'{TOP} + {BAND}', run('t3x', 'x', 12, 6, -12, 492, True, spot(P3)), run('t4x', 'x', 30, 3, -12, 492, False, spot(P2))),
+    at('t5', U1, None, run('t5y', 'y', 10, 3, -12, 130, False, spot(P2))),
+    at('t6', L2, None, run('t6y', 'y', 12, 7, 330, 492, True, spot(P3)))))
 
 HR = '([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])'
 TIME = template('%d:%s', HR, '[MINUTE_Z]')
@@ -93,12 +94,12 @@ clock = lambda col, *k, **kw: text(20, 6, 440, 112, TIME, FAT, 116, col, *k, **k
 line = lambda *k: at('aodBand', None, TOP, *k)
 thin = lambda x0, x1: rect(x0, -1, x1 - x0, 2, '#ff8d8a84')
 slot_ = lambda sid, title, x, al, mine: f.slot(sid, title, x, 238, 150, 80, ['SHORT_TEXT', 'EMPTY'], 'EMPTY', 'EMPTY', [
-    tag('Complication', a(type='EMPTY'), group('ride', transform('y', f'{TOP} + 114 - 238'), text(0, 0, 150, 26, tag('Upper', '', mine), SMALL, 20, BAR, align=al, spacing=0.07), w=150, h=80)),
-    tag('Complication', a(type='SHORT_TEXT'), group('ride2', transform('y', f'{TOP} + 114 - 238'), text(0, 0, 150, 26, tag('Upper', '', template('%s', '[COMPLICATION.TEXT]')), SMALL, 20, BAR, align=al, fit=1), w=150, h=80)),
+    tag('Complication', a(type='EMPTY'), group('ride', walk('y', f'{TOP} + 114 - 238'), text(0, 0, 150, 26, tag('Upper', '', mine), SMALL, 20, BAR, align=al, spacing=0.07), w=150, h=80)),
+    tag('Complication', a(type='SHORT_TEXT'), group('ride2', walk('y', f'{TOP} + 114 - 238'), text(0, 0, 150, 26, tag('Upper', '', template('%s', '[COMPLICATION.TEXT]')), SMALL, 20, BAR, align=al, fit=1), w=150, h=80)),
 ], ambient('alpha', 0), bounds='<BoundingBox x="0" y="0" width="150" height="80"/>', isCustomizable='TRUE')
 scene = [
     group('painting', fade(0.9), rect(0, 0, 480, 480, GROUND), upper, lower, *bars, traffic, sprite(surf, blendMode='MULTIPLY')),
-    at('second', run('s', 'x', 60, 0, -8, 488), f'{TOP} + {BAND}', fade(0.3), rect(-9, -9, 18, 18, BAR), rect(-5, -5, 10, 10, GROUND)),
+    at('second', None, f'{TOP} + {BAND}', fade(0.3), run('secondX', 'x', 60, 0, -8, 488, False, rect(-9, -9, 18, 18, BAR), rect(-5, -5, 10, 10, GROUND))),
     at('time', None, TOP, clock(BAR, ambient('alpha', 0))),
     slot_(1, 'Left note', 74, 'START', template('%s %d', '[DAY_OF_WEEK_S]', '[DAY]')),
     slot_(2, 'Right note', 256, 'END', template('%d%%', '[BATTERY_PERCENT]')),

@@ -42,7 +42,7 @@ do it once into a small bitmap off the main thread to avoid a late frame.
 ## Limits
 
 - Not drawn: InlineImage in text, weather or other pictures from a data source, renderMode ALL (drawn as SOURCE).
-- A Transform with an Animation jumps to its value. AnimatedImage (gif, webp) shows its first frame; SequenceImages play.
+- A Transform with an Animation moves (numbers; a colour jumps). The player looks back in time for the last change, so every moment can be drawn alone. AnimatedImage (gif, webp) shows its first frame; SequenceImages play.
 - Outline, Shadow and OutGlow only touch text placed inside them, as on the watch. No photo proves their exact look yet.
 - WeightedStroke, TextCircular counter-clockwise, HsbFilter, Gyro and Tick follow the documentation only; no face uses them.
 - `tiltAngle` is a plain lean in degrees. The watch showed x + y = -18 for a gravity reading of 4:2:8, where it gives +38.

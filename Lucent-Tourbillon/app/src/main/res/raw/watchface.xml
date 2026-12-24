@@ -66,44 +66,53 @@
                 <Image resource="fixed_wheel"/>
               </PartImage>
             </Group>
-            <Group name="balShadow" x="2" y="106" width="480" height="480">
-              <Transform target="angle" value="([SECOND_MILLISECOND] * 6 + 215 * sin(rad([SECOND_MILLISECOND] * 900)))"/>
-              <PartImage x="192" y="196" width="97" height="89">
-                <Image resource="balance_shadow"/>
+            <Group name="balShadowC" x="2" y="106" width="480" height="480">
+              <Transform target="angle" value="(([SECOND] + 1) * 6 + 0) % 360">
+                <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE"/>
+              </Transform>
+              <Group name="balShadow" x="0" y="0" width="480" height="480">
+                <Transform target="angle" value="floor([SECOND] / 1) % 2 == 0 ? 110 : -110">
+                  <Animation duration="1" interpolation="EASE_IN_OUT"/>
+                </Transform>
+                <PartImage x="192" y="196" width="97" height="89">
+                  <Image resource="balance_shadow"/>
+                </PartImage>
+              </Group>
+            </Group>
+            <Group name="balRim" x="0" y="101" width="480" height="480">
+              <PartImage x="200" y="200" width="81" height="81">
+                <Image resource="balance_rim"/>
               </PartImage>
             </Group>
-            <Group name="balanceG" x="0" y="101" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="([SECOND_MILLISECOND] * 6 + 215 * sin(rad([SECOND_MILLISECOND] * 900)))"/>
-              <PartImage x="196" y="200" width="89" height="81" tintColor="#ffffd48a">
-                <Image resource="balance"/>
-              </PartImage>
-              <PartImage x="196" y="200" width="89" height="79" tintColor="#ffffd48a" blendMode="PLUS">
-                <Transform target="alpha" value="clamp(255 * cos(rad(([SECOND_MILLISECOND] * 6 + 215 * sin(rad([SECOND_MILLISECOND] * 900))) + 36 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="balance_l0"/>
-              </PartImage>
-              <PartImage x="198" y="202" width="87" height="77" tintColor="#ffffd48a" blendMode="PLUS">
-                <Transform target="alpha" value="clamp(255 * cos(rad(([SECOND_MILLISECOND] * 6 + 215 * sin(rad([SECOND_MILLISECOND] * 900))) + 126 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="balance_l1"/>
-              </PartImage>
-              <PartImage x="196" y="202" width="89" height="79" tintColor="#ffffd48a" blendMode="PLUS">
-                <Transform target="alpha" value="clamp(255 * cos(rad(([SECOND_MILLISECOND] * 6 + 215 * sin(rad([SECOND_MILLISECOND] * 900))) + 216 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="balance_l2"/>
-              </PartImage>
-              <PartImage x="196" y="202" width="87" height="77" tintColor="#ffffd48a" blendMode="PLUS">
-                <Transform target="alpha" value="clamp(255 * cos(rad(([SECOND_MILLISECOND] * 6 + 215 * sin(rad([SECOND_MILLISECOND] * 900))) + 306 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="balance_l3"/>
-              </PartImage>
-              <PartImage x="196" y="201" width="89" height="79">
-                <Image resource="balance_screws"/>
-              </PartImage>
-            </Group>
-            <Group name="springG" x="0" y="101" width="480" height="480">
-              <Transform target="angle" value="[SECOND_MILLISECOND] * 6 + (([SECOND_MILLISECOND] * 6 + 215 * sin(rad([SECOND_MILLISECOND] * 900))) - [SECOND_MILLISECOND] * 6) * 0.35"/>
-              <Transform target="scaleX" value="1 + 0.09 * sin(rad([SECOND_MILLISECOND] * 900))"/>
-              <Transform target="scaleY" value="1 + 0.09 * sin(rad([SECOND_MILLISECOND] * 900))"/>
-              <PartImage x="211" y="211" width="57" height="58">
-                <Image resource="spring"/>
-              </PartImage>
+            <Group name="balC" x="0" y="101" width="480" height="480">
+              <Transform target="angle" value="(([SECOND] + 1) * 6 + 0) % 360">
+                <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE"/>
+              </Transform>
+              <Group name="balanceG" x="0" y="0" width="480" height="480">
+                <Transform target="angle" value="floor([SECOND] / 1) % 2 == 0 ? 110 : -110">
+                  <Animation duration="1" interpolation="EASE_IN_OUT"/>
+                </Transform>
+                <PartImage x="204" y="231" width="73" height="19">
+                  <Image resource="balance_arms"/>
+                </PartImage>
+                <PartImage x="196" y="201" width="89" height="79">
+                  <Image resource="balance_screws"/>
+                </PartImage>
+              </Group>
+              <Group name="springG" x="0" y="0" width="480" height="480">
+                <Transform target="angle" value="floor([SECOND] / 1) % 2 == 0 ? 38.5 : -38.5">
+                  <Animation duration="1" interpolation="EASE_IN_OUT"/>
+                </Transform>
+                <Transform target="scaleX" value="floor([SECOND] / 1) % 2 == 0 ? 1.08 : 0.92">
+                  <Animation duration="1" interpolation="EASE_IN_OUT"/>
+                </Transform>
+                <Transform target="scaleY" value="floor([SECOND] / 1) % 2 == 0 ? 1.08 : 0.92">
+                  <Animation duration="1" interpolation="EASE_IN_OUT"/>
+                </Transform>
+                <PartImage x="211" y="211" width="57" height="58">
+                  <Image resource="spring"/>
+                </PartImage>
+              </Group>
             </Group>
           </Group>
         </BooleanOption>
@@ -114,98 +123,108 @@
                 <Image resource="fixed_wheel"/>
               </PartImage>
             </Group>
-            <Group name="balShadow" x="2" y="106" width="480" height="480">
-              <Transform target="angle" value="([SECOND_MILLISECOND] * 6)"/>
-              <PartImage x="192" y="196" width="97" height="89">
-                <Image resource="balance_shadow"/>
+            <Group name="balShadowC" x="2" y="106" width="480" height="480">
+              <Transform target="angle" value="(([SECOND] + 1) * 6 + 0) % 360">
+                <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE"/>
+              </Transform>
+              <Group name="balShadow" x="0" y="0" width="480" height="480">
+                <PartImage x="192" y="196" width="97" height="89">
+                  <Image resource="balance_shadow"/>
+                </PartImage>
+              </Group>
+            </Group>
+            <Group name="balRim" x="0" y="101" width="480" height="480">
+              <PartImage x="200" y="200" width="81" height="81">
+                <Image resource="balance_rim"/>
               </PartImage>
             </Group>
-            <Group name="balanceG" x="0" y="101" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="([SECOND_MILLISECOND] * 6)"/>
-              <PartImage x="196" y="200" width="89" height="81" tintColor="#ffffd48a">
-                <Image resource="balance"/>
-              </PartImage>
-              <PartImage x="196" y="200" width="89" height="79" tintColor="#ffffd48a" blendMode="PLUS">
-                <Transform target="alpha" value="clamp(255 * cos(rad(([SECOND_MILLISECOND] * 6) + 36 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="balance_l0"/>
-              </PartImage>
-              <PartImage x="198" y="202" width="87" height="77" tintColor="#ffffd48a" blendMode="PLUS">
-                <Transform target="alpha" value="clamp(255 * cos(rad(([SECOND_MILLISECOND] * 6) + 126 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="balance_l1"/>
-              </PartImage>
-              <PartImage x="196" y="202" width="89" height="79" tintColor="#ffffd48a" blendMode="PLUS">
-                <Transform target="alpha" value="clamp(255 * cos(rad(([SECOND_MILLISECOND] * 6) + 216 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="balance_l2"/>
-              </PartImage>
-              <PartImage x="196" y="202" width="87" height="77" tintColor="#ffffd48a" blendMode="PLUS">
-                <Transform target="alpha" value="clamp(255 * cos(rad(([SECOND_MILLISECOND] * 6) + 306 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
-                <Image resource="balance_l3"/>
-              </PartImage>
-              <PartImage x="196" y="201" width="89" height="79">
-                <Image resource="balance_screws"/>
-              </PartImage>
-            </Group>
-            <Group name="springG" x="0" y="101" width="480" height="480">
-              <Transform target="angle" value="[SECOND_MILLISECOND] * 6 + (([SECOND_MILLISECOND] * 6) - [SECOND_MILLISECOND] * 6) * 0.35"/>
-              <Transform target="scaleX" value="1"/>
-              <Transform target="scaleY" value="1"/>
-              <PartImage x="211" y="211" width="57" height="58">
-                <Image resource="spring"/>
-              </PartImage>
+            <Group name="balC" x="0" y="101" width="480" height="480">
+              <Transform target="angle" value="(([SECOND] + 1) * 6 + 0) % 360">
+                <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE"/>
+              </Transform>
+              <Group name="balanceG" x="0" y="0" width="480" height="480">
+                <PartImage x="204" y="231" width="73" height="19">
+                  <Image resource="balance_arms"/>
+                </PartImage>
+                <PartImage x="196" y="201" width="89" height="79">
+                  <Image resource="balance_screws"/>
+                </PartImage>
+              </Group>
+              <Group name="springG" x="0" y="0" width="480" height="480">
+                <PartImage x="211" y="211" width="57" height="58">
+                  <Image resource="spring"/>
+                </PartImage>
+              </Group>
             </Group>
           </Group>
         </BooleanOption>
       </BooleanConfiguration>
       <Group name="cageShadow" x="3" y="108" width="480" height="480">
-        <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+        <Transform target="angle" value="(([SECOND] + 1) * 6 + 0) % 360">
+          <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE"/>
+        </Transform>
         <PartImage x="169" y="166" width="143" height="146">
           <Image resource="cage_shadow"/>
         </PartImage>
       </Group>
       <Group name="escapeRide" x="0" y="101" width="480" height="480">
-        <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+        <Transform target="angle" value="(([SECOND] + 1) * 6 + 0) % 360">
+          <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE"/>
+        </Transform>
         <Group name="escapeG" x="0" y="-50" width="480" height="480" pivotX="0.5" pivotY="0.5">
-          <Transform target="angle" value="floor([SECOND_MILLISECOND] * 5) * 12"/>
+          <Transform target="angle" value="[SECOND] * 24 % 360">
+            <Animation duration="0.3" interpolation="EASE_OUT" angleDirection="CLOCKWISE"/>
+          </Transform>
           <PartImage x="227" y="227" width="27" height="27" tintColor="#ffffdfa0">
             <Image resource="escape"/>
           </PartImage>
           <PartImage x="227" y="227" width="27" height="27" tintColor="#ffffdfa0" blendMode="PLUS">
-            <Transform target="alpha" value="clamp(255 * cos(rad(floor([SECOND_MILLISECOND] * 5) * 12 + 36 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
+            <Transform target="alpha" value="clamp(255 * cos(rad([SECOND] * 24 + 36 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
             <Image resource="escape_l0"/>
           </PartImage>
           <PartImage x="227" y="227" width="27" height="27" tintColor="#ffffdfa0" blendMode="PLUS">
-            <Transform target="alpha" value="clamp(255 * cos(rad(floor([SECOND_MILLISECOND] * 5) * 12 + 126 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
+            <Transform target="alpha" value="clamp(255 * cos(rad([SECOND] * 24 + 126 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
             <Image resource="escape_l1"/>
           </PartImage>
           <PartImage x="227" y="227" width="27" height="27" tintColor="#ffffdfa0" blendMode="PLUS">
-            <Transform target="alpha" value="clamp(255 * cos(rad(floor([SECOND_MILLISECOND] * 5) * 12 + 216 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
+            <Transform target="alpha" value="clamp(255 * cos(rad([SECOND] * 24 + 216 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
             <Image resource="escape_l2"/>
           </PartImage>
           <PartImage x="227" y="227" width="27" height="27" tintColor="#ffffdfa0" blendMode="PLUS">
-            <Transform target="alpha" value="clamp(255 * cos(rad(floor([SECOND_MILLISECOND] * 5) * 12 + 306 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
+            <Transform target="alpha" value="clamp(255 * cos(rad([SECOND] * 24 + 306 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
             <Image resource="escape_l3"/>
           </PartImage>
         </Group>
       </Group>
       <Group name="cageG" x="0" y="101" width="480" height="480" pivotX="0.5" pivotY="0.5">
-        <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+        <Transform target="angle" value="(([SECOND] + 1) * 6 + 0) % 360">
+          <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE"/>
+        </Transform>
         <PartImage x="174" y="174" width="133" height="133" tintColor="#fff4f6fa">
           <Image resource="cage"/>
         </PartImage>
         <PartImage x="176" y="174" width="129" height="131" tintColor="#fff4f6fa" blendMode="PLUS">
-          <Transform target="alpha" value="clamp(255 * cos(rad([SECOND_MILLISECOND] * 6 + 36 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
+          <Transform target="alpha" value="clamp(255 * cos(rad(([SECOND] + 1) * 6 + 36 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)">
+            <Animation duration="1" interpolation="LINEAR"/>
+          </Transform>
           <Image resource="cage_l0"/>
         </PartImage>
         <PartImage x="176" y="176" width="131" height="129" tintColor="#fff4f6fa" blendMode="PLUS">
-          <Transform target="alpha" value="clamp(255 * cos(rad([SECOND_MILLISECOND] * 6 + 126 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
+          <Transform target="alpha" value="clamp(255 * cos(rad(([SECOND] + 1) * 6 + 126 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)">
+            <Animation duration="1" interpolation="LINEAR"/>
+          </Transform>
           <Image resource="cage_l1"/>
         </PartImage>
         <PartImage x="176" y="176" width="129" height="131" tintColor="#fff4f6fa" blendMode="PLUS">
-          <Transform target="alpha" value="clamp(255 * cos(rad([SECOND_MILLISECOND] * 6 + 216 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
+          <Transform target="alpha" value="clamp(255 * cos(rad(([SECOND] + 1) * 6 + 216 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)">
+            <Animation duration="1" interpolation="LINEAR"/>
+          </Transform>
           <Image resource="cage_l2"/>
         </PartImage>
         <PartImage x="174" y="176" width="131" height="129" tintColor="#fff4f6fa" blendMode="PLUS">
-          <Transform target="alpha" value="clamp(255 * cos(rad([SECOND_MILLISECOND] * 6 + 306 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)"/>
+          <Transform target="alpha" value="clamp(255 * cos(rad(([SECOND] + 1) * 6 + 306 - (clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 1.2)), 0, 255)">
+            <Animation duration="1" interpolation="LINEAR"/>
+          </Transform>
           <Image resource="cage_l3"/>
         </PartImage>
         <PartImage x="181" y="167" width="119" height="110">

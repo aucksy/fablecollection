@@ -54,6 +54,7 @@ internal class Env(private val settings: List<FaceSetting>) {
     val samples = Samples()
     private var main = clock
     private val others = HashMap<String, Clock>()
+    private val pasts = java.util.IdentityHashMap<Clock, Clock>()
     private val chosen = IntArray(settings.size) { settings[it].defaultIndex }
     private var seen: Map<String, String>? = null
 
@@ -65,6 +66,7 @@ internal class Env(private val settings: List<FaceSetting>) {
         if (main.zone !== s.zone && main.zone != s.zone || main.locale != s.locale) {
             main = Clock(s.zone, s.locale)
             others.clear()
+            pasts.clear()
         }
         clock = main
         clock.update(s.epochMillis)
@@ -76,6 +78,15 @@ internal class Env(private val settings: List<FaceSetting>) {
                 chosen[i] = if (at >= 0) at else settings[i].defaultIndex
             }
         }
+    }
+
+    /** What [x] was, or will be, at another time. Only the clock moves; the wrist and the body stay as they are now. */
+    fun numAt(x: Ex, epoch: Long): Double {
+        val here = clock
+        val past = pasts.getOrPut(here) { Clock(here.zone, here.locale) }
+        past.update(epoch)
+        clock = past
+        try { return x.num(this) } finally { clock = here }
     }
 
     /** The clock for a Localization, kept from frame to frame. */

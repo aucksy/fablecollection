@@ -29,14 +29,19 @@
           <Image resource="line_far"/>
         </PartImage>
       </Group>
-      <Group name="plumbS" x="0" y="0" width="480" height="480">
-        <Transform target="x" value="7.44 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.192"/>
-        <Transform target="y" value="12 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.192"/>
-        <Group name="plumbST" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-          <Transform target="angle" value="1.6 * sin(rad([SECOND_MILLISECOND] * 78)) + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.30"/>
-          <PartImage x="200" y="236" width="81" height="153">
-            <Image resource="plumb_far"/>
-          </PartImage>
+      <Group name="plumbSL" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+        <Transform target="angle" value="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.30"/>
+        <Group name="plumbS" x="0" y="0" width="480" height="480">
+          <Transform target="x" value="7.44 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.192"/>
+          <Transform target="y" value="12 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.192"/>
+          <Group name="plumbST" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+            <Transform target="angle" value="floor([SECOND] / 2) % 2 == 0 ? 1.6 : -1.6">
+              <Animation duration="2" interpolation="EASE_IN_OUT"/>
+            </Transform>
+            <PartImage x="200" y="236" width="81" height="153">
+              <Image resource="plumb_far"/>
+            </PartImage>
+          </Group>
         </Group>
       </Group>
       <Group name="hourS" x="0" y="0" width="480" height="480">
@@ -67,7 +72,9 @@
             <Transform target="x" value="17.98 + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.464"/>
             <Transform target="y" value="29 + clamp([ACCELEROMETER_ANGLE_Y], -45, 45) * 0.464"/>
             <Group name="secondST" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+              <Transform target="angle" value="(([SECOND] + 1) * 6 + 0) % 360">
+                <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE"/>
+              </Transform>
               <PartImage x="219" y="19" width="42" height="307">
                 <Image resource="second_far"/>
               </PartImage>
@@ -82,22 +89,29 @@
       <PartImage x="239" y="0" width="2" height="240" tintColor="[CONFIGURATION.room.4]">
         <Image resource="line"/>
       </PartImage>
-      <Group name="plumbN" x="1" y="3" width="480" height="480">
-        <Group name="plumbNT" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-          <Transform target="angle" value="1.6 * sin(rad([SECOND_MILLISECOND] * 78)) + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.30"/>
-          <PartImage x="211" y="237" width="58" height="140">
-            <Image resource="plumb_near"/>
+      <Group name="plumbL" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+        <Transform target="angle" value="clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.30"/>
+        <Group name="plumbN" x="1" y="3" width="480" height="480">
+          <Group name="plumbNT" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+            <Transform target="angle" value="floor([SECOND] / 2) % 2 == 0 ? 1.6 : -1.6">
+              <Animation duration="2" interpolation="EASE_IN_OUT"/>
+            </Transform>
+            <PartImage x="211" y="237" width="58" height="140">
+              <Image resource="plumb_near"/>
+            </PartImage>
+          </Group>
+        </Group>
+        <Group name="plumb" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+          <Transform target="angle" value="floor([SECOND] / 2) % 2 == 0 ? 1.6 : -1.6">
+            <Animation duration="2" interpolation="EASE_IN_OUT"/>
+          </Transform>
+          <PartImage x="239" y="240" width="3" height="86" tintColor="[CONFIGURATION.room.4]">
+            <Image resource="plumb_wire"/>
+          </PartImage>
+          <PartImage x="215" y="323" width="51" height="51" tintColor="[CONFIGURATION.room.4]">
+            <Image resource="plumb"/>
           </PartImage>
         </Group>
-      </Group>
-      <Group name="plumb" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-        <Transform target="angle" value="1.6 * sin(rad([SECOND_MILLISECOND] * 78)) + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.30"/>
-        <PartImage x="239" y="240" width="3" height="86" tintColor="[CONFIGURATION.room.4]">
-          <Image resource="plumb_wire"/>
-        </PartImage>
-        <PartImage x="215" y="323" width="51" height="51" tintColor="[CONFIGURATION.room.4]">
-          <Image resource="plumb"/>
-        </PartImage>
       </Group>
     </Group>
     <ComplicationSlot slotId="1" x="208" y="316" width="64" height="64" supportedTypes="SHORT_TEXT EMPTY" displayName="@string/slot_1" isCustomizable="TRUE">
@@ -106,22 +120,32 @@
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <Complication type="EMPTY">
         <Group name="swing" x="0" y="0" width="64" height="64">
-          <Transform target="x" value="-1.89 * (1.6 * sin(rad([SECOND_MILLISECOND] * 78)) + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.30)"/>
-          <PartText x="6" y="17" width="52" height="30">
-            <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
-              <Font family="jost_500" size="25" color="[CONFIGURATION.room.0]"><Template>%d<Parameter expression="[DAY]"/></Template></Font>
-            </Text>
-          </PartText>
+          <Transform target="x" value="-1.89 * clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.30"/>
+          <Group name="swingb" x="0" y="0" width="64" height="64">
+            <Transform target="x" value="floor([SECOND] / 2) % 2 == 0 ? -3.02 : 3.02">
+              <Animation duration="2" interpolation="EASE_IN_OUT"/>
+            </Transform>
+            <PartText x="6" y="17" width="52" height="30">
+              <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
+                <Font family="jost_500" size="25" color="[CONFIGURATION.room.0]"><Template>%d<Parameter expression="[DAY]"/></Template></Font>
+              </Text>
+            </PartText>
+          </Group>
         </Group>
       </Complication>
       <Complication type="SHORT_TEXT">
         <Group name="swing2" x="0" y="0" width="64" height="64">
-          <Transform target="x" value="-1.89 * (1.6 * sin(rad([SECOND_MILLISECOND] * 78)) + clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.30)"/>
-          <PartText x="6" y="17" width="52" height="30">
-            <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
-              <Font family="jost_500" size="25" color="[CONFIGURATION.room.0]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
-            </Text>
-          </PartText>
+          <Transform target="x" value="-1.89 * clamp([ACCELEROMETER_ANGLE_X], -45, 45) * 0.30"/>
+          <Group name="swing2b" x="0" y="0" width="64" height="64">
+            <Transform target="x" value="floor([SECOND] / 2) % 2 == 0 ? -3.02 : 3.02">
+              <Animation duration="2" interpolation="EASE_IN_OUT"/>
+            </Transform>
+            <PartText x="6" y="17" width="52" height="30">
+              <Text align="CENTER" ellipsis="FALSE" isAutoSize="TRUE" maxLines="1">
+                <Font family="jost_500" size="25" color="[CONFIGURATION.room.0]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+              </Text>
+            </PartText>
+          </Group>
         </Group>
       </Complication>
     </ComplicationSlot>
@@ -167,14 +191,18 @@
         <Group name="secG" x="0" y="0" width="480" height="480">
           <Group name="secondN" x="1" y="3" width="480" height="480">
             <Group name="secondNT" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+              <Transform target="angle" value="(([SECOND] + 1) * 6 + 0) % 360">
+                <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE"/>
+              </Transform>
               <PartImage x="229" y="29" width="22" height="292">
                 <Image resource="second_near"/>
               </PartImage>
             </Group>
           </Group>
           <Group name="second" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-            <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+            <Transform target="angle" value="(([SECOND] + 1) * 6 + 0) % 360">
+              <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE"/>
+            </Transform>
             <PartImage x="239" y="45" width="2" height="268" tintColor="[CONFIGURATION.room.4]">
               <Image resource="second_wire"/>
             </PartImage>

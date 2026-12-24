@@ -171,7 +171,6 @@ INK = cfg('ink')
 
 # ---------- scene ----------
 HR = '([SECONDS_IN_DAY] / 3600)'
-S = '[SECOND_MILLISECOND]'
 sx = f'240 - 178 * cos(rad(({HR} - 6) * 15))'
 sy = f'{HZ - 20} - 214 * sin(rad(({HR} - 6) * 15))'
 mx_ = f'240 - 178 * cos(rad(({HR} + ({HR} &lt; 12 ? 6 : -18)) * 15))'
@@ -194,7 +193,14 @@ def hill(i, k):
 
 cloud = lambda i, sp, a0, a1: image(cl[i]['res'], cl[i]['x'], cl[i]['y'], cl[i]['w'], cl[i]['h'], transform('x', f'{cl[i]["x"]} + {sp} * sin(rad([MINUTE_SECOND] * 6)) + {TILT} * {0.12 + 0.1 * i}'),
                                     transform('alpha', f'{grey} ? {a1} : {a0}'), hourly(CLOUD))
-fall = lambda spr, sp, drift: [image(spr['res'], 0, -480 * k, 480, 480, transform('y', f'{-480 * k} + ({S} * {sp}) % 480')) for k in (0, 1)]
+
+
+def fall(spr, secs):
+    """Three sheets, one under the other, secs seconds each. A sheet goes back to the top out of sight."""
+    step = lambda k: f'(({NEXT} + {secs * k}) % {3 * secs})'
+    return [image(spr['res'], 0, 0, 480, 480, glide('y', f'-480 + {480 // secs} * {step(k)}'), transform('alpha', f'{step(k)} == 0 ? 0 : 255')) for k in range(3)]
+
+
 TIME = template('%d:%s', '[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]', '[MINUTE_Z]')
 scene = [
     group('sky', fade(1.0),
@@ -205,7 +211,7 @@ scene = [
           group('moonG', transform('alpha', night), group('moonAt', transform('x', f'{mx_} - 240'), transform('y', f'{my_} - 240'), moon.tonight(moons))),
           cloud(0, 60, 120, 235), cloud(1, -46, 150, 255),
           hill(0, 0.10), hill(1, 0.22), hill(2, 0.40)),
-    Face.when('weather', group('weatherG', fade(0.5), cond(wet, group('rainG', *fall(rain, 480 * 1.0, 0)), cond(white, group('snowG', *fall(snow, 48, 0)), None, 'white'), 'wet'))),
+    Face.when('weather', group('weatherG', fade(0.5), cond(wet, group('rainG', *fall(rain, 1)), cond(white, group('snowG', *fall(snow, 10)), None, 'white'), 'wet'))),
     group('front', fade(1.0), hill(3, 0.72)),
     group('time', text(40, 318, 400, 96, TIME, NUM, 94, INK)),
     group('dateG', ambient('alpha', 0, 0.6), text(120, 408, 240, 26, tag('Upper', '', template('%s %d', '[DAY_OF_WEEK_F]', '[DAY]')), SMALL, 17, INK, spacing=0.10, fit=1, alpha=215)),

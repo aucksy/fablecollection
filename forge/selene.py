@@ -117,11 +117,10 @@ f.toggle('sparkle', 'Stars follow the wrist')
 
 # ---------- scene ----------
 AGE = '[MOON_PHASE_POSITION]'
-S = '[SECOND_MILLISECOND]'
 
 
 tonight = lambda: moon.tonight(moons)
-twinkle = lambda i, k, off: transform('alpha', f'clamp(120 + 150 * sin(rad({TILT} * {k} + {S} * 12 + {off})), 25, 255)')
+twinkle = lambda i, k, off: glide('alpha', f'clamp(120 + 150 * sin(rad({TILT} * {k} + {NEXT} * 12 + {off})), 25, 255)')
 moving = lambda i, dx: [transform('x', f'{TILT} * {dx}')]
 scene = [
     group('glassG', fade(1.0), sprite(glass, tintColor=GLASS), sprite(stars[0], tintColor=SPARK2, alpha=150)),

@@ -53,6 +53,30 @@ def transform(target, value):
     return f'<Transform target="{target}" value="{value}"/>'
 
 
+# ---------- motion ----------
+# The watch reads a clock with milliseconds only 10 times a second. Its own animations and sweeping hands get 15, the most
+# a face can have. So a face says where a part must be ONE SECOND FROM NOW and lets the watch carry it there.
+# Never put [SECOND_MILLISECOND] in a moving part, and never the tilt of the wrist: that would start the walk again each time.
+NEXT = '([SECOND] + 1)'
+
+
+def glide(target, value, secs=1, ease='LINEAR', way=None):
+    """When the value changes, the watch walks there in secs seconds."""
+    return f'<Transform target="{target}" value="{value}">\n  <Animation' + a(duration=f'{secs:g}', interpolation=ease, angleDirection=way) + '/>\n</Transform>'
+
+
+def turn(k=6, off=0):
+    """Turns for ever, k degrees a second (k must divide 360)."""
+    if k > 0:
+        return glide('angle', f'({NEXT} * {k:g} + {off % 360:g}) % 360', way='CLOCKWISE')
+    return glide('angle', f'360 - ({NEXT} * {-k:g} + {-off % 360:g}) % 360', way='COUNTER_CLOCKWISE')
+
+
+def sway(target, lo, hi, secs=2, ease='EASE_IN_OUT'):
+    """There and back, secs seconds each way, like a pendulum. 60 / secs must be even."""
+    return glide(target, f'floor([SECOND] / {secs}) % 2 == 0 ? {hi:g} : {lo:g}', secs, ease)
+
+
 def ambient(target, value, dur=None, start=None, ease=None, direction=None):
     """What this node becomes in always-on mode, and how it travels there and back."""
     return f'<Variant mode="AMBIENT" target="{target}" value="{value}"' + \

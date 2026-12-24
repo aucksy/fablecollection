@@ -125,7 +125,9 @@ for k in range(12):
         screws = np.minimum(screws, box(xr_, yr_, 3.4, 4.2, 0, -36.0, 0.8))
 bal = union(brim, arms, screws)
 gold = metal(q, screws, 'gold', 1.4, 0.8, 'round')
-balance = relit(f, 'balance', q, bevel(bal, 1.8, 0.9, 'round'), bal, body=0.34, spec=1.25, sharp=6, extra=None)
+# the rim is round, so it can stand still under the lamp: only the arms and the screws swing
+rimS_ = art(f, 'balance_rim', q, metal(q, brim, 'gold', 1.8, 0.9, 'round'))
+armS_ = art(f, 'balance_arms', q, metal(q, arms, 'gold', 1.6, 0.8, 'round'))
 balS = art(f, 'balance_shadow', q, shadow(q, bal, 0, 0, 1.8, 0.6), tone=False)
 
 # hairspring: a fine blued spiral
@@ -209,26 +211,33 @@ f.colors('tone', 'Dial', [(n, argbs(*c)) for n, *c in TONES])
 f.toggle('beat', 'Moving balance')
 
 # ---------- scene ----------
-S = '[SECOND_MILLISECOND]'
-CAGE = f'{S} * 6'
-SWING = f'({CAGE} + 215 * sin(rad({S} * 900)))'   # 2.5 swings a second, measured from the turning cage
+CAGE = turn(6)
+BEAT = 110  # one calm swing a second. A real balance does five, but a watch face has 15 pictures a second and would show a blur.
 at = dict(x=0, y=TY)
-machine = lambda swing, breathe: [
-    group('fixed', sprite(fixed, tintColor=METAL), **at),
-    group('balShadow', transform('angle', swing), sprite(balS), x=2, y=TY + 5),
-    turning('balanceG', swing, balance, 0, TY, '#ffffd48a', sprite(goldS)),
-    group('springG', transform('angle', f'{CAGE} + ({swing} - {CAGE}) * 0.35'), transform('scaleX', breathe), transform('scaleY', breathe), sprite(spring), **at),
-]
+beats = lambda target, lo, hi: [sway(target, lo, hi, 1)]
+
+
+def machine(live):
+    go = lambda *w: [m for t_ in w for m in beats(*t_)] if live else []
+    return [
+        group('fixed', sprite(fixed, tintColor=METAL), **at),
+        group('balShadowC', CAGE, group('balShadow', *go(('angle', -BEAT, BEAT)), sprite(balS)), x=2, y=TY + 5),
+        group('balRim', sprite(rimS_), **at),
+        group('balC', CAGE, group('balanceG', *go(('angle', -BEAT, BEAT)), sprite(armS_), sprite(goldS)),
+              group('springG', *go(('angle', -BEAT * 0.35, BEAT * 0.35), ('scaleX', 0.92, 1.08), ('scaleY', 0.92, 1.08)), sprite(spring)), **at),
+    ]
+
+
 scene = [
     group('dialG', fade(1.0), sprite(dial, tintColor=DIAL), sprite(dial, tintColor=LIFT, blendMode='PLUS'), spin('glintTurn', f'{TILT} * 0.7', sprite(glint, tintColor=DIAL, blendMode='SCREEN'))),
     group('ringG', fade(1.0), sprite(ringS, tintColor=RING), group('ringLift', sprite(ringS, tintColor=LIFT, blendMode='PLUS', alpha=90))),
     group('printG', fade(0.8), sprite(prints, tintColor=INK), sprite(applied, tintColor=METAL)),
     group('wellG', fade(0.8), sprite(well)),
     group('machineG', fade(0.7),
-          Face.when('beat', group('live', *machine(SWING, f'1 + 0.09 * sin(rad({S} * 900))')), group('calm', *machine(f'({CAGE})', '1'))),
-          group('cageShadow', transform('angle', CAGE), sprite(cageS), x=3, y=TY + 7),
-          group('escapeRide', transform('angle', CAGE), turning('escapeG', f'floor({S} * 5) * 12', esc, 0, -43 * K, '#ffffdfa0'), **at),
-          turning('cageG', CAGE, cageP, 0, TY, '#fff4f6fa', sprite(cageTop))),
+          Face.when('beat', group('live', *machine(True)), group('calm', *machine(False))),
+          group('cageShadow', CAGE, sprite(cageS), x=3, y=TY + 7),
+          group('escapeRide', CAGE, turning('escapeG', '[SECOND] * 24', esc, 0, -43 * K, '#ffffdfa0', move=glide('angle', '[SECOND] * 24 % 360', 0.3, 'EASE_OUT', 'CLOCKWISE')), **at),
+          turning('cageG', f'{NEXT} * 6', cageP, 0, TY, '#fff4f6fa', sprite(cageTop), move=CAGE, light=glide)),
     group('rimG', fade(0.8), sprite(rim, tintColor=METAL)),
     group('powerG', fade(0.8), group('powShadow', transform('angle', '-60 + [BATTERY_PERCENT] * 1.2'), sprite(pwS), x=1, y=PY + 3),
           group('powHand', transform('angle', '-60 + [BATTERY_PERCENT] * 1.2'), sprite(pwr, tintColor=METAL), x=0, y=PY)),

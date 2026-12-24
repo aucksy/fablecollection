@@ -35,14 +35,18 @@
           <Group name="near1" x="0" y="0" width="480" height="480">
             <Transform target="x" value="(clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 0.05"/>
             <PartImage x="7" y="4" width="471" height="468" tintColor="[CONFIGURATION.tone.1]" blendMode="SCREEN">
-              <Transform target="alpha" value="clamp(120 + 150 * sin(rad((clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 9 + [SECOND_MILLISECOND] * 12 + 0)), 25, 255)"/>
+              <Transform target="alpha" value="clamp(120 + 150 * sin(rad((clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 9 + ([SECOND] + 1) * 12 + 0)), 25, 255)">
+                <Animation duration="1" interpolation="LINEAR"/>
+              </Transform>
               <Image resource="sparks_1"/>
             </PartImage>
           </Group>
           <Group name="near2" x="0" y="0" width="480" height="480">
             <Transform target="x" value="(clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * -0.05"/>
             <PartImage x="9" y="5" width="468" height="473" tintColor="[CONFIGURATION.tone.2]" blendMode="SCREEN">
-              <Transform target="alpha" value="clamp(120 + 150 * sin(rad((clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 9 + [SECOND_MILLISECOND] * 12 + 180)), 25, 255)"/>
+              <Transform target="alpha" value="clamp(120 + 150 * sin(rad((clamp([ACCELEROMETER_ANGLE_X], -50, 50) + clamp([ACCELEROMETER_ANGLE_Y], -50, 50)) * 9 + ([SECOND] + 1) * 12 + 180)), 25, 255)">
+                <Animation duration="1" interpolation="LINEAR"/>
+              </Transform>
               <Image resource="sparks_2"/>
             </PartImage>
           </Group>

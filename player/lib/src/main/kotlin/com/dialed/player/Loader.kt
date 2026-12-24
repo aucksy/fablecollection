@@ -111,18 +111,30 @@ internal class Loader(private val source: FaceSource, private val pics: Pics, pr
 
         private fun live(k: String): Ex? {
             val t = tx[k] ?: return null
-            if (t.kid("Animation") != null) warn("Transform Animation jumps instead of moving")
             return t["value"]?.let { expr(it) }
         }
 
+        private fun walk(k: String): Pair<Ex, Walk>? {
+            val an = tx[k]?.kid("Animation") ?: return null
+            val was = smooth
+            smooth = false
+            val x = live(k)
+            val fine = smooth
+            smooth = was || x != null
+            if (x == null) return null
+            return x to Walk(x, an["duration"]?.toFloatOrNull() ?: 0f, Ease.of(an["interpolation"], an["controls"]), when (an["angleDirection"]) { "CLOCKWISE" -> 1; "COUNTER_CLOCKWISE" -> -1; else -> 0 }, fine)
+        }
+
         fun num(k: String, def: Double = 0.0): Num {
-            val n = Num(number(el[k], def), live(k), tx[k]?.get("mode") == "BY", gyro?.get(k)?.let { expr(it) }, k.startsWith("scale"), travel(k, false), k == "angle")
+            val w = walk(k)
+            val n = Num(number(el[k], def), w?.first ?: live(k), tx[k]?.get("mode") == "BY", gyro?.get(k)?.let { expr(it) }, k.startsWith("scale"), travel(k, false), k == "angle", w?.second)
             made[k] = n.asEx
             return n
         }
 
         fun col(k: String): Col? {
             if (el[k] == null && tx[k] == null && amb[k] == null) return null
+            if (tx[k]?.kid("Animation") != null) warn("a colour with an Animation jumps instead of moving")
             val c = Col(el[k]?.let { color(it) } ?: ColorK(-1), live(k), travel(k, true))
             made[k] = c.asEx
             return c

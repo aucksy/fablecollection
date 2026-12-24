@@ -18,32 +18,46 @@
       <BooleanOption id="TRUE">
         <Group name="orb" x="0" y="0" width="480" height="480">
           <Group name="haloG" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-            <Transform target="scaleX" value="1 + 0.07 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70))))"/>
-            <Transform target="scaleY" value="1 + 0.07 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70))))"/>
+            <Transform target="scaleX" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 1.07 : 1">
+              <Animation duration="0.3" interpolation="EASE_OUT"/>
+            </Transform>
+            <Transform target="scaleY" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 1.07 : 1">
+              <Animation duration="0.3" interpolation="EASE_OUT"/>
+            </Transform>
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8"/>
             <PartImage x="21" y="21" width="438" height="438">
               <Transform target="tintColor" value="extractColorFromColors(#ff22b8ff #ff1fe0e0 #ff5dff7a #ffffb52e #ffff4a2a, true, clamp((([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) - 50) / 110, 0, 1))"/>
-              <Transform target="alpha" value="clamp(105 + 150 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70)))), 0, 255)"/>
+              <Transform target="alpha" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 255 : 105">
+                <Animation duration="0.3" interpolation="EASE_OUT"/>
+              </Transform>
               <Image resource="halo"/>
             </PartImage>
           </Group>
           <Group name="ballG" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-            <Transform target="scaleX" value="1 + 0.028 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70))))"/>
-            <Transform target="scaleY" value="1 + 0.028 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70))))"/>
+            <Transform target="scaleX" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 1.028 : 1">
+              <Animation duration="0.3" interpolation="EASE_OUT"/>
+            </Transform>
+            <Transform target="scaleY" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 1.028 : 1">
+              <Animation duration="0.3" interpolation="EASE_OUT"/>
+            </Transform>
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.6"/>
             <PartImage x="82" y="82" width="316" height="316">
               <Transform target="tintColor" value="extractColorFromColors(#ff0b2a6e #ff0a4a5e #ff0a5a34 #ff5e3a04 #ff6a0c14, true, clamp((([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) - 50) / 110, 0, 1))"/>
               <Image resource="core"/>
             </PartImage>
             <Group name="silkA" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+              <Transform target="angle" value="(([SECOND] + 1) * 6 + 0) % 360">
+                <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE"/>
+              </Transform>
               <PartImage x="86" y="87" width="308" height="290" blendMode="SCREEN">
                 <Transform target="tintColor" value="extractColorFromColors(#ff22b8ff #ff1fe0e0 #ff5dff7a #ffffb52e #ffff4a2a, true, clamp((([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) - 50) / 110, 0, 1))"/>
                 <Image resource="silk_a"/>
               </PartImage>
             </Group>
             <Group name="silkB" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="-[SECOND_MILLISECOND] * 12"/>
+              <Transform target="angle" value="360 - (([SECOND] + 1) * 12 + 0) % 360">
+                <Animation duration="1" interpolation="LINEAR" angleDirection="COUNTER_CLOCKWISE"/>
+              </Transform>
               <PartImage x="87" y="86" width="306" height="308" blendMode="SCREEN">
                 <Transform target="tintColor" value="extractColorFromColors(#ff7a5cff #ff3a8dff #ff18c8b0 #ffff6a2a #ffff2d7a, true, clamp((([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) - 50) / 110, 0, 1))"/>
                 <Image resource="silk_b"/>
@@ -51,7 +65,9 @@
             </Group>
             <PartImage x="82" y="82" width="316" height="316" blendMode="SCREEN">
               <Transform target="tintColor" value="extractColorFromColors(#ff22b8ff #ff1fe0e0 #ff5dff7a #ffffb52e #ffff4a2a, true, clamp((([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) - 50) / 110, 0, 1))"/>
-              <Transform target="alpha" value="clamp(150 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70)))), 0, 160)"/>
+              <Transform target="alpha" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 150 : 0">
+                <Animation duration="0.3" interpolation="EASE_OUT"/>
+              </Transform>
               <Image resource="core"/>
             </PartImage>
             <PartImage x="82" y="82" width="316" height="316" blendMode="SCREEN">
@@ -71,35 +87,51 @@
       <BooleanOption id="FALSE">
         <Group name="orb" x="0" y="0" width="480" height="480">
           <Group name="haloG" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-            <Transform target="scaleX" value="1 + 0.07 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70))))"/>
-            <Transform target="scaleY" value="1 + 0.07 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70))))"/>
+            <Transform target="scaleX" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 1.07 : 1">
+              <Animation duration="0.3" interpolation="EASE_OUT"/>
+            </Transform>
+            <Transform target="scaleY" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 1.07 : 1">
+              <Animation duration="0.3" interpolation="EASE_OUT"/>
+            </Transform>
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8"/>
             <PartImage x="21" y="21" width="438" height="438" tintColor="[CONFIGURATION.look.1]">
-              <Transform target="alpha" value="clamp(105 + 150 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70)))), 0, 255)"/>
+              <Transform target="alpha" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 255 : 105">
+                <Animation duration="0.3" interpolation="EASE_OUT"/>
+              </Transform>
               <Image resource="halo"/>
             </PartImage>
           </Group>
           <Group name="ballG" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-            <Transform target="scaleX" value="1 + 0.028 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70))))"/>
-            <Transform target="scaleY" value="1 + 0.028 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70))))"/>
+            <Transform target="scaleX" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 1.028 : 1">
+              <Animation duration="0.3" interpolation="EASE_OUT"/>
+            </Transform>
+            <Transform target="scaleY" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 1.028 : 1">
+              <Animation duration="0.3" interpolation="EASE_OUT"/>
+            </Transform>
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.6"/>
             <PartImage x="82" y="82" width="316" height="316" tintColor="[CONFIGURATION.look.0]">
               <Image resource="core"/>
             </PartImage>
             <Group name="silkA" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+              <Transform target="angle" value="(([SECOND] + 1) * 6 + 0) % 360">
+                <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE"/>
+              </Transform>
               <PartImage x="86" y="87" width="308" height="290" tintColor="[CONFIGURATION.look.1]" blendMode="SCREEN">
                 <Image resource="silk_a"/>
               </PartImage>
             </Group>
             <Group name="silkB" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-              <Transform target="angle" value="-[SECOND_MILLISECOND] * 12"/>
+              <Transform target="angle" value="360 - (([SECOND] + 1) * 12 + 0) % 360">
+                <Animation duration="1" interpolation="LINEAR" angleDirection="COUNTER_CLOCKWISE"/>
+              </Transform>
               <PartImage x="87" y="86" width="306" height="308" tintColor="[CONFIGURATION.look.2]" blendMode="SCREEN">
                 <Image resource="silk_b"/>
               </PartImage>
             </Group>
             <PartImage x="82" y="82" width="316" height="316" tintColor="[CONFIGURATION.look.1]" blendMode="SCREEN">
-              <Transform target="alpha" value="clamp(150 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70)))), 0, 160)"/>
+              <Transform target="alpha" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 150 : 0">
+                <Animation duration="0.3" interpolation="EASE_OUT"/>
+              </Transform>
               <Image resource="core"/>
             </PartImage>
             <PartImage x="82" y="82" width="316" height="316" tintColor="[CONFIGURATION.look.3]" blendMode="SCREEN">
@@ -264,7 +296,9 @@
         </Text>
       </PartText>
       <PartImage x="206" y="311" width="16" height="15" tintColor="#ffffffff">
-        <Transform target="alpha" value="clamp(150 + 105 * ((13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) * exp(1 - 13 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60))) + 0.55 * (15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70) * exp(1 - 15 * fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60 + 0.70)))), 0, 255)"/>
+        <Transform target="alpha" value="fract([SECOND_MILLISECOND] * ([HEART_RATE] &gt; 30 ? [HEART_RATE] : 60) / 60) &lt; 0.32 ? 255 : 150">
+          <Animation duration="0.3" interpolation="EASE_OUT"/>
+        </Transform>
         <Image resource="ic_heart"/>
       </PartImage>
       <PartText x="230" y="305" width="60" height="28">

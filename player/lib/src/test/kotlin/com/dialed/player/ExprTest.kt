@@ -30,6 +30,24 @@ class ExprTest {
     private fun text(want: String?, s: String) = assertEquals(s, want, parse(s).text(env))
     private fun color(want: Long, s: String) = assertEquals(s, want.toInt(), parse(s).color(env))
 
+    @Test fun walks() {
+        fun at(s: String, sec: Double, dur: Float, dir: Int, ease: String = "LINEAR"): Float {
+            val e = Env(settings).apply { update(FaceState(at / 60000 * 60000 + Math.round(sec * 1000), TimeZone.getTimeZone("UTC"), locale = Locale.US)) }
+            return Walk(parse(s), dur, Ease.of(ease, null), dir, "MILLI" in s).get(e, true)
+        }
+        // a hand that must be one second ahead is exactly where the time is, also when the circle starts again
+        for (s in listOf(0.0, 0.25, 36.5, 58.9, 59.0, 59.5, 59.99)) {
+            assertEquals("cw $s", s * 6, at("([SECOND] + 1) * 6 % 360", s, 1f, 1).toDouble() , 0.02)
+            assertEquals("ccw $s", (360 - s * 12 % 360) % 360, (at("360 - ([SECOND] + 1) * 12 % 360", s, 1f, -1).toDouble() + 720) % 360, 0.04)
+        }
+        // a pendulum: at each end on the full two seconds, in the middle between them
+        val sway = "floor([SECOND] / 2) % 2 == 0 ? 10 : -10"
+        for ((s, v) in listOf(0.0 to -10.0, 1.0 to 0.0, 1.999 to 10.0, 2.0 to 10.0, 3.0 to 0.0, 4.0 to -10.0)) assertEquals("sway $s", v, at(sway, s, 2f, 0, "EASE_IN_OUT").toDouble(), 0.05)
+        // a change between two seconds
+        val beat = "[MILLISECOND] >= 300 ? 100 : 0"
+        for ((s, v) in listOf(5.29 to 0.0, 5.4 to 50.0, 5.45 to 75.0, 5.7 to 100.0, 6.1 to 50.0, 6.25 to 0.0)) assertEquals("beat $s", v, at(beat, s, 0.2f, 0).toDouble(), 2.0)
+    }
+
     @Test fun arithmetic() {
         num(7.0, "1 + 2 * 3"); num(9.0, "(1+2)*3"); num(0.5, "1/2"); num(0.0, "5/0"); num(0.0, "5 % 0"); num(5.0, "19 % 7"); num(-3.0, "-1 - 2")
         num(-2.0, "~1"); num(7.0, "1|2|4"); num(2.0, "6 & 3"); num(0.0, "!2"); num(1.0, "!0"); num(1.0, "30 + -29"); num(2.5, ".5 + 2")
