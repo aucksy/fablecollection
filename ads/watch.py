@@ -13,7 +13,11 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.world = bpy.data.worlds.new('w')
 sc.world.use_nodes = True
-sc.world.node_tree.nodes['Background'].inputs[0].default_value = (0, 0, 0, 1)
+wn, wl = sc.world.node_tree.nodes, sc.world.node_tree.links
+lp, wm = wn.new('ShaderNodeLightPath'), wn.new('ShaderNodeMath')   # a weak grey room that only metal and glass can see
+wm.operation, wm.inputs[1].default_value = 'MULTIPLY', 0.045
+wl.new(lp.outputs['Is Glossy Ray'], wm.inputs[0]); wl.new(wm.outputs[0], wn['Background'].inputs[1])
+wn['Background'].inputs[0].default_value = (1.0, 0.95, 0.9, 1)
 
 
 # ---------- shapes ----------
@@ -102,7 +106,7 @@ def principled(name, bump=None, **kw):
 polish = principled('polish', Metallic=1.0, Roughness=0.08)
 satin = principled('satin', bump=(9, (1, 1, 60), 0.004, 0.35), Metallic=1.0, Roughness=0.24)
 black = principled('black', Base_Color=(0.002, 0.002, 0.002, 1), Roughness=0.12)
-strap = principled('strap', bump=(26, (1, 1, 1), 0.010, 0.55), Base_Color=(0.02, 0.02, 0.022, 1), Roughness=0.52)
+strap = principled('strap', bump=(26, (1, 1, 1), 0.010, 0.55), Base_Color=(0.02, 0.02, 0.022, 1), Roughness=0.46, Sheen_Weight=0.25)
 
 dial, N, Lk = new('dial')
 N.remove(N['Principled BSDF'])
@@ -135,7 +139,7 @@ crown = lathe('crown', rounded([(0.001, 0.150), (0.085, 0.150), (0.108, 0.135), 
 crown.matrix_world = Matrix.Translation((1.225, 0, -0.185)) @ Matrix.Rotation(math.radians(90), 4, 'Y')
 for s in (1, -1):
     a = [math.radians(k) for k in range(0, 100, 3)]
-    p = [(s * (0.98 + 1.75 * math.sin(k)), -2.02 + 1.80 * math.cos(k)) for k in a]
+    p = [(s * (0.98 + 3.1 * math.sin(k)), -2.32 + 2.10 * math.cos(k)) for k in a]
     sweep('strap', p, [0.555 - 0.10 * min(1, i / 20) for i in range(len(a))], [0.13 - 0.035 * min(1, i / 14) for i in range(len(a))], strap)
     for x in (0.665, -0.665):
         b = [i / 14 for i in range(15)]
@@ -146,13 +150,12 @@ for s in (1, -1):
 wall, N, Lk = new('wall')
 bs = N['Principled BSDF']
 bs.inputs['Roughness'].default_value = 0.95
-co, ln, mr, hue = N.new('ShaderNodeTexCoord'), N.new('ShaderNodeVectorMath'), N.new('ShaderNodeMapRange'), N.new('ShaderNodeEmission')
-ln.operation = 'LENGTH'
-mr.interpolation_type = 'SMOOTHERSTEP'
-mr.inputs['From Max'].default_value, mr.inputs['To Min'].default_value, mr.inputs['To Max'].default_value = 5.2, 1.0, 0.0
+co, ln, mr, hue = N.new('ShaderNodeTexCoord'), N.new('ShaderNodeVectorMath'), N.new('ShaderNodeMath'), N.new('ShaderNodeEmission')
+ln.operation = 'DOT_PRODUCT'   # r squared
+mr.operation, mr.inputs[1].default_value = 'MULTIPLY', -1 / 3.4 ** 2
 pw, ad, mu = N.new('ShaderNodeMath'), N.new('ShaderNodeAddShader'), N.new('ShaderNodeMath')
-pw.operation, pw.inputs[1].default_value, mu.operation = 'POWER', 1.6, 'MULTIPLY'
-Lk.new(co.outputs['Object'], ln.inputs[0]); Lk.new(ln.outputs['Value'], mr.inputs[0]); Lk.new(mr.outputs[0], pw.inputs[0]); Lk.new(pw.outputs[0], mu.inputs[0])
+pw.operation, pw.inputs[0].default_value, mu.operation = 'POWER', math.e, 'MULTIPLY'
+Lk.new(co.outputs['Object'], ln.inputs[0]); Lk.new(co.outputs['Object'], ln.inputs[1]); Lk.new(ln.outputs['Value'], mr.inputs[0]); Lk.new(mr.outputs[0], pw.inputs[1]); Lk.new(pw.outputs[0], mu.inputs[0])
 Lk.new(mu.outputs[0], hue.inputs['Strength']); Lk.new(bs.outputs[0], ad.inputs[0]); Lk.new(hue.outputs[0], ad.inputs[1]); Lk.new(ad.outputs[0], N['Material Output'].inputs[0])
 w = 40
 back = obj('wall', [(-w, -w, 0), (w, -w, 0), (w, w, 0), (-w, w, 0)], [(0, 1, 2, 3)], wall)
@@ -226,10 +229,11 @@ def place(st, path, sky, W, H):
     col, k = st['halo']
     col = tuple(sky) if col == 'sky' else col
     light = st['set'] != 'dark'
-    back.location = (0, 0, -1.55 if light else -4.5)
     bs.inputs['Base Color'].default_value = (*(shots.hexc(st['set']) if light else (0.004, 0.004, 0.005)), 1)
+    g_ = 0.3 * col[0] + 0.59 * col[1] + 0.11 * col[2]
+    col = tuple(0.50 * c + 0.50 * g_ * w_ for c, w_ in zip(col, (1.12, 1.0, 0.9)))     # calm colours
     hue.inputs[0].default_value = (*col, 1)
-    mu.inputs[1].default_value = 0.0 if light else 0.42 * k
+    mu.inputs[1].default_value = 0.0 if light else 0.40 * k
     for n in BOX:
         at, to, size, color, power = st[n]
         o, e, g = BOX[n]
@@ -244,6 +248,10 @@ def place(st, path, sky, W, H):
     x = Vector((0, 1, 0)).cross(dirn).normalized()
     y = dirn.cross(x)
     cam.matrix_world = Matrix.Translation(pos) @ Matrix((x, y, dirn)).transposed().to_4x4() @ Matrix.Rotation(math.radians(q['roll']), 4, 'Z')
+    if light:
+        back.matrix_world = Matrix.Translation((0, 0, -1.55))
+    else:   # the glow stays behind the watch, seen from the camera
+        back.matrix_world = Matrix.Translation(Vector((0, 0, 0)) - dirn * 5 + y * 0.25) @ Matrix((x, y, dirn)).transposed().to_4x4()
     cam.data.lens = q['lens']
     cam.data.shift_x, cam.data.shift_y = -q['shift'][0], -q['shift'][1]
     cam.data.dof.focus_distance = (pos - Vector(q['focus'])).dot(dirn)
