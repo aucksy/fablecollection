@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Circuit</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Red track</string>
+    <string name="look_1">Blue track</string>
+    <string name="look_2">Meadow</string>
+    <string name="look_3">Chalk</string>
+    <string name="look_4">Nocturne</string>
+    <string name="slot_1">Left note</string>
+    <string name="slot_2">Right note</string>
+</resources>
