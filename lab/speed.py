@@ -50,7 +50,7 @@ for i, (name, face, body) in list(enumerate(jobs))[shard::shards]:
     r = subprocess.run([sys.executable, 'lab/pack.py', 'tmpface', 'f.apk', pkg], capture_output=True, text=True)
     if r.returncode: print(f'{name}: pack failed {r.stderr[-600:]}'); continue
     adb('install', '-r', '--no-incremental', 'f.apk', t=60)
-    clock('2026-06-17', '10:08:31')
+    clock('2026-06-17', '10:08:31' if first else '10:08:37')  # so the film holds the turn of the minute
     res = sh(f'am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-watchface --es watchFaceId {pkg}')
     if first:
         for k in ('SLEEP', 'WAKEUP'): sh(f'input keyevent KEYCODE_{k}'); time.sleep(2)
