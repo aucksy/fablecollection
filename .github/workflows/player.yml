@@ -2,7 +2,7 @@
 name: player
 on:
   push:
-    branches: [player]
+    branches: [player, 'lab/launch']
     paths: ['player/**', '.github/workflows/player.yml', '*/app/src/main/res/**']
 concurrency:
   group: player-${{ github.ref }}
