@@ -1,0 +1,53 @@
+# The ads: Blender draws the watch, our real dials move on it. ads/job.json says what to draw.
+name: ads
+on:
+  push:
+    branches: ['ads/**']
+permissions: { contents: read }
+concurrency: { group: '${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { shards: '${{ steps.p.outputs.shards }}', film: '${{ steps.p.outputs.film }}', music: '${{ steps.p.outputs.music }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 ads/plan.py >> $GITHUB_OUTPUT
+  draw:
+    needs: plan
+    if: ${{ needs.plan.outputs.shards != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { shard: '${{ fromJson(needs.plan.outputs.shards) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-4.5.18 }
+      - name: Tools
+        run: |
+          pip install -q numpy pillow opencv-python-headless scipy
+          sudo apt-get update -qq; sudo apt-get install -yqq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+          if [ ! -x ~/blender/blender ]; then mkdir -p ~/blender; curl -fsSL https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz | tar xJ -C ~/blender --strip-components=1; fi
+      - name: The work of this machine
+        run: python ads/plan.py ${{ matrix.shard }} > work.json; head -c 400 work.json; cat ads/job.json
+      - name: Dials
+        run: |
+          python ads/fine.py $(python ads/plan.py fine)
+          python ads/dials.py work.json dials
+      - name: Film
+        run: ~/blender/blender -b --factory-startup -P ads/watch.py -- work.json dials/index.json out $(python ads/plan.py quality) 2>&1 | grep -E '##|Error|error|Traceback|File ' ; ls out | wc -l; test "$(ls out | wc -l)" = "$(python -c 'import json;print(len(json.load(open("work.json"))))')"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'frames-${{ matrix.shard }}', path: out, compression-level: 0, retention-days: 5 }
+  music:
+    needs: plan
+    if: ${{ needs.plan.outputs.music == '1' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q numpy scipy matplotlib; sudo apt-get install -yqq ffmpeg >/dev/null; mkdir -p out; python ads/music.py out
+      - uses: actions/upload-artifact@v4
+        with: { name: music, path: out, retention-days: 5 }
