@@ -89,6 +89,11 @@ if __name__ == '__main__':
         _, W, H = shots.STILLS[n]
         if im.shape[1] != W:
             im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
+        if n == 'c2':       # a lamp of the room looks in at the lower right corner
+            x, y = int(W * .980), int(H * .970)
+            k = im[y:, x:]
+            m = cv2.GaussianBlur(cv2.dilate((k.max(2) > 60).astype(np.float32), np.ones((9, 9))), (0, 0), 2)[..., None]
+            im[y:, x:] = (k * (1 - m) + np.array((9, 9, 12)) * m).astype(np.uint8)
         clean = T.bloom(im.astype(np.float32), .10, max(W, H))
         word = clean.copy()
         SAY[n](word)
