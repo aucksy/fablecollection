@@ -69,7 +69,7 @@ def close(img, t, st):
     for n, s in enumerate(('It turns.', 'It glows.', 'It catches the light.', 'It moves like water.')):
         a = n * 2.4
         if round(a * FPS) <= round(t * FPS) < round((a + 2.4) * FPS):
-            T.shade(img, 230, 830, .93)
+            T.shade(img, *((430, 730, .985), (400, 720, .97), (230, 830, .93), (230, 830, .93))[n])
             say(img, t, a + .15, a + 2.38, s, 392, 100, slow=.045)
     say(img, t, 9.85, 11.9, 'Yours in one tap.', 392, 100, slow=.045)
     end(img, t, 12.2, st)
