@@ -44,10 +44,15 @@ def base(**kw):
               # soft boxes: place, turned to, size, colour, strength
               key=((-4.5, 2.2, 3.4), (0, 0, 0), (2.0, 7.0), (1.0, 0.95, 0.88), 4.6),
               rim=((4.6, 0.6, 1.9), (0, 0, -0.1), (1.6, 6.0), (0.86, 0.93, 1.0), 4.6),
-              top=((0.0, 5.2, 2.6), (0, 0.6, 0), (6.0, 1.6), (1, 1, 1), 3.6))
+              top=((0.0, 5.2, 2.6), (0, 0.6, 0), (6.0, 1.6), (1, 1, 1), 3.6),
+              low=((0.6, -5.0, 2.5), (0, -0.5, -0.1), (6.5, 1.8), (1.0, 0.96, 0.92), 2.2))
     for k, v in kw.items():
         st[k] = {**st[k], **v} if isinstance(v, dict) and isinstance(st.get(k), dict) else v
     return st
+
+
+def low(end):
+    return ((0.6, -5.0, 2.5), (0, -0.5, -0.1), (6.5, 1.8), (1.0, 0.96, 0.92), lerp(2.2, 0.3, end))
 
 
 # ---------- A: one watch, forty-eight faces. The face changes on the beat (120 a minute). ----------
@@ -72,7 +77,7 @@ def atelier(f):
                 case=GRAPHITE, halo=(col, lerp(1.0, 0.25, end)), glow=lerp(1.0, 0.0, end),
                 key=((-4.4 + sweep * 1.6, 2.4 - sweep, 3.6), (0, 0, 0), (1.9, 7.0), (1.0, 0.95, 0.88), lerp(4.8, 1.6, end)),
                 rim=((4.5, 0.8 + sweep * 1.4, 1.8), (0, 0, -0.1), (1.5, 6.0), (0.86, 0.93, 1.0), lerp(4.8, 4.0, end)),
-                top=((0.0, 5.2, 2.6), (0, 0.6, 0), (6.0, 1.6), (1, 1, 1), lerp(3.5, 0.6, end)))
+                top=((0.0, 5.2, 2.6), (0, 0.6, 0), (6.0, 1.6), (1, 1, 1), lerp(3.5, 0.6, end)), low=low(end))
 
 
 def curve(t, pts):
@@ -103,7 +108,7 @@ def day(f):
                 halo=('sky', lerp(1.1, 0.3, end)), glow=lerp(1.0, 0.0, end),
                 key=((lerp(4.8, -4.8, t / 11.5), 2.0 + 2.6 * math.sin(math.pi * min(1, t / 11.5)), 3.4), (0, 0, 0), (1.9, 7.0), (1.0, 0.93, 0.84), lerp(4.4, 1.4, end)),
                 rim=((-4.5, 0.6, 1.8), (0, 0, -0.1), (1.4, 6.0), (0.86, 0.93, 1.0), 3.4),
-                top=((0.0, 5.2, 2.6), (0, 0.6, 0), (6.0, 1.6), (1, 1, 1), lerp(3.0, 0.6, end)))
+                top=((0.0, 5.2, 2.6), (0, 0.6, 0), (6.0, 1.6), (1, 1, 1), lerp(3.0, 0.6, end)), low=low(end))
 
 
 # ---------- C: close-ups. A cut every 2.4 seconds, then the whole watch. ----------
@@ -138,7 +143,7 @@ def close(f):
                 cam=dict(az=az, el=ease(12, 5, t2 / 5), dist=ease(7.8, 7.1, t2 / 5), shift=(0, 0.06), blur=0.05),
                 halo=(hexc('#2a3a7a'), lerp(1.0, 0.25, end)), glow=lerp(1.0, 0.0, end),
                 key=((-4.4 + t2 * 0.5, 2.4, 3.6), (0, 0, 0), (1.9, 7), (1, 0.94, 0.86), lerp(4.8, 1.6, end)),
-                top=((0.0, 5.2, 2.6), (0, 0.6, 0), (6.0, 1.6), (1, 1, 1), lerp(3.5, 0.6, end)))
+                top=((0.0, 5.2, 2.6), (0, 0.6, 0), (6.0, 1.6), (1, 1, 1), lerp(3.5, 0.6, end)), low=low(end))
 
 
 REELS = {'atelier': (atelier, 450), 'day': (day, 450), 'close': (close, 450)}
@@ -150,18 +155,19 @@ def hero(face, halo, at='10:08:36', az=-16, el=9, dist=8.0, shift=(0, 0), tilt=2
                 cam=dict(az=az, el=el, dist=dist, shift=shift, blur=0.05, **kw.pop('cam', {})), **kw)
 
 
-LIGHT = dict(set='#e2d6c6', halo=(hexc('#000000'), 0), key=((-5.0, 3.6, 4.2), (0, 0, -0.6), (3.2, 3.2), (1.0, 0.93, 0.83), 15.0),
-             rim=((4.6, 0.6, 2.4), (0, 0, -0.1), (2.6, 6.0), (0.90, 0.95, 1.0), 2.4), top=((0.0, 5.2, 3.0), (0, 0, 0), (6.0, 2.4), (1, 1, 1), 2.6))
+LIGHT = dict(set='#e2d6c6', halo=(hexc('#000000'), 0), key=((-5.0, 3.6, 4.2), (0, 0, -0.6), (3.2, 3.2), (1.0, 0.94, 0.86), 27.0),
+             rim=((4.6, 0.6, 2.4), (0, 0, -0.1), (2.6, 6.0), (0.90, 0.95, 1.0), 2.4), top=((0.0, 5.2, 3.0), (0, 0, 0), (6.0, 2.4), (1, 1, 1), 6.0),
+             low=((1.5, -5.2, 3.0), (0, 0, -0.6), (6.5, 2.4), (1.0, 0.97, 0.94), 5.0))
 LAND, SQUARE, TALL = (1200, 628), (1200, 1200), (960, 1200)
 STILLS = {
     # the carousel, 1080 x 1350
     'c1': (hero('Tourbillon', '#27356e', at='10:09:22', az=-20, el=10, dist=6.6, shift=(0, -0.10), case=GOLD, strap=NAVY), 1080, 1350),
-    'c2': (hero('Soleil', '#1d3f78', at='10:08:52', az=-14, el=24, dist=3.9, tilt=6, cam=dict(lens=90, at=(0.16, 0.12, 0), focus=(0.15, 0.2, 0))), 1080, 1350),
-    'c3': (hero('Horizon', '#8a4a3a', at='19:05:10', az=18, el=8, dist=6.8, shift=(0, -0.10)), 1080, 1350),
+    'c2': (hero('Soleil', '#1d3f78', at='10:08:52', az=-14, el=24, dist=4.3, tilt=6, shift=(0, -0.20), cam=dict(lens=90, at=(0.10, 0.12, 0), focus=(0.15, 0.2, 0))), 1080, 1350),
+    'c3': (hero('Horizon', '#5d3a70', at='19:05:10', az=18, el=8, dist=6.8, shift=(0, -0.10)), 1080, 1350),
     'c4': (hero('Magnolia', '#7a3f4a', at='10:08:36', az=-18, el=10, dist=6.8, shift=(0, -0.10), case=GOLD, strap=(0.12, 0.030, 0.038)), 1080, 1350),
     'c5': (hero('GT', '#e2d6c6', at='10:08:34', az=16, el=12, dist=7.0, shift=(0, -0.09), strap=TAN, **{k: v for k, v in LIGHT.items() if k != 'halo'}, halo_k=0), 1080, 1350),
 }
 for n, (W, H), d, sh in (('land', LAND, 11.4, (0.215, 0.0)), ('square', SQUARE, 7.9, (0.0, -0.10)), ('tall', TALL, 7.0, (0.0, -0.12))):
     STILLS['d1-' + n] = (hero('Tourbillon', '#27356e', at='10:09:22', az=-20, el=10, dist=d, shift=sh, case=GOLD, strap=NAVY), W, H)
     STILLS['d2-' + n] = (hero('GT', '#e2d6c6', at='10:08:34', az=16, el=12, dist=d, shift=sh, strap=TAN, **{k: v for k, v in LIGHT.items() if k != 'halo'}, halo_k=0), W, H)
-    STILLS['d3-' + n] = (hero('Horizon', '#8a4a3a', at='19:05:10', az=18, el=8, dist=d, shift=sh), W, H)
+    STILLS['d3-' + n] = (hero('Horizon', '#5d3a70', at='19:05:10', az=18, el=8, dist=d, shift=sh), W, H)

@@ -1,6 +1,6 @@
 """ads.music: three small pieces, played with recorded instruments (VSCO 2 Community Edition, CC0: free for everyone).
    python ads/music.py out/    -> atelier.wav day.wav close.wav, a picture of the sound and a report"""
-import json, math, os, re, subprocess, sys, urllib.parse, urllib.request, wave
+import json, math, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from scipy import signal
@@ -8,7 +8,6 @@ from scipy.ndimage import map_coordinates
 
 SR, H = 48000, os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
-URL = 'https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/'
 INST = {'piano': 'Keys/Upright Nr1/', 'harp': 'Strings/Harp/', 'cello': 'Strings/Cello Section/', 'violins': 'Strings/Violin Section/', 'violas': 'Strings/Viola Section/',
         'solo': 'Strings/Solo Violin/', 'bass': 'Strings/Solo Contrabass/', 'glock': 'Percussion/Glock/'}
 RANGE = {'piano': (20, 108), 'harp': (24, 100), 'cello': (36, 76), 'violins': (55, 96), 'violas': (48, 88), 'solo': (55, 100), 'bass': (24, 60), 'glock': (70, 110)}
@@ -23,18 +22,16 @@ def midi(s):
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 
 
+def fetch(paths, d='/tmp/vsco'):
+    """All sounds in one go from the public store of the library (git, not hundreds of web calls)."""
+    g = lambda *a, **k: subprocess.run(['git', '-C', d, *a], check=True, **k)
+    if not os.path.isdir(d + '/.git'):
+        subprocess.run(['git', 'clone', '-q', '--depth', '1', '--filter=blob:none', '--no-checkout', 'https://github.com/sgossner/VSCO-2-CE.git', d], check=True)
+    g('checkout', 'HEAD', '--pathspec-from-file=-', input='\n'.join(paths).encode(), env={**os.environ, 'GIT_LITERAL_PATHSPECS': '1'})
+
+
 def load(path):
-    f = os.path.join('/tmp/vsco', path.replace('/', '_'))
-    if not os.path.exists(f):
-        os.makedirs('/tmp/vsco', exist_ok=True)
-        for k in range(4):
-            try:
-                urllib.request.urlretrieve(URL + urllib.parse.quote(path), f + '~')
-                os.rename(f + '~', f)
-                break
-            except OSError:
-                if k == 3:
-                    raise
+    f = os.path.join('/tmp/vsco', path)
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
     e = np.abs(x).max(1)
@@ -232,7 +229,8 @@ def close(P):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    allp = open(os.path.join(H, 'samples.txt')).read().split('\n')
+    allp = [p for p in open(os.path.join(H, 'samples.txt')).read().split('\n') if p]
+    fetch(allp)
     P = {k: Player(k, [p for p in allp if p.startswith(d)]) for k, d in INST.items()}
     import matplotlib; matplotlib.use('Agg')
     import matplotlib.pyplot as plt

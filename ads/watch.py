@@ -15,7 +15,7 @@ sc.world = bpy.data.worlds.new('w')
 sc.world.use_nodes = True
 wn, wl = sc.world.node_tree.nodes, sc.world.node_tree.links
 lp, wm = wn.new('ShaderNodeLightPath'), wn.new('ShaderNodeMath')   # a weak grey room that only metal and glass can see
-wm.operation, wm.inputs[1].default_value = 'MULTIPLY', 0.045
+wm.operation, wm.inputs[1].default_value = 'MULTIPLY', 0.075
 wl.new(lp.outputs['Is Glossy Ray'], wm.inputs[0]); wl.new(wm.outputs[0], wn['Background'].inputs[1])
 wn['Background'].inputs[0].default_value = (1.0, 0.95, 0.9, 1)
 
@@ -137,14 +137,37 @@ lathe('body', rounded([(1.212, -0.088), (1.222, -0.13), (1.222, -0.27), (1.13, -
 crown = lathe('crown', rounded([(0.001, 0.150), (0.085, 0.150), (0.108, 0.135), (0.108, 0.03), (0.06, 0.02), (0.06, -0.06)], 0.012), polish, 288,
               lambda a: 1 - 0.020 * (0.5 + 0.5 * math.cos(a * 36)) ** 3)
 crown.matrix_world = Matrix.Translation((1.225, 0, -0.185)) @ Matrix.Rotation(math.radians(90), 4, 'Y')
+TH = []
 for s in (1, -1):
-    a = [math.radians(k) for k in range(0, 100, 3)]
-    p = [(s * (0.98 + 3.1 * math.sin(k)), -2.32 + 2.10 * math.cos(k)) for k in a]
-    sweep('strap', p, [0.555 - 0.10 * min(1, i / 20) for i in range(len(a))], [0.13 - 0.035 * min(1, i / 14) for i in range(len(a))], strap)
-    for x in (0.665, -0.665):
-        b = [i / 14 for i in range(15)]
-        q = [(s * (0.80 + 0.66 * t), -0.150 - 0.05 * t - 0.23 * t * t) for t in b]
-        sweep('lug', q, [0.098 - 0.028 * t * t for t in b], [0.20 - 0.075 * t for t in b], polish, x, 0.35)
+    a = [math.radians(k) for k in range(0, 101, 2)]
+    p = [(s * (0.98 + 4.7 * math.sin(k)), -2.92 + 2.70 * math.cos(k)) for k in a]
+    half, thick = [0.565 - 0.10 * min(1, i / 26) for i in range(len(a))], [0.14 - 0.045 * min(1, i / 16) for i in range(len(a))]
+    sweep('strap', p, half, thick, strap)
+    d, at = 0.0, 0.30     # the seam: short threads along both sides
+    for i in range(len(p) - 1):
+        L = math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1])
+        ty, tz = (p[i + 1][0] - p[i][0]) / L, (p[i + 1][1] - p[i][1]) / L
+        while at < d + L:
+            u = at - d
+            TH.append((p[i][0] + ty * u, p[i][1] + tz * u, ty, tz, half[i] - 0.062, thick[i] / 2, s))
+            at += 0.082
+        d += L
+    for x in (0.672, -0.672):
+        b = [i / 16 for i in range(17)]
+        q = [(s * (0.80 + 0.50 * t), -0.150 - 0.03 * t - 0.27 * t ** 2.2) for t in b]
+        sweep('lug', q, [0.100 - 0.030 * t * t for t in b], [0.20 - 0.095 * t for t in b], polish, x, 0.42)
+V, F = [], []
+for y, z, ty, tz, hx, up, s in TH:
+    ny, nz = -tz * s, ty * s        # away from the strap, to the eye
+    for x in (hx, -hx):
+        o = len(V)
+        for k in range(7):
+            u = (k / 6 - .5) * 0.054
+            r = 0.0085 * math.sqrt(max(0.05, 1 - (2 * abs(k / 6 - .5)) ** 4))
+            V += [(x + r * math.cos(j * math.pi / 4), y + ty * u + ny * (up + r * math.sin(j * math.pi / 4)), z + tz * u + nz * (up + r * math.sin(j * math.pi / 4))) for j in range(8)]
+        F += [(o + k * 8 + j, o + k * 8 + (j + 1) % 8, o + k * 8 + 8 + (j + 1) % 8, o + k * 8 + 8 + j) for k in range(6) for j in range(8)]
+thread = principled('thread', Roughness=0.6, Sheen_Weight=0.4)
+obj('thread', V, F, thread, 60)
 
 # ---------- the room ----------
 wall, N, Lk = new('wall')
@@ -184,7 +207,7 @@ def softbox(name):
     return o, e, g
 
 
-BOX = {k: softbox(k) for k in ('key', 'rim', 'top')}
+BOX = {k: softbox(k) for k in ('key', 'rim', 'top', 'low')}
 
 
 def aim(o, at, to, size, up=(0, 1, 0)):
@@ -226,14 +249,15 @@ def place(st, path, sky, W, H):
         p = m.node_tree.nodes['Principled BSDF']
         p.inputs['Base Color'].default_value, p.inputs['Roughness'].default_value = (*c['color'], 1), r
     strap.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*st['strap'], 1)
+    thread.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*(min(.8, 2.6 * c + 0.035) for c in st['strap']), 1)
     col, k = st['halo']
     col = tuple(sky) if col == 'sky' else col
     light = st['set'] != 'dark'
     bs.inputs['Base Color'].default_value = (*(shots.hexc(st['set']) if light else (0.004, 0.004, 0.005)), 1)
     g_ = 0.3 * col[0] + 0.59 * col[1] + 0.11 * col[2]
-    col = tuple(0.50 * c + 0.50 * g_ * w_ for c, w_ in zip(col, (1.12, 1.0, 0.9)))     # calm colours
+    col = tuple(0.46 * c + 0.54 * g_ * w_ for c, w_ in zip(col, (1.12, 1.0, 0.9)))     # calm colours
     hue.inputs[0].default_value = (*col, 1)
-    mu.inputs[1].default_value = 0.0 if light else 0.40 * k
+    mu.inputs[1].default_value = 0.0 if light else 0.46 * k
     for n in BOX:
         at, to, size, color, power = st[n]
         o, e, g = BOX[n]
