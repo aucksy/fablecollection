@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Wheels</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Brass</string>
+    <string name="look_1">Club green</string>
+    <string name="look_2">Red pawl</string>
+    <string name="look_3">Steel blue</string>
+    <string name="look_4">Rose</string>
+    <string name="slot_1">Over the wheels</string>
+</resources>

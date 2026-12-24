@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Pace</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Lagoon</string>
+    <string name="look_1">Peony</string>
+    <string name="look_2">Citron</string>
+    <string name="look_3">Cloud</string>
+    <string name="look_4">Ember</string>
+    <string name="slot_1">Over the hour</string>
+    <string name="slot_2">Upper pill</string>
+    <string name="slot_3">Lower pill</string>
+    <string name="slot_4">Below the minute</string>
+</resources>

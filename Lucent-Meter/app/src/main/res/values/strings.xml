@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Meter</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Gold</string>
+    <string name="look_1">Cyan steel</string>
+    <string name="look_2">Crimson</string>
+    <string name="look_3">Paper</string>
+    <string name="look_4">Moss</string>
+    <string name="slot_1">Left, above</string>
+    <string name="slot_2">Left, middle</string>
+    <string name="slot_3">Left, below</string>
+    <string name="slot_4">Below</string>
+</resources>

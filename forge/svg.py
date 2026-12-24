@@ -69,19 +69,33 @@ GOAL = 'clamp([STEP_COUNT] / 10000, 0, 1)'
 EVEN = '[SECOND] % 2 == 0'
 
 
-def note(f, sid, title, x, y, w, h, fam, size, col, body, *kids, align='CENTER', icon=None, tint=None, spacing=None, under=''):
-    """A place on the dial that shows `body` until its owner chooses something else. x, y, w, h on the 480 dial."""
+def note(f, sid, title, x, y, w, h, fam, size, col, body, *kids, align='CENTER', icon=None, tint=None, spacing=None, under='', pad=0, stack=False):
+    """A place on the dial that shows `body` until its owner chooses something else. x, y, w, h on the 480 dial.
+
+    icon stands left of the words (pad = room before it), or over them when stack is set.
+    """
     ih = icon['h'] if icon else 0
-    gap = ih + 8 if icon else 0
-    t = lambda b, dx: text(dx, 0, w - dx, h, b, fam, size, col, align='START' if icon else align, fit=1, spacing=spacing)
-    own = tag('Complication', a(type='EMPTY'), under, image(icon['res'], 0, round((h - ih) / 2), icon['w'], ih, tintColor=tint or col) if icon else '', t(body, gap))
-    val = up(template('%s', '[COMPLICATION.TEXT]'))
-    if icon:
-        other = cond(NULL('MONOCHROMATIC_IMAGE'), group('withIcon', image('[COMPLICATION.MONOCHROMATIC_IMAGE]', 0, round((h - ih) / 2), ih, ih, tintColor=tint or col), t(val, gap), w=w, h=h), t(val, 0), 'icon')
+    gap = pad + ih + 8 if icon else pad
+    if stack:
+        top = round(h * 0.17)
+        words = lambda b: text(4, top + ih, w - 8, h - top - ih - round(h * 0.12), b, fam, size, col, fit=1, spacing=spacing)
+        sign = lambda res, iw, i_h: image(res, round((w - iw) / 2), top, iw, i_h, tintColor=tint or col)
+        own = tag('Complication', a(type='EMPTY'), under, sign(icon['res'], icon['w'], ih), words(body))
+        val = up(template('%s', '[COMPLICATION.TEXT]'))
+        other = cond(NULL('MONOCHROMATIC_IMAGE'), group('withIcon', sign('[COMPLICATION.MONOCHROMATIC_IMAGE]', ih + 2, ih + 2), words(val), w=w, h=h), text(6, 0, w - 12, h, val, fam, size, col, fit=1, spacing=spacing), 'icon')
     else:
-        other = t(val, 0)
+        t = lambda b, dx: text(dx, 0, w - dx - pad // 2, h, b, fam, size, col, align='START' if icon else align, fit=1, spacing=spacing)
+        own = tag('Complication', a(type='EMPTY'), under, image(icon['res'], pad, round((h - ih) / 2), icon['w'], ih, tintColor=tint or col) if icon else '', t(body, gap))
+        val = up(template('%s', '[COMPLICATION.TEXT]'))
+        if icon:
+            other = cond(NULL('MONOCHROMATIC_IMAGE'), group('withIcon', image('[COMPLICATION.MONOCHROMATIC_IMAGE]', pad, round((h - ih) / 2), ih, ih, tintColor=tint or col), t(val, gap), w=w, h=h), t(val, pad), 'icon')
+        else:
+            other = t(val, pad)
     return f.slot(sid, title, round(x), round(y), round(w), round(h), ['SHORT_TEXT', 'EMPTY'], 'EMPTY', 'EMPTY', [own, tag('Complication', a(type='SHORT_TEXT'), under, other)],
                   ambient('alpha', 0), *kids, bounds=f'<BoundingBox x="0" y="0" width="{round(w)}" height="{round(h)}"/>', isCustomizable='TRUE')
+
+
+pill = lambda w, h, c, edge='', r=None: draw(0, 0, round(w), round(h), f'<RoundRectangle x="1" y="1" width="{round(w) - 2}" height="{round(h) - 2}" cornerRadiusX="{r or round(h / 2)}" cornerRadiusY="{r or round(h / 2)}">{fillc(c) if c else ""}{edge}</RoundRectangle>')
 
 
 def icons(f, *names):

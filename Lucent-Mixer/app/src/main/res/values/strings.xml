@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Mixer</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Studio</string>
+    <string name="look_1">Night drive</string>
+    <string name="look_2">Lime</string>
+    <string name="look_3">Red booth</string>
+    <string name="look_4">White desk</string>
+    <string name="slot_1">Left of the needle</string>
+    <string name="slot_2">Right of the needle</string>
+</resources>

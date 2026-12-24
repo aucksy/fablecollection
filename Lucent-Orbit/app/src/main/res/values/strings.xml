@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Orbit</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Graphene</string>
+    <string name="look_1">Aurora</string>
+    <string name="look_2">Solar</string>
+    <string name="look_3">Quartz</string>
+    <string name="look_4">Magma</string>
+    <string name="slot_1">Top</string>
+    <string name="slot_2">Left</string>
+    <string name="slot_3">Right</string>
+</resources>

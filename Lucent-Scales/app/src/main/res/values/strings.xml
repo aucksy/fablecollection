@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Scales</string>
+    <string name="cfg_look">Colours</string>
+    <string name="look_0">Gold</string>
+    <string name="look_1">Silver</string>
+    <string name="look_2">Copper</string>
+    <string name="look_3">Jade</string>
+    <string name="look_4">Paper</string>
+    <string name="slot_1">Over the scales</string>
+</resources>
