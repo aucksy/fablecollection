@@ -9,6 +9,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
+    if: ${{ !contains(github.ref, 'speed') }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -25,6 +26,7 @@ jobs:
           done
           exit $fail
   shoot:
+    if: ${{ !contains(github.ref, 'speed') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -54,4 +56,36 @@ jobs:
         if: always()
         with:
           name: shots-${{ matrix.shard }}
+          path: shots/*
+  speed:
+    if: contains(github.ref, 'speed')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      ANDROID_USER_HOME: /home/runner/.android
+      ANDROID_AVD_HOME: /home/runner/.android/avd
+      IMG: 'system-images;android-36;android-wear-signed;x86_64'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          for d in cmdline-tools/latest/bin emulator platform-tools; do echo "$ANDROID_HOME/$d" >> $GITHUB_PATH; done
+      - name: SDK
+        run: yes | sdkmanager --install emulator "$IMG" >/dev/null || true
+      - name: Boot
+        timeout-minutes: 8
+        run: bash lab/boot.sh "$IMG" wearos_large_round
+      - name: Speed
+        timeout-minutes: 14
+        run: python3 lab/speed.py ${{ matrix.shard }} 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: speed-${{ matrix.shard }}
           path: shots/*
