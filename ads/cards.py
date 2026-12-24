@@ -16,14 +16,16 @@ def rule(img, x0, x1, y, h=2):
     img[y:y + h, int(x0):int(x1)] = np.array(T.GOLD, np.float32) * .92
 
 
-def card(img, lines, size=80, y=150):
-    """The carousel, 1080 x 1350: words above, watch below, the name at the foot."""
+def card(img, lines, size=80, y=150, name=True):
+    """The carousel, 1080 x 1350: words above, watch below, the name at the foot (not when the dial already says it there)."""
     W, H = img.shape[1], img.shape[0]
     T.shade(img, 60, 470, .90)
-    T.shade(img, H, H - 190, .80)
+    if name:
+        T.shade(img, H, H - 190, .80)
     for i, s in enumerate(lines):
         T.line(img, s, W / 2, y + i * size * 1.14, 'head', size, .004, T.IVORY)
-    mark(img, W / 2 + 5, H - 58, 34, T.IVORY)
+    if name:
+        mark(img, W / 2 + 5, H - 58, 34, T.IVORY)
 
 
 def bright(img, lines, small=(), size=124, y=196, legal=False):
@@ -63,12 +65,13 @@ def ad(img, lines, dark=True):
             T.line(img, s, W / 2, y + i * size * 1.14, 'head', size, .004, c)
         if dark:
             T.shade(img, H, H - 170, .75)
-        mark(img, W / 2 + 5, H - 50, 32, c)
+        if W != H:      # in a square the watch fills the foot, and Google writes the name under the picture
+            mark(img, W / 2 + 5, H - 50, 32, c)
 
 
 SAY = {
     'c1': lambda i: card(i, ['Forty-eight faces.', 'One watch.']),
-    'c2': lambda i: card(i, ['Tilt it,', 'and the light moves.']),
+    'c2': lambda i: card(i, ['Tilt it,', 'and the light moves.'], name=False),
     'c3': lambda i: card(i, ['A sky that follows', 'your hours.']),
     'c4': lambda i: card(i, ['Each hour, one more petal', 'takes its colour.'], size=74),
     'c5': lambda i: bright(i, ['Six are', 'free.'], ('Choose a face.', 'One tap puts it', 'on your watch.'), legal=True),
