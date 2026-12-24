@@ -8,6 +8,7 @@ The sheet: top row 10:08:36 awake (big), at rest (big). Middle: eight moments, h
 Lower row: looks. All pictures are of the real watchface.xml.
 """
 import glob
+import msvcrt
 import os
 import subprocess
 import sys
@@ -19,18 +20,18 @@ sys.path.insert(0, HERE)
 
 
 def take():
+    """One of two places to work. Windows gives a place back by itself when a run is stopped."""
     os.makedirs(os.path.join(ROOT, '_look'), exist_ok=True)
+    slots = [open(os.path.join(ROOT, '_look', f'.slot{i}'), 'a+') for i in (0, 1)]
     while True:
-        for i in (0, 1):
-            p = os.path.join(ROOT, '_look', f'.busy{i}')
+        for h in slots:
             try:
-                if os.path.exists(p) and time.time() - os.path.getmtime(p) > 240:
-                    os.remove(p)
-                os.close(os.open(p, os.O_CREAT | os.O_EXCL))
-                return p
+                h.seek(0)
+                msvcrt.locking(h.fileno(), msvcrt.LK_NBLCK, 1)
+                return h
             except OSError:
                 pass
-        time.sleep(1.5)
+        time.sleep(1)
 
 
 def sheet(face, out, specs):
@@ -67,4 +68,4 @@ if __name__ == '__main__':
         sheet(face, os.path.join(ROOT, '_look', key + '.png'), specs[only:] or ['time=22:47:03', 'time=06:20:20', 'time=16:55:50', 'time=12:00:00.5'])
         print('sheet: _look/' + key + '.png')
     finally:
-        os.remove(lock)
+        lock.close()
