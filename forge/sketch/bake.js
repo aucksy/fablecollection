@@ -1,11 +1,13 @@
 // Cuts the approved sketches into the parts of a watch face. bake.py runs it: bake.html?k=swirl
 // put(name, x0, y0, w, h, draw, webp): a part, drawn in dial units (middle = 0,0), SS times finer and then made small.
 const X = {}, OUT = [], SS = 3, F = Object.fromEntries(FACES.map(f => [f.k, f]));
+const SHARE = (new URLSearchParams(location.search).get('part') || '0/1').split('/').map(Number); let turn_ = 0; // several pages share one face
 function put(name, x0, y0, w, h, draw, webp = 0) {
+  if (turn_++ % SHARE[1] != SHARE[0]) return; const t0 = Date.now();
   const big = document.createElement('canvas'); big.width = w * SS; big.height = h * SS; const g = big.getContext('2d'); g.k = SS; g.setTransform(SS, 0, 0, SS, -x0 * SS, -y0 * SS);
   draw(g); const c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'); q.imageSmoothingQuality = 'high';
   let a = big; for (let s = SS; s > 2; s /= 2) { const m = document.createElement('canvas'); m.width = big.width / 2; m.height = big.height / 2; const n = m.getContext('2d'); n.imageSmoothingQuality = 'high'; n.drawImage(a, 0, 0, m.width, m.height); a = m; break; }
-  q.drawImage(a, 0, 0, w, h); OUT.push({ name, x: x0 + 240, y: y0 + 240, w, h, webp, png: c.toDataURL('image/png').slice(22) });
+  q.drawImage(a, 0, 0, w, h); OUT.push({ name, x: x0 + 240, y: y0 + 240, w, h, webp, png: c.toDataURL('image/png').slice(22) }); console.log(name, Date.now() - t0);
 }
 const full = (name, draw, webp = 92) => put(name, -240, -240, 480, 480, draw, webp);
 const W1 = '#ffffff', noon = { s: 0 };

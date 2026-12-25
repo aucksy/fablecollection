@@ -1,0 +1,173 @@
+{
+"L": [
+{
+"n": "Oil",
+"c": [
+"#4affc8",
+"#3f8bff",
+"#b45fff",
+"#ff6fb0"
+]
+},
+{
+"n": "Phoenix",
+"c": [
+"#ffe06a",
+"#ff8a3a",
+"#ff3f6a",
+"#b03fff"
+]
+},
+{
+"n": "Peacock",
+"c": [
+"#e8ff6a",
+"#2fd6a0",
+"#1f9bd8",
+"#5a5fff"
+]
+},
+{
+"n": "Champagne",
+"c": [
+"#fff6e0",
+"#ffd98a",
+"#ffa67a",
+"#ffe6c0"
+]
+}
+],
+"n": "Raven",
+"s": "Twelve black feathers. The feather of this hour wakes up, and color climbs it as the hour goes by.",
+"X": {},
+"parts": [
+{
+"name": "ic_power",
+"x": 226,
+"y": 226,
+"w": 28,
+"h": 28,
+"webp": 0
+},
+{
+"name": "plume1",
+"x": 192,
+"y": 4,
+"w": 90,
+"h": 172,
+"webp": 0
+},
+{
+"name": "plume3",
+"x": 192,
+"y": 4,
+"w": 90,
+"h": 172,
+"webp": 0
+},
+{
+"name": "restline",
+"x": 192,
+"y": 4,
+"w": 90,
+"h": 172,
+"webp": 0
+},
+{
+"name": "ic_steps",
+"x": 226,
+"y": 226,
+"w": 28,
+"h": 28,
+"webp": 0
+},
+{
+"name": "lit1",
+"x": 192,
+"y": 4,
+"w": 90,
+"h": 172,
+"webp": 0
+},
+{
+"name": "lit3",
+"x": 192,
+"y": 4,
+"w": 90,
+"h": 172,
+"webp": 0
+},
+{
+"name": "restdim",
+"x": 192,
+"y": 4,
+"w": 90,
+"h": 172,
+"webp": 0
+},
+{
+"name": "plume0",
+"x": 192,
+"y": 4,
+"w": 90,
+"h": 172,
+"webp": 0
+},
+{
+"name": "plume2",
+"x": 192,
+"y": 4,
+"w": 90,
+"h": 172,
+"webp": 0
+},
+{
+"name": "quill",
+"x": 192,
+"y": 4,
+"w": 90,
+"h": 172,
+"webp": 0
+},
+{
+"name": "restlit",
+"x": 192,
+"y": 4,
+"w": 90,
+"h": 172,
+"webp": 0
+},
+{
+"name": "lit0",
+"x": 192,
+"y": 4,
+"w": 90,
+"h": 172,
+"webp": 0
+},
+{
+"name": "lit2",
+"x": 192,
+"y": 4,
+"w": 90,
+"h": 172,
+"webp": 0
+},
+{
+"name": "soft",
+"x": 192,
+"y": 240,
+"w": 90,
+"h": 200,
+"webp": 0
+},
+{
+"name": "core",
+"x": 132,
+"y": 132,
+"w": 216,
+"h": 216,
+"webp": 0
+}
+]
+}

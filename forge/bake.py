@@ -8,21 +8,43 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 os.makedirs(tmp := os.path.join(tempfile.gettempdir(), 'forge-bake'), exist_ok=True)
 fonts = os.path.join(HERE, 'sketch', 'fonts.css')
-for k in sys.argv[1:]:
-    url = 'file:///' + os.path.join(HERE, 'sketch', 'bake.html').replace('\\', '/').replace(' ', '%20') + '?k=' + k
-    r = subprocess.run([EDGE, '--headless=new', '--disable-gpu', '--allow-file-access-from-files', f'--user-data-dir={tmp}\\{k}', '--virtual-time-budget=20000', '--dump-dom', url],
-                       capture_output=True, timeout=110)
-    m = re.search(rb'<pre>(.*?)</pre>', r.stdout, re.S)
-    if not m:
-        sys.exit(f'{k}: the page gave nothing\n{r.stderr[-800:]}')
+SHARES = 4
+
+
+def page(k, n):
+    url = 'file:///' + os.path.join(HERE, 'sketch', 'bake.html').replace('\\', '/').replace(' ', '%20') + f'?k={k}&part={n}/{SHARES}'
+    for again in range(4):  # Edge now and then hangs, or gives the page too early
+        dom = os.path.join(tmp, f'{k}{n}.html')  # a file, not a pipe: Edge's helpers keep a pipe open for minutes
+        with open(dom, 'wb') as f:
+            p = subprocess.Popen([EDGE, '--headless=new', '--disable-gpu', '--disable-extensions', '--allow-file-access-from-files', f'--user-data-dir={tmp}\\{k}{n}{again}', '--virtual-time-budget=20000', '--dump-dom', url],
+                                 stdout=f, stderr=subprocess.DEVNULL)
+            try:
+                p.wait(25)
+            except subprocess.TimeoutExpired:
+                p.kill()
+        with open(dom, 'rb') as f:
+            m = re.search(rb'<pre>(.*?)</pre>', f.read(), re.S)
+        if m:
+            break
+    else:
+        raise SystemExit(f'{k} {n}: the page gave nothing')
     d = json.loads(html.unescape(m[1].decode()))
     if 'error' in d:
-        sys.exit(f'{k}: {d["error"]}')
+        raise SystemExit(f'{k} {n}: {d["error"]}')
+    return d
+
+
+for k in sys.argv[1:]:
+    with ThreadPoolExecutor(SHARES) as pool:
+        ds = list(pool.map(lambda n: page(k, n), range(SHARES)))
+    d = ds[0]
+    d['parts'] = [p for q in ds for p in q['parts']]
     out = os.path.join(HERE, 'art', k)
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
