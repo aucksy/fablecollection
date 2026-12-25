@@ -133,7 +133,7 @@ def close(f):
                     halo=(hexc('#7a3a14'), 0.8), glow=1.15, key=((3.8, 2.4, 2.4), (0, 0, 0), (0.7, 5), (1, 0.82, 0.62), 4),
                     rim=((-4.2, 0.4, 1.0), (0, 0, 0), (0.6, 4), (0.9, 0.95, 1), 4))
     if n == 2:   # light on the metal of Soleil
-        return base(dial=dict(face='Soleil', conf={}, time=clock(10, 8, 52 + sec), tilt=k(-42, 42)), size=1440, case=STEEL,
+        return base(dial=dict(face='Soleil', conf={}, time=clock(10, 8, 52 + sec), tilt=k(-42, 42)), size=1440, case=GRAPHITE,
                     cam=dict(az=k(-22, 6), el=k(28, 22), dist=k(3.3, 3.6), lens=90, at=(0.18, 0.28, 0), focus=(0.15, 0.25, 0), blur=0.055, shift=(0, -0.10)),
                     halo=(hexc('#1d3f78'), 0.8), key=((-4.2 + 4 * u, 2.8, 3.2), (0, 0, 0), (0.8, 5), (1, 0.96, 0.9), 6))
     if n == 3:   # the water and the ring of Abyss

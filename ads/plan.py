@@ -11,12 +11,13 @@ for r in J.get('reels', []):
     work += [['reel', r['name'], f] for f in (r['frames'] if 'frames' in r else range(a, b, step))]
 work += [['still', s, 0] for s in (shots.STILLS if J.get('stills') == 'all' else J.get('stills', []))]
 if J.get('again'):      # the pictures of an earlier run, cut again: other words, other sound
-    work = []
+    work = [['reel', n, f] for n, (a, b) in J.get('new', {}).items() for f in range(a, b)]      # only this part is drawn new and laid over the earlier pictures
 N = min(N, len(work))
 a = sys.argv[1] if len(sys.argv) > 1 else None
 mine = lambda i: work[i::N]
 if a is None:
     print('shards=' + json.dumps(list(range(N))))
+    print('new=' + ('1' if J.get('again') and work else ''))
     print('film=' + ('1' if J.get('reels') and not any('frames' in r for r in J['reels']) else '0'))
     print('again=' + str(J.get('again', '')))
     print('music=' + ('1' if J.get('music') else '0'))
