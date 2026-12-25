@@ -79,6 +79,7 @@ def close(img, t, st):
 
 
 SAY = {'atelier': atelier, 'day': day, 'close': close}
+REST = {'atelier': 60, 'store': 60, 'wide': 60}      # the last card stands two seconds longer (the watch is still by then), so the music can end by itself
 
 
 # ---------- the film of the store page: the watch, the phone app, the watch ----------
@@ -162,13 +163,14 @@ def store(f, src):
         k = ease(0, 1, (t - CUT) / .25) * (1 - ease(0, 1, (t - BACK + .2) / .2))
         return phone(t) * (.15 + .85 * k)
     g = f if t < CUT else f - round((BACK - CUT) * FPS)
-    im = cv2.cvtColor(cv2.imread(os.path.join(src, f'atelier-{g:04d}.png')), cv2.COLOR_BGR2RGB)
+    q = min(g, 449)
+    im = cv2.cvtColor(cv2.imread(os.path.join(src, f'atelier-{q:04d}.png')), cv2.COLOR_BGR2RGB)
     if im.shape[1] != W:
         im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
     img, t = T.bloom(im.astype(np.float32)), g / FPS
     say(img, t, 0.30, 3.75, 'One watch.', 392)
     say(img, t, 4.00, 9.30, 'Sixty-four faces.', 392)
-    end(img, t, 11.6, shots.REELS['atelier'][0](g), free=False)
+    end(img, t, 11.6, shots.REELS['atelier'][0](q), free=False)
     return img
 
 
@@ -253,10 +255,11 @@ def wide(f, src):
         k = ease(0, 1, (t - CUT) / .25) * (1 - ease(0, 1, (t - BACK + .2) / .2))
         return wide_phone(t) * (.15 + .85 * k)
     g = f if t < CUT else f - round((BACK - CUT) * FPS)
-    im = cv2.cvtColor(cv2.imread(os.path.join(src, f'atelier-{g:04d}.png')), cv2.COLOR_BGR2RGB)
+    q = min(g, 449)
+    im = cv2.cvtColor(cv2.imread(os.path.join(src, f'atelier-{q:04d}.png')), cv2.COLOR_BGR2RGB)
     if im.shape[1] != W:
         im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
-    t, st = g / FPS, shots.REELS['atelier'][0](g)
+    t, st = g / FPS, shots.REELS['atelier'][0](q)
     cx, cy, _ = middle(st)
     x0 = lerp(WX, WW / 2, ease(0, 1, (t - 9.3) / 2.3)) - W / 2     # for the last card the watch goes to the middle
     img = T.bloom(spread(im.astype(np.float32), x0, cy))
@@ -272,26 +275,27 @@ def frame(a):
     name, f, src = a
     if name == 'wide':
         img = T.grain(wide(f, src), f)
-        k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (f / FPS - 24.55) / .4))
+        k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (f / FPS - 26.45) / .5))
         return np.clip(img * k + .5, 0, 255).astype(np.uint8)
     if name == 'store':
         img = T.grain(store(f, src), f)
-        k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (f / FPS - 24.55) / .4))
+        k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (f / FPS - 26.45) / .5))
         return np.clip(img * k + .5, 0, 255).astype(np.uint8)
-    p = os.path.join(src, f'{name}-{f:04d}.png')
+    q, last = min(f, shots.REELS[name][1] - 1), (shots.REELS[name][1] + REST.get(name, 0)) / FPS
+    p = os.path.join(src, f'{name}-{q:04d}.png')
     im = cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB)
     if im.shape[1] != W:
         im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
-    t, st = f / FPS, shots.REELS[name][0](f)
+    t, st = f / FPS, shots.REELS[name][0](q)
     img = T.bloom(im.astype(np.float32))
     SAY[name](img, t, st)
     img = T.grain(img, f)
-    k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (t - 14.55) / .4))     # from black, to black
+    k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (t - last + .45) / .4))     # from black, to black
     return np.clip(img * k + .5, 0, 255).astype(np.uint8)
 
 
 def film(name, src, mus, out):
-    n = shots.REELS[name][1]
+    n = shots.REELS[name][1] + REST.get(name, 0)
     w, h = (WW, WH) if name == 'wide' else (W, H)
     c = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(FPS), '-i', '-', '-i', os.path.join(mus, ('store' if name == 'wide' else name) + '.wav'),
          '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-profile:v', 'high', '-colorspace', 'bt709', '-color_primaries', 'bt709',
@@ -312,7 +316,7 @@ def film(name, src, mus, out):
     if name == 'wide':      # YouTube: the upload tool takes at most 10 MB
         a, b = os.path.join(out, 'dialed-wide.mp4'), os.path.join(out, 'dialed-youtube.mp4')
         for k in (1, 2):
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a, '-c:v', 'libx265', '-preset', 'slow', '-b:v', '2850k', '-tag:v', 'hvc1', '-pix_fmt', 'yuv420p', '-x265-params', f'pass={k}:log-level=error']
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a, '-c:v', 'libx265', '-preset', 'slow', '-b:v', '2550k', '-tag:v', 'hvc1', '-pix_fmt', 'yuv420p', '-x265-params', f'pass={k}:log-level=error']
                            + (['-an', '-f', 'null', os.devnull] if k == 1 else ['-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', b]), check=True)
         print('youtube', os.path.getsize(b) / 1e6, 'MB')
         assert os.path.getsize(b) < 10e6
