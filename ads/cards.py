@@ -74,7 +74,7 @@ SAY = {
     'c2': lambda i: card(i, ['Tilt it,', 'and the light moves.'], name=False),
     'c3': lambda i: card(i, ['A sky that follows', 'your hours.']),
     'c4': lambda i: card(i, ['Each hour, one more petal', 'takes its colour.'], size=74),
-    'c5': lambda i: bright(i, ['Six are', 'free.'], ('Choose a face.', 'One tap puts it', 'on your watch.'), legal=True),
+    'c5': lambda i: bright(i, ['Eight are', 'free.'], ('Choose a face.', 'One tap puts it', 'on your watch.'), legal=True),
 }
 for k in ('land', 'square', 'tall'):
     SAY['d1-' + k] = lambda i: ad(i, ['Sixty-four faces.', 'One watch.'])
