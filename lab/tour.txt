@@ -1,36 +1,49 @@
-# name | FaceDir | overrides | options
-warm-a | Zz-Probe | | aod=0
-warm-b | Zz-Probe | | aod=0
-warm-c | Zz-Probe | | aod=0
-warm-d | Zz-Probe | | aod=0
-warm-e | Zz-Probe | | aod=0
-warm-f | Zz-Probe | | aod=0
-hourglass-0 | Lucent-Hourglass | |
-hourglass-1 | Lucent-Hourglass | look=2 | time=18:25:20 batt=60
-words-0 | Lucent-Words | |
-words-1 | Lucent-Words | look=2 | time=04:45:20 batt=60
-cockpit-0 | Lucent-Cockpit | |
-cockpit-1 | Lucent-Cockpit | look=2 | time=16:20:10 batt=60
-planets-0 | Lucent-Planets | |
-planets-1 | Lucent-Planets | look=2 | time=22:35:20 batt=60
-mixer-0 | Lucent-Mixer | |
-mixer-1 | Lucent-Mixer | look=2 | time=21:40:20 batt=60
-butterfly-0 | Lucent-Butterfly | |
-butterfly-1 | Lucent-Butterfly | look=2 | time=07:12:20 batt=60
-dome-0 | Lucent-Dome | |
-dome-1 | Lucent-Dome | look=2 | time=20:47:10 batt=60
-theatre-e0 | Lucent-Theatre | look=1 | time=09:59:52 aod=0 batt=60 wait=5.6
-theatre-e1 | Lucent-Theatre | look=1 | time=09:59:52 aod=0 batt=60 wait=6.4
-theatre-e2 | Lucent-Theatre | look=1 | time=09:59:52 aod=0 batt=60 wait=7.2
-paper-e0 | Lucent-Paper | look=2 | time=09:59:52 aod=0 batt=60 wait=5.6
-paper-e1 | Lucent-Paper | look=2 | time=09:59:52 aod=0 batt=60 wait=6.4
-paper-e2 | Lucent-Paper | look=2 | time=09:59:52 aod=0 batt=60 wait=7.2
-beach-e0 | Lucent-Beach | look=3 | time=09:59:52 aod=0 batt=60 wait=5.6
-beach-e1 | Lucent-Beach | look=3 | time=09:59:52 aod=0 batt=60 wait=6.4
-beach-e2 | Lucent-Beach | look=3 | time=09:59:52 aod=0 batt=60 wait=7.2
-shutter-e0 | Lucent-Shutter | look=4 | time=09:59:52 aod=0 batt=60 wait=5.6
-shutter-e1 | Lucent-Shutter | look=4 | time=09:59:52 aod=0 batt=60 wait=6.4
-shutter-e2 | Lucent-Shutter | look=4 | time=09:59:52 aod=0 batt=60 wait=7.2
-cablecar-e0 | Lucent-CableCar | look=1 | time=09:59:52 aod=0 batt=60 wait=5.6
-cablecar-e1 | Lucent-CableCar | look=1 | time=09:59:52 aod=0 batt=60 wait=6.4
-cablecar-e2 | Lucent-CableCar | look=1 | time=09:59:52 aod=0 batt=60 wait=7.2
+# every face on four other sizes of screen
+abyss | Lucent-Abyss | |
+beach | Lucent-Beach | |
+bloc | Lucent-Bloc | |
+blossom | Lucent-Blossom | |
+butterfly | Lucent-Butterfly | |
+cablecar | Lucent-CableCar | |
+circuit | Lucent-Circuit | |
+city | Lucent-City | |
+cockpit | Lucent-Cockpit | |
+dome | Lucent-Dome | |
+dominoes | Lucent-Dominoes | |
+filament | Lucent-Filament | |
+gt | Lucent-GT | |
+garden | Lucent-Garden | |
+horizon | Lucent-Horizon | |
+hourglass | Lucent-Hourglass | |
+kintsugi | Lucent-Kintsugi | |
+magnolia | Lucent-Magnolia | |
+map | Lucent-Map | |
+meter | Lucent-Meter | |
+mixer | Lucent-Mixer | |
+necklace | Lucent-Necklace | |
+orbit | Lucent-Orbit | |
+overprint | Lucent-Overprint | |
+pace | Lucent-Pace | |
+paper | Lucent-Paper | |
+pearls | Lucent-Pearls | |
+pendulums | Lucent-Pendulums | |
+planets | Lucent-Planets | |
+poise | Lucent-Poise | |
+pulse | Lucent-Pulse | |
+radio | Lucent-Radio | |
+record | Lucent-Record | |
+ribbon | Lucent-Ribbon | |
+scales | Lucent-Scales | |
+sector | Lucent-Sector | |
+selene | Lucent-Selene | |
+sextant | Lucent-Sextant | |
+shutter | Lucent-Shutter | |
+soleil | Lucent-Soleil | |
+summit | Lucent-Summit | |
+tape | Lucent-Tape | |
+theatre | Lucent-Theatre | |
+tourbillon | Lucent-Tourbillon | |
+velvet | Lucent-Velvet | |
+water | Lucent-Water | |
+wheels | Lucent-Wheels | |
+words | Lucent-Words | |
