@@ -22,3 +22,4 @@ poise-3 | Lucent-Poise | room=3 seconds=FALSE | time=08:21:40
 bloc-0 | Lucent-Bloc | |
 overprint-0 | Lucent-Overprint | |
 overprint-1 | Lucent-Overprint | inks=2 | time=21:36:20
+sequin-1 | Lucent-Sequin | look=1 | time=22:47:20

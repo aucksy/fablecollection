@@ -226,7 +226,7 @@ class FaceTest {
 
     private companion object {
         // Mean difference per channel, 0..255. Edges of text and lines alone give 0.5 to 1.8 between two font renderers.
-        val FIRST = setOf("soleil-0", "soleil-5", "soleil-9", "abyss-1")
+        val FIRST = setOf("soleil-0", "soleil-5", "soleil-9", "abyss-1", "Lucent-Swirl")     // Swirl: the numbers came late in the emulator
         const val LIMIT_AWAKE = 2.1f
         const val LIMIT_AMBIENT = 1f
         val LIMITS = mapOf(
