@@ -1,1 +1,1 @@
-{"machines": 2, "samples": 28, "percent": 100, "music": 0, "fine": ["tourbillon"], "reels": [], "stills": ["s-swirl", "s-insomnia", "s-zip", "s-serpent", "s-tourbillon", "s-raven", "b-mid", "b-left", "b-right"]}
+{"machines": 28, "samples": 28, "percent": 100, "music": 1, "fine": ["soleil", "tourbillon", "abyss", "filament", "gt"], "reels": [{"name": "atelier"}], "stills": "all"}
