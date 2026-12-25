@@ -7,4 +7,17 @@ warm-e | Zz-Probe | | aod=0
 warm-f | Zz-Probe | | aod=0
 swirl-0 | Lucent-Swirl | | 
 swirl-1 | Lucent-Swirl | look=1 | time=22:47:20 batt=30
-swirl-3 | Lucent-Swirl | look=3 | time=06:20:20 batt=95
+columns-0 | Lucent-Columns | | 
+columns-1 | Lucent-Columns | look=1 | time=22:47:20 batt=30
+pebbles-0 | Lucent-Pebbles | | 
+pebbles-1 | Lucent-Pebbles | look=1 | time=22:47:20 batt=30
+loop-0 | Lucent-Loop | | 
+loop-1 | Lucent-Loop | look=1 | time=22:47:20 batt=30
+facet-0 | Lucent-Facet | | 
+facet-1 | Lucent-Facet | look=1 | time=22:47:20 batt=30
+elixir-0 | Lucent-Elixir | | 
+elixir-1 | Lucent-Elixir | look=1 | time=22:47:20 batt=30
+weave-0 | Lucent-Weave | | 
+weave-1 | Lucent-Weave | look=1 | time=22:47:20 batt=30
+aloft-0 | Lucent-Aloft | | 
+aloft-1 | Lucent-Aloft | look=1 | time=22:47:20 batt=30

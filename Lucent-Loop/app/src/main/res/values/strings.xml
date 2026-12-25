@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Loop</string>
+    <string name="cfg_look">Colors</string>
+    <string name="look_0">Opal</string>
+    <string name="look_1">Peach</string>
+    <string name="look_2">Violet</string>
+    <string name="look_3">Champagne</string>
+    <string name="slot_1">Battery</string>
+    <string name="slot_2">Steps</string>
+    <string name="slot_3">Heart rate</string>
+    <string name="slot_4">Temperature</string>
+</resources>

@@ -19,14 +19,15 @@ C = '[COMPLICATION.RANGED_VALUE_%s]'
 RANGE = f'clamp(({C % "VALUE"} - {C % "MIN"}) / ({C % "MAX"} - {C % "MIN"}), 0, 1)'
 WX = '[WEATHER.IS_AVAILABLE] == 1'
 DEGREE = '[WEATHER.TEMPERATURE_UNIT] == 2 ? ([WEATHER.TEMPERATURE] - 14) / 90 : ([WEATHER.TEMPERATURE] + 10) / 50'
+DRY, NONE = '[WEATHER.IS_AVAILABLE] != 1', ('%s', '&quot;--&quot;')  # no weather, no reading
 FULL = '(0.5 - 0.5 * cos(rad([MOON_PHASE_POSITION] * 12.1907)))'
 # what the watch knows by itself: how full (0 to 1), the words, the sign
 OWN = dict(
     power=('clamp([BATTERY_PERCENT] / 100, 0, 1)', ('%d%%', '[BATTERY_PERCENT]')),
-    steps=('clamp([STEP_COUNT] / 10000, 0, 1)', ('%.1fK', '[STEP_COUNT] / 1000')),
-    heart=('clamp(([HEART_RATE] - 40) / 100, 0, 1)', ('%s', '[HEART_RATE] &gt; 30 ? [HEART_RATE] : &quot;--&quot;')),
-    sun=(f'{WX} ? clamp({DEGREE}, 0, 1) : 0', ('%s°', f'{WX} ? [WEATHER.TEMPERATURE] : &quot;--&quot;')),
-    rain=(f'{WX} ? clamp([WEATHER.CHANCE_OF_PRECIPITATION] / 100, 0, 1) : 0', ('%s%%', f'{WX} ? [WEATHER.CHANCE_OF_PRECIPITATION] : &quot;--&quot;')),
+    steps=('clamp([STEP_COUNT] / 10000, 0, 1)', ('%.1fK', '[STEP_COUNT] / 1000'), '[STEP_COUNT] &lt; 1000', ('%d', '[STEP_COUNT]')),
+    heart=('clamp(([HEART_RATE] - 40) / 100, 0, 1)', ('%d', '[HEART_RATE]'), '[HEART_RATE] &lt; 30', NONE),
+    sun=(f'{WX} ? clamp({DEGREE}, 0, 1) : 0', ('%d°', '[WEATHER.TEMPERATURE]'), DRY, NONE),
+    rain=(f'{WX} ? clamp([WEATHER.CHANCE_OF_PRECIPITATION] / 100, 0, 1) : 0', ('%d%%', '[WEATHER.CHANCE_OF_PRECIPITATION]'), DRY, NONE),
     moon=(FULL, ('%d%%', f'round({FULL} * 100)')))
 TITLES = dict(power='Battery', steps='Steps', heart='Heart rate', sun='Temperature', rain='Chance of rain', moon='Moon')
 
@@ -52,8 +53,17 @@ def middle(font_name, size):
     return _mid[font_name] * size
 
 
+class Words:
+    """Words with another form when expr is true: few steps, no reading yet."""
+    def __init__(self, main, expr=None, other=None):
+        self.main, self.expr, self.other = template(*main), expr, other and template(*other)
+
+
 def T(body, x, y, w, fam, size, color, *kids, sp=0, align='CENTER', **kw):
     """Words whose figures have their middle at y. x = the middle (CENTER), the left edge (START) or the right edge (END)."""
+    if isinstance(body, Words):
+        again = lambda b: T(b, x, y, w, fam, size, color, *kids, sp=sp, align=align, **kw)
+        return cond(body.expr, again(body.other), again(body.main), 'form') if body.expr else again(body.main)
     n = FAM[fam]
     h = round(size * 1.6 / 2) * 2
     left = {'CENTER': x - w / 2, 'START': x, 'END': x - w}[align]
@@ -66,7 +76,7 @@ class Sketch(Face):
         self.key = key
         with open(os.path.join(ROOT, 'forge', 'art', key, 'parts.json'), encoding='utf-8') as f:
             d = json.load(f)
-        self.L, self.parts, self.made = d['L'], {p['name']: p for p in d['parts']}, {}
+        self.L, self.X, self.parts, self.made = d['L'], d.get('X', {}), {p['name']: p for p in d['parts']}, {}
         self.clock = 'DIGITAL' if digital else 'ANALOG'
         self.choice('look', 'Colors', [p['n'] for p in self.L])
 
@@ -79,6 +89,9 @@ class Sketch(Face):
             self.made[name] = self.art(name.lower(), im, x=q['x'], y=q['y'], webp=q['webp'])
         return self.made[name]
 
+    def _w(self, rel, s):
+        super()._w(rel, re.sub(r'>\n\s*<', '><', s) if rel.endswith('watchface.xml') else s)  # four colors in each slot make a long text: no indents
+
     def looks(self, fn):
         return Face.pick('look', [group('look', fn(p, n)) for n, p in enumerate(self.L)])
 
@@ -90,18 +103,24 @@ class Sketch(Face):
 
     def gauge(self, sid, own, body, bounds, box=(0, 0, 480, 480), kinds=('RANGED_VALUE', 'SHORT_TEXT', 'EMPTY')):
         """body(look, n, how full, words, sign) draws the slot. The three kinds differ only in where these come from."""
-        fr, words = OWN[own]
+        fr, *words = OWN[own]
         mono = '[COMPLICATION.MONOCHROMATIC_IMAGE]'
-        ways = dict(EMPTY=(fr, words, self.p('ic_' + own)['res']), RANGED_VALUE=(RANGE, ('%s', '[COMPLICATION.TEXT]'), mono), SHORT_TEXT=('1', ('%s', '[COMPLICATION.TEXT]'), mono))
+        ways = dict(EMPTY=(fr, words, self.p('ic_' + own)['res']), RANGED_VALUE=(RANGE, [('%s', '[COMPLICATION.TEXT]')], mono), SHORT_TEXT=('1', [('%s', '[COMPLICATION.TEXT]')], mono))
         return self.slot(sid, TITLES[own], *box, kinds, 'EMPTY', 'EMPTY',
-                         [tag('Complication', a(type=k), self.by_look(lambda p, n: body(p, n, ways[k][0], template(*ways[k][1]), ways[k][2]))) for k in kinds],
+                         [tag('Complication', a(type=k), self.by_look(lambda p, n: body(p, n, ways[k][0], Words(*ways[k][1]), ways[k][2]))) for k in kinds],
                          bounds=bounds, isCustomizable='TRUE')
 
 
-def oval(x, y, w, h=None):
-    """Where a finger finds the slot: an oval round x, y."""
-    h = h or w
-    return f'<BoundingOval x="{round(240 + x - w / 2)}" y="{round(240 + y - h / 2)}" width="{w}" height="{h}"/>'
+# The watch cuts all that a slot draws outside these shapes, and a finger finds the slot by them.
+def room(x, y, w, h):
+    """A box; x, y = its upper left corner on the 480 dial."""
+    return f'<BoundingBox x="{round(x)}" y="{round(y)}" width="{round(w)}" height="{round(h)}"/>'
+
+
+def wedge(a0, a1):
+    """A piece of cake from the middle of the dial to its edge, a0 to a1 degrees clockwise from twelve."""
+    a0 %= 360
+    return f'<BoundingArc centerX="240" centerY="240" width="480" height="480" thickness="480" startAngle="{a0}" endAngle="{a0 + (a1 - a0) % 360}"/>'
 
 
 def icon(res, x, y, s, color, *kids, **kw):
@@ -121,4 +140,15 @@ def two_ways(day, rest, d=0.7):
 
 
 mid = dict(pivotX=0.5, pivotY=0.5)
+_amb = ambient
+ambient = lambda target, value, dur=None, *r, **k: _amb(target, value, min(dur, 1.0) if dur else dur, *r, **k)  # the watch takes one second at most
 wake = lambda target, low, secs=0.9, start=0.0, ease='EASE_OUT': ambient(target, low, secs, start, ease)
+
+
+def at(spr, dx=0, dy=0, *kids, tint=None, o=1.0, **kw):
+    """A part, moved by dx, dy from where it was drawn, in one color."""
+    return image(spr['res'], round(spr['x'] + dx), round(spr['y'] + dy), spr['w'], spr['h'], *kids, tintColor=hexc(tint, o) if tint else None, **kw)
+
+
+def bar(x, y, w, h, color, *kids, **kw):
+    return draw(x, y, w, h, tag('Rectangle', a(x=0, y=0, width=w, height=h), f'<Fill color="{hexc(color)}"/>'), *kids, **kw)

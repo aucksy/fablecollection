@@ -586,9 +586,31 @@ class Look:
             for c in n.findall('Complication'):
                 if c.get('type') == typ and (data or typ == 'EMPTY'):
                     keep, self.env.comp = self.env.comp, data or {}
-                    self.kids(c, m2, d)
+                    lay = np.zeros_like(d)
+                    self.kids(c, m2, lay)
                     self.env.comp = keep
+                    blend(d, lay * self.bounds(n, m2, d.shape), None)
         self.layer(n, m, dst, body)
+
+
+    def bounds(self, n, m, shape):
+        """The watch cuts all that a slot draws outside its Bounding shape (seen in the lab, 25 Dec 2026)."""
+        b = next((k for k in n if k.tag.startswith('Bounding')), None)
+        if b is None:
+            return 1.0
+        g = lambda k, d=0.0: float(b.get(k, d))
+        inv = np.linalg.inv(m if m.shape == (3, 3) else np.vstack([m, [0, 0, 1]]))
+        yy, xx = np.mgrid[0:shape[0], 0:shape[1]] + 0.5
+        x, y = inv[0, 0] * xx + inv[0, 1] * yy + inv[0, 2], inv[1, 0] * xx + inv[1, 1] * yy + inv[1, 2]
+        w, h = g('width'), g('height')
+        if b.tag == 'BoundingArc':
+            r, t = np.hypot(x - g('centerX'), y - g('centerY')), np.degrees(np.arctan2(x - g('centerX'), g('centerY') - y))
+            ok = (np.abs(r - w / 2) <= g('thickness') / 2) & ((t - g('startAngle')) % 360 <= g('endAngle') - g('startAngle'))
+        elif b.tag == 'BoundingOval':
+            ok = ((x - g('x') - w / 2) / (w / 2)) ** 2 + ((y - g('y') - h / 2) / (h / 2)) ** 2 <= 1
+        else:
+            ok = (x >= g('x')) & (x <= g('x') + w) & (y >= g('y')) & (y <= g('y') + h)
+        return ok[..., None].astype(np.float32)
 
 
 def blends(n):

@@ -1,0 +1,213 @@
+{
+"L": [
+{
+"n": "Market",
+"bg": "#2a2036",
+"pale": "#fff6ec",
+"shade": "#1a0f2499",
+"band": "#fff8ee",
+"num": "#2a2036",
+"sec": "#f0605a",
+"c": [
+"#ffbe55",
+"#f5838c",
+"#5cc2ae",
+"#7fb6ee",
+"#b69cee"
+],
+"ink": "#2a2036"
+},
+{
+"n": "Linen",
+"bg": "#5a4c42",
+"pale": "#fdf8f0",
+"shade": "#3a2c2280",
+"band": "#3d3230",
+"num": "#fbf1e2",
+"sec": "#e79a76",
+"c": [
+"#e3b98f",
+"#d99b88",
+"#a9b896",
+"#c9b7a2",
+"#b3aebf"
+],
+"ink": "#3a2d28"
+},
+{
+"n": "Lagoon",
+"bg": "#06303c",
+"pale": "#eefaf6",
+"shade": "#032029a0",
+"band": "#0a3a48",
+"num": "#eafff8",
+"sec": "#ffb48a",
+"c": [
+"#8fe0c0",
+"#ffb79a",
+"#5cc4cc",
+"#7fb0e8",
+"#c6e58a"
+],
+"ink": "#06303c"
+},
+{
+"n": "Rose",
+"bg": "#4a1530",
+"pale": "#fff1f1",
+"shade": "#33081ea0",
+"band": "#fff4f2",
+"num": "#8a1c4c",
+"sec": "#f2759b",
+"c": [
+"#ffb199",
+"#f58cae",
+"#ffc98f",
+"#e39be0",
+"#f7a3a3"
+],
+"ink": "#4a1530"
+}
+],
+"n": "Weave",
+"s": "Silk ribbons cross. The strong color on each ribbon shows how much.",
+"X": {},
+"parts": [
+{
+"name": "ic_power",
+"x": 226,
+"y": 226,
+"w": 28,
+"h": 28,
+"webp": 0
+},
+{
+"name": "ic_heart",
+"x": 226,
+"y": 226,
+"w": 28,
+"h": 28,
+"webp": 0
+},
+{
+"name": "ic_steps",
+"x": 226,
+"y": 226,
+"w": 28,
+"h": 28,
+"webp": 0
+},
+{
+"name": "ic_sun",
+"x": 226,
+"y": 226,
+"w": 28,
+"h": 28,
+"webp": 0
+},
+{
+"name": "ic_rain",
+"x": 226,
+"y": 226,
+"w": 28,
+"h": 28,
+"webp": 0
+},
+{
+"name": "bg0",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 92
+},
+{
+"name": "over0",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 0
+},
+{
+"name": "rest0",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 92
+},
+{
+"name": "bg1",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 92
+},
+{
+"name": "over1",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 0
+},
+{
+"name": "rest1",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 92
+},
+{
+"name": "bg2",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 92
+},
+{
+"name": "over2",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 0
+},
+{
+"name": "rest2",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 92
+},
+{
+"name": "bg3",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 92
+},
+{
+"name": "over3",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 0
+},
+{
+"name": "rest3",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 92
+}
+]
+}

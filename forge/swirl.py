@@ -16,7 +16,7 @@ def slot(i):
                             sprite(f.p('blade'), tintColor=hexc(p['c'][i])), **mid), **mid)
         return two_ways([blade, stack(sign, words, x, y, 'jost6', 27, p['ink'])],
                         [group('edge', sprite(f.p('line'), tintColor=hexc(p['c'][i], .55)), angle=i * 60, **mid), stack(sign, words, x, y, 'jost6', 27, '#a8a4ad')])
-    return f.gauge(i + 1, OWNS[i], body, oval(x - 240, y - 240, 110))
+    return f.gauge(i + 1, OWNS[i], body, wedge(i * 60 - 54, i * 60 + 48))
 
 
 hub = lambda p, n: '\n'.join([
