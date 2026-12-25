@@ -140,7 +140,7 @@ class FaceTest {
                 sheet(photo, shot, "${s.name}$mode")
                 val limit = LIMITS["${s.name}$mode"] ?: if (mode == "") LIMIT_AWAKE else LIMIT_AMBIENT
                 report.append("%-28s %5.2f  %5.2f   +%4.1fs  %d\n".format(Locale.US, s.name + mode, e, limit, late, steps))
-                if (e > limit) bad.add("${s.name}$mode %.2f > %.2f".format(Locale.US, e, limit))
+                if (e.isNaN() || e > limit) bad.add("${s.name}$mode %.2f > %.2f".format(Locale.US, e, limit))
             }
         }
         dim = false
@@ -226,7 +226,7 @@ class FaceTest {
 
     private companion object {
         // Mean difference per channel, 0..255. Edges of text and lines alone give 0.5 to 1.8 between two font renderers.
-        val FIRST = setOf("soleil-0", "soleil-5", "soleil-9", "abyss-1", "Lucent-Swirl")     // Swirl: the numbers came late in the emulator
+        val FIRST = setOf("soleil-0", "soleil-5", "soleil-9", "abyss-1")
         const val LIMIT_AWAKE = 2.1f
         const val LIMIT_AMBIENT = 1f
         val LIMITS = mapOf(
@@ -234,6 +234,8 @@ class FaceTest {
             "Vakt-GT" to 3f, "Vakt-NightWatch" to 3f, "Vakt-One" to 3f, "Vakt-Meridian" to 3f,
             // These two never stand still: the light in the glass turns, the dots go round. The delay is found to half a second.
             "pulse-1" to 5f, "overprint-1" to 5f,
+            // Looked at, 25 Dec 2026: the same pictures. Loop: the big letters stand two dots apart. Betta: hundreds of hair lines.
+            "Lucent-Loop" to 2.5f, "Lucent-Loop~aod" to 2.2f, "Lucent-Betta" to 2.8f, "Lucent-Elixir~aod" to 1.4f,
             // The new faces, held tighter. What is left is the second hand.
             "soleil-0" to 1.3f, "soleil-5" to 1.3f, "soleil-9" to 1.3f, "abyss-1" to 1.3f,
             "soleil-0~aod" to 0.4f, "soleil-5~aod" to 0.4f, "abyss-1~aod" to 0.4f,
