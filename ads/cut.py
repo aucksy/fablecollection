@@ -1,6 +1,7 @@
 """ads.cut: frames + words + music = a film. python ads/cut.py frames/ music/ out/ [reel ...]"""
 import math, os, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
 import cv2
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -34,7 +35,7 @@ def say(img, t, a, b, text, y, size=104, k='head', color=T.IVORY, track=-0.005, 
            light=lambda i, n: ease(0, 1, (t - a - i * slow * 14 / max(14, n)) / .75), rise=lambda i, n: ease(16, 0, (t - a - i * slow * 14 / max(14, n)) / .95))
 
 
-def end(img, t, a, st):
+def end(img, t, a, st, free=True):
     """The last card stands on the dark screen of the watch itself."""
     if t < a:
         return
@@ -49,7 +50,8 @@ def end(img, t, a, st):
     T.line(img, 'LIVING WATCH FACES', cx + 5, cy + 66, 'text', 28, 0.30, T.GOLD, alpha=q)
     q = ease(0, 1, (t - a - 1.0) / .9)
     T.line(img, 'For watches with Wear OS 6', cx, cy + 168, 'text', 27, 0.03, T.IVORY, alpha=.86 * q)
-    T.line(img, 'Free to start. In-app purchases.', cx, cy + 206, 'text', 27, 0.03, T.IVORY, alpha=.86 * q)
+    if free:
+        T.line(img, 'Free to start. In-app purchases.', cx, cy + 206, 'text', 27, 0.03, T.IVORY, alpha=.86 * q)
 
 
 def atelier(img, t, st):
@@ -78,8 +80,96 @@ def close(img, t, st):
 SAY = {'atelier': atelier, 'day': day, 'close': close}
 
 
+# ---------- the film of the store page: the watch, the phone app, the watch ----------
+CUT, BACK = 4.0, 14.0       # the phone stands between these seconds. Its pictures: ads/phone/*.jpg, real screens of the app
+PH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'phone')
+PW, PX, PY = 760, 160, 452
+
+
+@lru_cache(None)
+def screen(n):
+    im = cv2.cvtColor(cv2.imread(os.path.join(PH, n + '.jpg')), cv2.COLOR_BGR2RGB)
+    return cv2.resize(im, (PW, round(im.shape[0] * PW / im.shape[1])), interpolation=cv2.INTER_AREA).astype(np.float32)
+
+
+@lru_cache(None)
+def body():
+    """The empty phone on black: picture, and the mask of its screen."""
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+
+    def rr(x0, y0, x1, y1, r):
+        qx, qy = np.abs(x - (x0 + x1) / 2) - (x1 - x0) / 2 + r, np.abs(y - (y0 + y1) / 2) - (y1 - y0) / 2 + r
+        return np.clip(r - np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) - np.minimum(np.maximum(qx, qy), 0) + .5, 0, 1)[..., None]
+    g = np.exp(-((x - W / 2) ** 2 + (y - 1120) ** 2) / (2 * 430 ** 2))[..., None] * np.array((74, 58, 34), np.float32) * .62 + np.array((8, 8, 10), np.float32)
+    b, h = 14, 1690
+    k = (.34 + .52 * np.abs(np.cos((x - PX) / PW * math.pi)) ** 3)[..., None] * np.array((206, 178, 128), np.float32)
+    m = rr(PX - b, PY - b, PX + PW + b, PY + h + b, 80); g = g * (1 - m) + k * m
+    m = rr(PX - b + 4, PY - b + 4, PX + PW + b - 4, PY + h + b - 4, 76); g = g * (1 - m) + np.array((8, 8, 9), np.float32) * m
+    return g, rr(PX, PY, PX + PW, PY + h, 66)
+
+
+def view(n, y=0.0):
+    """What the phone shows of screen n when it is moved up by y."""
+    s, h = screen(n), H - PY
+    return cv2.warpAffine(s, np.float32([[1, 0, 0], [0, 1, -y]]), (PW, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(8, 8, 8))
+
+
+def phone(t):
+    """t: seconds of the film."""
+    u = t - CUT
+
+    def blend(a, b, at, d=.30):
+        k = ease(0, 1, (u - at) / d)
+        return a * (1 - k) + b * k
+    if u < 3.8:
+        far = screen('home').shape[0] - (H - PY)
+        p = view('home', min(far, 2150) * ease(0, 1, (u - .45) / 3.0))
+        if u > 3.5:
+            p = blend(p, view('look0'), 3.5)
+    elif u < 7.8:
+        p = view('look0')
+        for i, at in enumerate((4.5, 5.5, 6.5)):
+            if u > at:
+                p = blend(p, view(f'look{i + 1}'), at, .25)
+        if u > 7.5:
+            p = blend(p, view('send'), 7.5)
+    else:
+        p = blend(view('send'), view('done'), 8.5, .35)
+    g, m = body()
+    img = g.copy()
+    a = m[PY:, PX:PX + PW]
+    img[PY:, PX:PX + PW] = img[PY:, PX:PX + PW] * (1 - a) + p * a
+    k = 1 + .035 * u / (BACK - CUT)
+    img = cv2.warpAffine(img, np.float32([[k, 0, (1 - k) * W / 2], [0, k, (1 - k) * 1000]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    T.shade(img, H, H - 260, .85)
+    say(img, u, .15, 3.65, 'Try them on your phone.', 300, 82, slow=.045)
+    say(img, u, 3.75, 7.65, 'Choose your colours.', 300, 88, slow=.045)
+    say(img, u, 7.75, 9.98, 'One tap.', 300, 96, slow=.05)
+    return img
+
+
+def store(f, src):
+    t = f / FPS
+    if CUT <= t < BACK:
+        k = ease(0, 1, (t - CUT) / .25) * (1 - ease(0, 1, (t - BACK + .2) / .2))
+        return phone(t) * (.15 + .85 * k)
+    g = f if t < CUT else f - round((BACK - CUT) * FPS)
+    im = cv2.cvtColor(cv2.imread(os.path.join(src, f'atelier-{g:04d}.png')), cv2.COLOR_BGR2RGB)
+    if im.shape[1] != W:
+        im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
+    img, t = T.bloom(im.astype(np.float32)), g / FPS
+    say(img, t, 0.30, 3.75, 'One watch.', 392)
+    say(img, t, 4.00, 9.30, 'Sixty-four faces.', 392)
+    end(img, t, 11.6, shots.REELS['atelier'][0](g), free=False)
+    return img
+
+
 def frame(a):
     name, f, src = a
+    if name == 'store':
+        img = T.grain(store(f, src), f)
+        k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (f / FPS - 24.55) / .4))
+        return np.clip(img * k + .5, 0, 255).astype(np.uint8)
     p = os.path.join(src, f'{name}-{f:04d}.png')
     im = cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB)
     if im.shape[1] != W:
@@ -102,7 +192,7 @@ def film(name, src, mus, out):
     with ProcessPoolExecutor(os.cpu_count()) as ex:
         for f, im in enumerate(ex.map(frame, [(name, f, src) for f in range(n)], chunksize=4)):
             p.stdin.write(im.tobytes())
-            if f % 15 == 7:
+            if f % (n // 30) == 7:
                 tiles.append(cv2.resize(im, (180, 320), interpolation=cv2.INTER_AREA))
             if f in (70, 210, 439):
                 cv2.imwrite(os.path.join(out, f'{name}-{f:04d}.png'), cv2.cvtColor(im, cv2.COLOR_RGB2BGR))

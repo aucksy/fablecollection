@@ -150,7 +150,8 @@ def close(f):
                 top=((0.0, 5.2, 2.6), (0, 0.6, 0), (6.0, 1.6), (1, 1, 1), lerp(3.5, 0.6, end)), low=low(end))
 
 
-REELS = {'atelier': (atelier, 450), 'day': (day, 450), 'close': (close, 450)}
+REELS = {'atelier': (atelier, 450), 'day': (day, 450), 'close': (close, 450),
+         'store': (atelier, 750)}      # the film of the store page: atelier with the phone app in the middle. cut.py puts it together from an earlier run (job.json: again)
 
 
 # ---------- still pictures: name -> (state, width, height) ----------
