@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Elixir</string>
+    <string name="cfg_look">Colors</string>
+    <string name="look_0">Parfum</string>
+    <string name="look_1">Midnight bar</string>
+    <string name="look_2">Citrus</string>
+    <string name="look_3">Violet</string>
+    <string name="slot_1">Heart rate</string>
+    <string name="slot_2">Battery</string>
+    <string name="slot_3">Steps</string>
+    <string name="slot_4">Temperature</string>
+    <string name="slot_5">Chance of rain</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Pebbles</string>
+    <string name="cfg_look">Colors</string>
+    <string name="look_0">River</string>
+    <string name="look_1">Seashell</string>
+    <string name="look_2">Forest</string>
+    <string name="look_3">Berry</string>
+    <string name="slot_1">Steps</string>
+    <string name="slot_2">Chance of rain</string>
+    <string name="slot_3">Heart rate</string>
+    <string name="slot_4">Battery</string>
+    <string name="slot_5">Temperature</string>
+    <string name="slot_6">Moon</string>
+</resources>

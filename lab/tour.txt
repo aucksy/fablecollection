@@ -5,32 +5,29 @@ warm-c | Zz-Probe | | aod=0
 warm-d | Zz-Probe | | aod=0
 warm-e | Zz-Probe | | aod=0
 warm-f | Zz-Probe | | aod=0
-hourglass-0 | Lucent-Hourglass | |
-hourglass-1 | Lucent-Hourglass | look=2 | time=18:25:20 batt=60
-words-0 | Lucent-Words | |
-words-1 | Lucent-Words | look=2 | time=04:45:20 batt=60
-cockpit-0 | Lucent-Cockpit | |
-cockpit-1 | Lucent-Cockpit | look=2 | time=16:20:10 batt=60
-planets-0 | Lucent-Planets | |
-planets-1 | Lucent-Planets | look=2 | time=22:35:20 batt=60
-mixer-0 | Lucent-Mixer | |
-mixer-1 | Lucent-Mixer | look=2 | time=21:40:20 batt=60
-butterfly-0 | Lucent-Butterfly | |
-butterfly-1 | Lucent-Butterfly | look=2 | time=07:12:20 batt=60
-dome-0 | Lucent-Dome | |
-dome-1 | Lucent-Dome | look=2 | time=20:47:10 batt=60
-theatre-e0 | Lucent-Theatre | look=1 | time=09:59:52 aod=0 batt=60 wait=5.6
-theatre-e1 | Lucent-Theatre | look=1 | time=09:59:52 aod=0 batt=60 wait=6.4
-theatre-e2 | Lucent-Theatre | look=1 | time=09:59:52 aod=0 batt=60 wait=7.2
-paper-e0 | Lucent-Paper | look=2 | time=09:59:52 aod=0 batt=60 wait=5.6
-paper-e1 | Lucent-Paper | look=2 | time=09:59:52 aod=0 batt=60 wait=6.4
-paper-e2 | Lucent-Paper | look=2 | time=09:59:52 aod=0 batt=60 wait=7.2
-beach-e0 | Lucent-Beach | look=3 | time=09:59:52 aod=0 batt=60 wait=5.6
-beach-e1 | Lucent-Beach | look=3 | time=09:59:52 aod=0 batt=60 wait=6.4
-beach-e2 | Lucent-Beach | look=3 | time=09:59:52 aod=0 batt=60 wait=7.2
-shutter-e0 | Lucent-Shutter | look=4 | time=09:59:52 aod=0 batt=60 wait=5.6
-shutter-e1 | Lucent-Shutter | look=4 | time=09:59:52 aod=0 batt=60 wait=6.4
-shutter-e2 | Lucent-Shutter | look=4 | time=09:59:52 aod=0 batt=60 wait=7.2
-cablecar-e0 | Lucent-CableCar | look=1 | time=09:59:52 aod=0 batt=60 wait=5.6
-cablecar-e1 | Lucent-CableCar | look=1 | time=09:59:52 aod=0 batt=60 wait=6.4
-cablecar-e2 | Lucent-CableCar | look=1 | time=09:59:52 aod=0 batt=60 wait=7.2
+swirl-0 | Lucent-Swirl | | wait=12
+swirl-1 | Lucent-Swirl | look=1 | time=22:47:20 batt=30 wait=12
+serpent-0 | Lucent-Serpent | | wait=12
+serpent-1 | Lucent-Serpent | look=1 | time=22:47:20 batt=30 wait=12
+sequin-0 | Lucent-Sequin | | wait=12
+sequin-1 | Lucent-Sequin | look=1 | time=22:47:20 batt=30 wait=12
+lantern-0 | Lucent-Lantern | | wait=12
+lantern-1 | Lucent-Lantern | look=1 | time=22:47:20 batt=30 wait=12
+facet-0 | Lucent-Facet | | wait=12
+facet-1 | Lucent-Facet | look=1 | time=22:47:20 batt=30 wait=12
+swirl-3 | Lucent-Swirl | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+columns-3 | Lucent-Columns | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+pebbles-3 | Lucent-Pebbles | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+loop-3 | Lucent-Loop | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+facet-3 | Lucent-Facet | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+aloft-3 | Lucent-Aloft | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+elixir-3 | Lucent-Elixir | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+weave-3 | Lucent-Weave | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+zip-3 | Lucent-Zip | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+insomnia-3 | Lucent-Insomnia | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+midnight-3 | Lucent-Midnight | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+lantern-3 | Lucent-Lantern | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+serpent-3 | Lucent-Serpent | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+sequin-3 | Lucent-Sequin | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+betta-3 | Lucent-Betta | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+raven-3 | Lucent-Raven | look=3 | time=07:36:50 batt=64 wait=10 aod=0

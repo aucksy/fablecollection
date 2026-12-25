@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Swirl</string>
+    <string name="cfg_look">Colors</string>
+    <string name="look_0">Morning</string>
+    <string name="look_1">Night glass</string>
+    <string name="look_2">Sorbet</string>
+    <string name="look_3">Lagoon</string>
+    <string name="slot_1">Battery</string>
+    <string name="slot_2">Steps</string>
+    <string name="slot_3">Heart rate</string>
+    <string name="slot_4">Temperature</string>
+    <string name="slot_5">Chance of rain</string>
+    <string name="slot_6">Moon</string>
+</resources>

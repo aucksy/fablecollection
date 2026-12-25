@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Raven</string>
+    <string name="cfg_look">Colors</string>
+    <string name="look_0">Oil</string>
+    <string name="look_1">Phoenix</string>
+    <string name="look_2">Peacock</string>
+    <string name="look_3">Champagne</string>
+    <string name="slot_1">Battery</string>
+    <string name="slot_2">Steps</string>
+</resources>

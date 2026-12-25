@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Weave</string>
+    <string name="cfg_look">Colors</string>
+    <string name="look_0">Market</string>
+    <string name="look_1">Linen</string>
+    <string name="look_2">Lagoon</string>
+    <string name="look_3">Rose</string>
+    <string name="slot_1">Battery</string>
+    <string name="slot_2">Heart rate</string>
+    <string name="slot_3">Steps</string>
+    <string name="slot_4">Temperature</string>
+    <string name="slot_5">Chance of rain</string>
+</resources>

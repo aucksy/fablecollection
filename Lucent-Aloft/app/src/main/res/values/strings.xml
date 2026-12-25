@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Aloft</string>
+    <string name="cfg_look">Colors</string>
+    <string name="look_0">First light</string>
+    <string name="look_1">Dusk</string>
+    <string name="look_2">Mint sky</string>
+    <string name="look_3">Lavender</string>
+    <string name="slot_1">Heart rate</string>
+    <string name="slot_2">Temperature</string>
+    <string name="slot_3">Steps</string>
+    <string name="slot_4">Chance of rain</string>
+    <string name="slot_5">Battery</string>
+</resources>
