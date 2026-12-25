@@ -166,6 +166,14 @@ def lit_hand(name, deg, spr, off=(3, 5), **amb):
     return shadow, spin(name, deg, *parts)
 
 
+def sideways(path):
+    """Google's checker of pushed faces cannot read a WebP whose transparency is written sideways, except when the picture is a square."""
+    with open(path, 'rb') as f:
+        b = f.read()
+    at = b.find(b'ALPH')
+    return b[12:16] == b'VP8X' and at > 0 and b[at + 8] >> 2 & 3 in (1, 2) and b[24:27] != b[27:30]
+
+
 class Face:
     def __init__(self, series, name, label, blurb, themes=None):
         self.series, self.name, self.label, self.blurb = series, name, label, blurb
@@ -259,7 +267,12 @@ class Face:
         for n, im in self.images.items():
             if n in used:
                 p = os.path.join(main, 'res', 'drawable-nodpi', n)
-                im.save(p + '.webp', quality=self.webp[n], method=self.effort) if n in self.webp else im.save(p + '.png', optimize=True)
+                if n in self.webp:
+                    im.save(p + '.webp', quality=self.webp[n], method=self.effort)
+                    if not sideways(p + '.webp'):
+                        continue
+                    os.remove(p + '.webp')
+                im.save(p + '.png', optimize=True)
         for f in sorted(set(re.findall(r'family="([^"]+)"', xml)) - {'SYNC_TO_DEVICE'}):
             shutil.copy(font(f), os.path.join(main, 'res', 'font', f + '.ttf'))
         if preview is None:  # the preview is always a drawing of the real scene, never separate art
