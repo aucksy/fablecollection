@@ -78,6 +78,7 @@ class Sketch(Face):
             d = json.load(f)
         self.L, self.X, self.parts, self.made = d['L'], d.get('X', {}), {p['name']: p for p in d['parts']}, {}
         self.clock = 'DIGITAL' if digital else 'ANALOG'
+        self.effort = 4  # these pictures are large and soft: 6 takes minutes and saves nothing
         self.choice('look', 'Colors', [p['n'] for p in self.L])
 
     def p(self, name):
@@ -152,3 +153,40 @@ def at(spr, dx=0, dy=0, *kids, tint=None, o=1.0, **kw):
 
 def bar(x, y, w, h, color, *kids, **kw):
     return draw(x, y, w, h, tag('Rectangle', a(x=0, y=0, width=w, height=h), f'<Fill color="{hexc(color)}"/>'), *kids, **kw)
+
+
+# ---------- After Dark: two numbers beside their signs, on black ----------
+GREY, DIM, NIGHT = '#9b98a3', '#77747f', '#dcd9e2'  # always-on: numbers, signs, time
+H = '([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])'
+ONE = f'{H} &lt; 10'  # an hour of one figure
+FIGURES = [f'floor({H} / 10)', f'{H} % 10', 'floor([MINUTE] / 10)', '[MINUTE] % 10']
+
+
+def figure(i, fn):
+    """The drawing fn(0..9) of figure i of the time: 0, 1 = hour, 2, 3 = minute. An hour of one figure has no figure 0."""
+    ds = range(0 if i else 1, 10)
+    return tag('Condition', '', tag('Expressions', '', *[f'<Expression name="d{d}">{FIGURES[i]} == {d}</Expression>' for d in ds]), *[tag('Compare', a(expression=f'd{d}'), fn(d)) for d in ds])
+
+
+def beside(res, words, x, y, size, ink, soft, w=78):
+    """The sign on the left, the number on the right; x, y = the middle of both on the 480 dial."""
+    k = size * .82
+    left = x - (size * 2.0 + k + 5) / 2
+    return icon(res, left + k / 2, y, k, soft) + '\n' + T(words, left + k + 5, y, w, 'jost6', size, ink, align='START')
+
+
+def pair(f, spots, size, ink='#ffffff', w=78):
+    """The two slots of a dark face. spots = (x, y, colour of the sign in a look) from the middle of the dial."""
+    out = []
+    for i, (x, y, soft) in enumerate(spots):
+        x, y = x + 240, y + 240
+        body = lambda p, n, fr, words, sign: two_ways([beside(sign, words, x, y, size, ink, soft(p), w)], [beside(sign, words, x, y, size, GREY, DIM, w)])
+        wide = size * 2.0 + size * .82 + 5
+        out.append(f.gauge(i + 1, ('power', 'steps')[i], body, room(x - wide / 2 - 6, y - size * .8, wide + 14, size * 1.6)))
+    return out
+
+
+def fblend(c, d, k):
+    """The colour between c and d."""
+    c, d = c.lstrip('#'), d.lstrip('#')
+    return '#' + ''.join(f'{round(int(c[i:i + 2], 16) * (1 - k) + int(d[i:i + 2], 16) * k):02x}' for i in (0, 2, 4))

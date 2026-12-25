@@ -5,19 +5,24 @@ warm-c | Zz-Probe | | aod=0
 warm-d | Zz-Probe | | aod=0
 warm-e | Zz-Probe | | aod=0
 warm-f | Zz-Probe | | aod=0
-swirl-0 | Lucent-Swirl | | 
-swirl-1 | Lucent-Swirl | look=1 | time=22:47:20 batt=30
-columns-0 | Lucent-Columns | | 
-columns-1 | Lucent-Columns | look=1 | time=22:47:20 batt=30
-pebbles-0 | Lucent-Pebbles | | 
-pebbles-1 | Lucent-Pebbles | look=1 | time=22:47:20 batt=30
-loop-0 | Lucent-Loop | | 
-loop-1 | Lucent-Loop | look=1 | time=22:47:20 batt=30
+arcs-a | Zz-ArcsA | | aod=0
+arcs-b | Zz-ArcsB | | aod=0
+arcs-c | Zz-ArcsC | | aod=0
 facet-0 | Lucent-Facet | | 
 facet-1 | Lucent-Facet | look=1 | time=22:47:20 batt=30
-elixir-0 | Lucent-Elixir | | 
-elixir-1 | Lucent-Elixir | look=1 | time=22:47:20 batt=30
-weave-0 | Lucent-Weave | | 
-weave-1 | Lucent-Weave | look=1 | time=22:47:20 batt=30
-aloft-0 | Lucent-Aloft | | 
-aloft-1 | Lucent-Aloft | look=1 | time=22:47:20 batt=30
+zip-0 | Lucent-Zip | | 
+zip-1 | Lucent-Zip | look=1 | time=22:47:20 batt=30
+insomnia-0 | Lucent-Insomnia | | 
+insomnia-1 | Lucent-Insomnia | look=1 | time=22:47:20 batt=30
+midnight-0 | Lucent-Midnight | | 
+midnight-1 | Lucent-Midnight | look=1 | time=22:47:20 batt=30
+lantern-0 | Lucent-Lantern | | 
+lantern-1 | Lucent-Lantern | look=1 | time=22:47:20 batt=30
+serpent-0 | Lucent-Serpent | | 
+serpent-1 | Lucent-Serpent | look=1 | time=22:47:20 batt=30
+sequin-0 | Lucent-Sequin | | 
+sequin-1 | Lucent-Sequin | look=1 | time=22:47:20 batt=30
+betta-0 | Lucent-Betta | | 
+betta-1 | Lucent-Betta | look=1 | time=22:47:20 batt=30
+raven-0 | Lucent-Raven | | 
+raven-1 | Lucent-Raven | look=1 | time=22:47:20 batt=30

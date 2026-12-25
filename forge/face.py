@@ -173,7 +173,7 @@ class Face:
         self.pkg = f'com.{series.lower()}.{name.lower()}'
         self.strings = {'app_name': f'{series} · {label}'}
         self.images, self.config, self.slots = {}, [], []
-        self.webp = {}
+        self.webp, self.effort = {}, 6
         self.clock = 'ANALOG'
 
     # ----- art -----
@@ -259,7 +259,7 @@ class Face:
         for n, im in self.images.items():
             if n in used:
                 p = os.path.join(main, 'res', 'drawable-nodpi', n)
-                im.save(p + '.webp', quality=self.webp[n], method=6) if n in self.webp else im.save(p + '.png', optimize=True)
+                im.save(p + '.webp', quality=self.webp[n], method=self.effort) if n in self.webp else im.save(p + '.png', optimize=True)
         for f in sorted(set(re.findall(r'family="([^"]+)"', xml)) - {'SYNC_TO_DEVICE'}):
             shutil.copy(font(f), os.path.join(main, 'res', 'font', f + '.ttf'))
         if preview is None:  # the preview is always a drawing of the real scene, never separate art

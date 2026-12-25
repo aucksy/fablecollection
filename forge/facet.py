@@ -4,6 +4,9 @@ from glance import *
 f = Sketch('facet', 'Facet', 'Facet', 'A cut gem. Light fills each side as its number grows.')
 OWNS = ['power', 'steps', 'heart', 'sun', 'rain', 'moon']
 
+# each box holds one side of the gem, and no sign of another side
+SIDE = [room(100, 0, 280, 140), room(284, 0, 196, 240), room(284, 240, 196, 240), room(100, 340, 280, 140), room(0, 240, 196, 240), room(0, 0, 196, 240)]
+
 
 def part(name, *kids, tint=None, o=1.0, **kw):
     q = f.p(name)
@@ -22,7 +25,7 @@ def slot(i):
                     part('shine', sway('alpha', 150, 255, [2, 3, 5][i % 3])), part('shine2', sway('alpha', 0, 120, [3, 5, 2][i % 3])), x=0, y=0, w=272, h=240)
         side = group('side', lit, group('line', transform('alpha', f'({fr}) &gt; 0.97 ? 0 : 150'), big(part('rim')), w=272, h=240), angle=i * 60, **foot)
         return two_ways([side, stack(sign, words, x, y, 'jost6', 27, p['on'])], [stack(sign, words, x, y, 'jost6', 27, '#a5a3ac')])
-    return f.gauge(i + 1, OWNS[i], body, wedge(i * 60 - 30, i * 60 + 30))
+    return f.gauge(i + 1, OWNS[i], body, SIDE[i])  # boxes: a real watch cuts wrong with a wedge
 
 
 edges = lambda p, n: '\n'.join(group('edge', part('edge', tint=c, o=.5), angle=i * 60, x=104, y=0, w=272, h=240, pivotX=0.5, pivotY=1) for i, c in enumerate(p['c']))

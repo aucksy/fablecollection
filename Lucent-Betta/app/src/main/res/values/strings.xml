@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lucent · Betta</string>
+    <string name="cfg_look">Colors</string>
+    <string name="look_0">Coral and blue</string>
+    <string name="look_1">Violet and mint</string>
+    <string name="look_2">Gold</string>
+    <string name="look_3">Sea</string>
+    <string name="slot_1">Battery</string>
+    <string name="slot_2">Steps</string>
+</resources>
