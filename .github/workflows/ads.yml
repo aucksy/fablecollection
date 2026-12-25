@@ -64,7 +64,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: music, path: music }
       - run: pip install -q numpy pillow opencv-python-headless; sudo apt-get install -yqq ffmpeg >/dev/null; ls frames | wc -l; python ads/cut.py frames music films $(python ads/plan.py names)
-      - run: python ads/cards.py frames films/cards; mkdir -p stills; cp frames/c[0-9].png frames/d[0-9]-*.png stills/ 2>/dev/null || true
+      - run: python ads/cards.py frames films/cards; mkdir -p stills; cp frames/c[0-9].png frames/d[0-9]-*.png frames/s-*.png frames/b-*.png stills/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         with: { name: stills, path: stills, retention-days: 30, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
