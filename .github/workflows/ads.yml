@@ -8,7 +8,7 @@ concurrency: { group: '${{ github.ref }}', cancel-in-progress: true }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { shards: '${{ steps.p.outputs.shards }}', film: '${{ steps.p.outputs.film }}', music: '${{ steps.p.outputs.music }}', again: '${{ steps.p.outputs.again }}', new: '${{ steps.p.outputs.new }}' }
+    outputs: { shards: '${{ steps.p.outputs.shards }}', film: '${{ steps.p.outputs.film }}', music: '${{ steps.p.outputs.music }}', again: '${{ steps.p.outputs.again }}', new: '${{ steps.p.outputs.new }}', over: '${{ steps.p.outputs.over }}' }
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -66,6 +66,9 @@ jobs:
         with: { pattern: 'frames-*', path: fresh, merge-multiple: true }
       - if: ${{ needs.plan.outputs.new != '' }}
         run: ls fresh | wc -l; ls fresh | head -3; for f in fresh/*; do test -f "frames/$(basename "$f")" || exit 1; done; cp fresh/* frames/
+      - if: ${{ needs.plan.outputs.over != '' }}
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: for r in ${{ needs.plan.outputs.over }}; do gh run download $r -p 'frames-*' -D over/$r || exit 1; for f in over/$r/*/*; do cp "$f" frames/; done; done
       - uses: actions/download-artifact@v4
         with: { name: music, path: music }
       - run: pip install -q numpy pillow opencv-python-headless; sudo apt-get install -yqq ffmpeg >/dev/null; ls frames | wc -l; python ads/cut.py frames music films $(python ads/plan.py names)

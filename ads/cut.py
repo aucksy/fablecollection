@@ -50,7 +50,7 @@ def end(img, t, a, st, free=True, move=(0, 0)):
     q = ease(0, 1, (t - a - .7) / .9)
     T.line(img, 'LIVING WATCH FACES', cx + 5, cy + 66, 'text', 28, 0.30, T.GOLD, alpha=q)
     q = ease(0, 1, (t - a - 1.0) / .9)
-    T.line(img, 'For watches with Wear OS 6', cx, cy + 168, 'text', 27, 0.03, T.IVORY, alpha=.86 * q)
+    T.line(img, 'For watches with Wear OS 6 or later', cx, cy + 168, 'text', 27, 0.03, T.IVORY, alpha=.86 * q)
     if free:
         T.line(img, 'Free to start. In-app purchases.', cx, cy + 206, 'text', 27, 0.03, T.IVORY, alpha=.86 * q)
 

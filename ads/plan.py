@@ -20,6 +20,7 @@ if a is None:
     print('new=' + ('1' if J.get('again') and work else ''))
     print('film=' + ('1' if J.get('reels') and not any('frames' in r for r in J['reels']) else '0'))
     print('again=' + str(J.get('again', '')))
+    print('over=' + ' '.join(map(str, J.get('over', []))))      # later runs whose pictures go over the ones of 'again', in this order
     print('music=' + ('1' if J.get('music') else '0'))
 elif a == 'names':
     print(' '.join(r['name'] for r in J.get('reels', [])))
