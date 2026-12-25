@@ -192,15 +192,15 @@ def atelier(P, more=0, end='A'):
         if end == 'B' and i >= n:        # one long chord under it, in the same place as the strings before it, coming in while they go
             if i == n:
                 for q in N(top)[-2:]:
-                    m.add(t0 - .35, P['violins'].note(q + 12, 4.4, .5, attack=.9, release=1.2), lift * .85, .35, .7)
-                m.add(t0 - .35, P['cello'].note(r + 12, 4.4, .5, attack=.9, release=1.2), lift * 1.1, -.35, .5)
+                    m.add(t0 - .35, P['violins'].note(q + 12, 6.0, .5, attack=.9, release=1.2), lift * .85, .35, .7)
+                m.add(t0 - .35, P['cello'].note(r + 12, 6.0, .5, attack=.9, release=1.2), lift * 1.1, -.35, .5)
             continue
         slow = 1.0 if i == n - 1 and end == 'B' else .5
         for q in N(top)[-2:]:
             m.add(t0, P['violins'].note(q + 12, 2.0, .5, attack=.5, release=slow), lift * .85, .35, .7)
         m.add(t0, P['cello'].note(r + 12, 2.0, .5, attack=.35, release=slow), lift * 1.1, -.35, .5)
     walk = [(0, 0, 16000), (10, 0, 16000), (12, -3.5, 7000), (14, -9.5, 3000), (16, -19, 1300), (17.3, -34, 700), (17.95, -62, 500)] if end == 'A' else \
-           [(0, 0, 16000), (11.5, 0, 16000), (13.5, -2, 9000), (15.5, -9, 4000), (17, -23, 1800), (17.95, -60, 900)]
+           [(0, 0, 16000), (11.5, 0, 16000), (13.5, -3, 9000), (15, -8, 5000), (16.2, -15, 2800), (17.2, -27, 1600), (17.95, -60, 900)]
     return m.out(2.8, 1.2, .42, .5, walk=[(t + (z if t else 0), d, c) for t, d, c in walk])
 
 
