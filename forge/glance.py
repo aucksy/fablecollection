@@ -112,16 +112,10 @@ class Sketch(Face):
                          bounds=bounds, isCustomizable='TRUE')
 
 
-# The watch cuts all that a slot draws outside these shapes, and a finger finds the slot by them.
+# The watch cuts all that a slot draws outside this box, and a finger finds the slot by it. (With a BoundingArc it cuts wrong: lab, 25 Dec 2026.)
 def room(x, y, w, h):
     """A box; x, y = its upper left corner on the 480 dial."""
     return f'<BoundingBox x="{round(x)}" y="{round(y)}" width="{round(w)}" height="{round(h)}"/>'
-
-
-def wedge(a0, a1):
-    """A piece of cake from the middle of the dial to its edge, a0 to a1 degrees clockwise from twelve."""
-    a0 %= 360
-    return f'<BoundingArc centerX="240" centerY="240" width="480" height="480" thickness="480" startAngle="{a0}" endAngle="{a0 + (a1 - a0) % 360}"/>'
 
 
 def icon(res, x, y, s, color, *kids, **kw):

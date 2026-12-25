@@ -17,7 +17,7 @@ def tail(name):
 def day(p, n):
     q = f.p('tongue')
     tongue = at(q, 0, -199, glide('scaleX', '[SECOND] % 4 == 1 ? 1 : 0.02', .18, 'EASE_OUT'), tint=p['tongue'], pivotX=round((240 - q['x']) / q['w'], 3), pivotY=.5)
-    return group('snake', fade(), tail(f'tail{n}_'), group('body', transform('angle', MIN_DEG), tongue, sprite(f.p(f'snake{n}')), **mid),
+    return group('snake', fade(), bar(0, 0, 480, 480, '#000000'), tail(f'tail{n}_'), group('body', transform('angle', MIN_DEG), tongue, sprite(f.p(f'snake{n}')), **mid),
                  *[image(f.p('glint')['res'], 190, 190, 100, 100, *[glide(t, f'190 + 182 * {fn}(rad({i * 180} - {NEXT} * 6))') for t, fn in (('x', 'sin'), ('y', 'cos'))], blendMode='OVERLAY') for i in (0, 1)])
 
 

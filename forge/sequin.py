@@ -14,7 +14,7 @@ def time_(name):
     return out
 
 
-day = lambda p, n: group('sequins', fade(), sprite(f.p(f'black{n}')), at(f.p('sweep'), 0, 0, STROKE, tint=p['r'], o=.13),
+day = lambda p, n: group('sequins', fade(), sprite(f.p(f'black{n}')), at(f.p('sweep'), 0, 0, STROKE, tint=p['r'], o=.06),
                          group('figures', group('mask', *time_('n'), renderMode='MASK'), group('shine', sprite(f.p(f'color{n}')), sprite(f.p('shim0'), sway('alpha', 255, 90, 3)), sprite(f.p('shim1'), sway('alpha', 60, 255, 2)), at(f.p('sweep'), 0, 0, STROKE, blendMode='OVERLAY'))))
 scene = [f.looks(day), group('timeRest', awake(), *time_('o'), alpha=0), *pair(f, [(-176, 0, lambda p: p['c'][0]), (176, 0, lambda p: p['c'][-1])], 22, w=66)]
 f.write('\n'.join(scene), look=0)

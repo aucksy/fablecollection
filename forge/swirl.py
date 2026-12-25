@@ -2,6 +2,8 @@
 from glance import *
 
 f = Sketch('swirl', 'Swirl', 'Swirl', 'Six blades of colored glass. Each blade grows with its number.')
+# the box of each open blade outside the hub; no box holds a number of another blade
+BLADE = [room(152, 8, 202, 164), room(282, 77, 181, 181), room(270, 228, 189, 204), room(126, 308, 202, 164), room(17, 221, 181, 182), room(21, 48, 191, 204)]
 OWNS = ['power', 'steps', 'heart', 'sun', 'rain', 'moon']
 
 
@@ -16,7 +18,7 @@ def slot(i):
                             sprite(f.p('blade'), tintColor=hexc(p['c'][i])), **mid), **mid)
         return two_ways([blade, stack(sign, words, x, y, 'jost6', 27, p['ink'])],
                         [group('edge', sprite(f.p('line'), tintColor=hexc(p['c'][i], .55)), angle=i * 60, **mid), stack(sign, words, x, y, 'jost6', 27, '#a8a4ad')])
-    return f.gauge(i + 1, OWNS[i], body, wedge(i * 60 - 54, i * 60 + 48))
+    return f.gauge(i + 1, OWNS[i], body, BLADE[i])
 
 
 hub = lambda p, n: '\n'.join([
