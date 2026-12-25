@@ -1,49 +1,18 @@
-# every face on four other sizes of screen
-abyss | Lucent-Abyss | |
-beach | Lucent-Beach | |
-bloc | Lucent-Bloc | |
-blossom | Lucent-Blossom | |
-butterfly | Lucent-Butterfly | |
-cablecar | Lucent-CableCar | |
-circuit | Lucent-Circuit | |
-city | Lucent-City | |
-cockpit | Lucent-Cockpit | |
-dome | Lucent-Dome | |
-dominoes | Lucent-Dominoes | |
-filament | Lucent-Filament | |
-gt | Lucent-GT | |
-garden | Lucent-Garden | |
-horizon | Lucent-Horizon | |
-hourglass | Lucent-Hourglass | |
-kintsugi | Lucent-Kintsugi | |
-magnolia | Lucent-Magnolia | |
-map | Lucent-Map | |
-meter | Lucent-Meter | |
-mixer | Lucent-Mixer | |
-necklace | Lucent-Necklace | |
-orbit | Lucent-Orbit | |
-overprint | Lucent-Overprint | |
-pace | Lucent-Pace | |
-paper | Lucent-Paper | |
-pearls | Lucent-Pearls | |
-pendulums | Lucent-Pendulums | |
-planets | Lucent-Planets | |
-poise | Lucent-Poise | |
-pulse | Lucent-Pulse | |
-radio | Lucent-Radio | |
-record | Lucent-Record | |
-ribbon | Lucent-Ribbon | |
-scales | Lucent-Scales | |
-sector | Lucent-Sector | |
-selene | Lucent-Selene | |
-sextant | Lucent-Sextant | |
-shutter | Lucent-Shutter | |
-soleil | Lucent-Soleil | |
-summit | Lucent-Summit | |
-tape | Lucent-Tape | |
-theatre | Lucent-Theatre | |
-tourbillon | Lucent-Tourbillon | |
-velvet | Lucent-Velvet | |
-water | Lucent-Water | |
-wheels | Lucent-Wheels | |
-words | Lucent-Words | |
+bloc-1 | Lucent-Bloc | | wait=12
+bloc-2 | Lucent-Bloc | | wait=12
+bloc-3 | Lucent-Bloc | | wait=12
+city-1 | Lucent-City | | wait=12
+city-2 | Lucent-City | | wait=12
+city-3 | Lucent-City | | wait=12
+pace-1 | Lucent-Pace | | wait=12
+pace-2 | Lucent-Pace | | wait=12
+pace-3 | Lucent-Pace | | wait=12
+summit-1 | Lucent-Summit | | wait=12
+summit-2 | Lucent-Summit | | wait=12
+summit-3 | Lucent-Summit | | wait=12
+pendulums-1 | Lucent-Pendulums | | wait=12
+pendulums-2 | Lucent-Pendulums | | wait=12
+pendulums-3 | Lucent-Pendulums | | wait=12
+water-1 | Lucent-Water | | wait=12
+water-2 | Lucent-Water | | wait=12
+water-3 | Lucent-Water | | wait=12
