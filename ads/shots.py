@@ -151,7 +151,7 @@ def close(f):
 
 
 REELS = {'atelier': (atelier, 450), 'day': (day, 450), 'close': (close, 450),
-         'store': (atelier, 750)}      # the film of the store page: atelier with the phone app in the middle. cut.py puts it together from an earlier run (job.json: again)
+         'store': (atelier, 750), 'wide': (atelier, 750)}      # the film of the store page: atelier with the phone app in the middle. cut.py puts it together from an earlier run (job.json: again)
 
 
 # ---------- still pictures: name -> (state, width, height) ----------
