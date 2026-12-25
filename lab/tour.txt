@@ -3,31 +3,19 @@ warm-a | Zz-Probe | | aod=0
 warm-b | Zz-Probe | | aod=0
 warm-c | Zz-Probe | | aod=0
 warm-d | Zz-Probe | | aod=0
-warm-e | Zz-Probe | | aod=0
-warm-f | Zz-Probe | | aod=0
-swirl-0 | Lucent-Swirl | | wait=12
-swirl-1 | Lucent-Swirl | look=1 | time=22:47:20 batt=30 wait=12
-serpent-0 | Lucent-Serpent | | wait=12
-serpent-1 | Lucent-Serpent | look=1 | time=22:47:20 batt=30 wait=12
-sequin-0 | Lucent-Sequin | | wait=12
-sequin-1 | Lucent-Sequin | look=1 | time=22:47:20 batt=30 wait=12
-lantern-0 | Lucent-Lantern | | wait=12
-lantern-1 | Lucent-Lantern | look=1 | time=22:47:20 batt=30 wait=12
-facet-0 | Lucent-Facet | | wait=12
-facet-1 | Lucent-Facet | look=1 | time=22:47:20 batt=30 wait=12
-swirl-3 | Lucent-Swirl | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-columns-3 | Lucent-Columns | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-pebbles-3 | Lucent-Pebbles | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-loop-3 | Lucent-Loop | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-facet-3 | Lucent-Facet | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-aloft-3 | Lucent-Aloft | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-elixir-3 | Lucent-Elixir | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-weave-3 | Lucent-Weave | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-zip-3 | Lucent-Zip | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-insomnia-3 | Lucent-Insomnia | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-midnight-3 | Lucent-Midnight | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-lantern-3 | Lucent-Lantern | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-serpent-3 | Lucent-Serpent | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-sequin-3 | Lucent-Sequin | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-betta-3 | Lucent-Betta | look=3 | time=07:36:50 batt=64 wait=10 aod=0
-raven-3 | Lucent-Raven | look=3 | time=07:36:50 batt=64 wait=10 aod=0
+swirl-2 | Lucent-Swirl | look=2 | time=10:58:33 wait=10
+columns-2 | Lucent-Columns | look=2 | time=10:58:33 wait=10
+pebbles-2 | Lucent-Pebbles | look=2 | time=10:58:33 wait=10
+loop-2 | Lucent-Loop | look=2 | time=10:58:33 wait=10
+facet-2 | Lucent-Facet | look=2 | time=10:58:33 wait=10
+aloft-2 | Lucent-Aloft | look=2 | time=10:58:33 wait=10
+elixir-2 | Lucent-Elixir | look=2 | time=10:58:33 wait=10
+weave-2 | Lucent-Weave | look=2 | time=10:58:33 wait=10
+zip-2 | Lucent-Zip | look=2 | time=10:58:33 wait=10
+insomnia-2 | Lucent-Insomnia | look=2 | time=10:58:33 wait=10
+midnight-2 | Lucent-Midnight | look=2 | time=10:58:33 wait=10
+lantern-2 | Lucent-Lantern | look=2 | time=10:58:33 wait=10
+serpent-2 | Lucent-Serpent | look=2 | time=10:58:33 wait=10
+sequin-2 | Lucent-Sequin | look=2 | time=10:58:33 wait=10
+betta-2 | Lucent-Betta | look=2 | time=10:58:33 wait=10
+raven-2 | Lucent-Raven | look=2 | time=10:58:33 wait=10
