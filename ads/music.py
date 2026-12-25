@@ -106,7 +106,7 @@ class Mix:
         self.dry[a:a + len(y)] += y * g
         self.wet[a:a + len(y)] += y * g * room
 
-    def out(self, decay=2.6, drive=1.0, deep=1.0, air=0.0, fade=1.6):
+    def out(self, decay=2.6, drive=1.0, deep=1.0, air=0.0, fade=1.6, walk=None):
         r = np.random.default_rng(3)
         n = int(decay * 1.4 * SR)
         t = np.arange(n) / SR
@@ -125,6 +125,15 @@ class Mix:
         y = y - (1 - deep) * lo + air * hi
         y /= np.abs(y).max()
         y = np.tanh(y * drive) / np.tanh(drive)
+        if walk:        # the music walks away: a line of (second, dB, highest tone), with no step in it
+            t = np.arange(len(y)) / SR
+            T, D, C = (np.array(v, float) for v in zip(*walk))
+            out = np.zeros_like(y)
+            for i, c in enumerate(C):
+                w = np.interp(t, T, np.eye(len(T))[i])[:, None]
+                out += w * (y if c >= 16000 else signal.sosfiltfilt(signal.butter(1, c, 'low', fs=SR, output='sos'), y, axis=0))
+            y = out * (10 ** (np.interp(t, T, D) / 20))[:, None]
+            fade = .3
         k = int(fade * SR)
         y[-k:] *= (np.cos(np.linspace(0, math.pi, k)) * .5 + .5)[:, None]
         return y
@@ -153,52 +162,46 @@ N = lambda s: [midi(x) for x in s.split()]
 MORE = [('G1', 'Bb3 D4 F4 A4'), ('A1', 'G3 C4 E4 B4'), ('F1', 'A3 C4 E4 G4'), ('D2', 'A3 C4 E4 F4'), ('Bb1', 'A3 D4 F4 C5')]
 
 
-def atelier(P, more=0):
-    """120 a minute. A deep slow house pulse, plucked bass, veiled piano, strings that open. more = bars of two seconds put in after the second bar."""
+def atelier(P, more=0, end='A'):
+    """120 a minute. A deep slow house pulse, plucked bass, veiled piano, strings that open. more = bars of two seconds put in after the second bar.
+    The name comes at 11.6 + z. end A: the same beat goes on and walks away into the dark. end B: it comes home, and the parts leave one by one. Neither has a new hit or a stop."""
     z = 2.0 * more
-    m = Mix(17 + int(z))
-    for k in range(24 + 4 * more):
-        m.add(k * .5, boom(47, .42), .62, 0, .03)
+    m = Mix(18 + int(z))
+    home = 12 + z
+    stay = lambda t: 1.0 if end == 'A' or t < home - 1 else .80 ** ((t - home + 1) / .5)     # how much of the beat is still there
+    for k in range(36 + 4 * more):
+        t0 = k * .5
+        m.add(t0, boom(47, .42), .62 * stay(t0), 0, .03)
         for j, v in enumerate((.35, .16, .8, .2)):
             if k > 1 or j == 2:
-                m.add(k * .5 + j * .125 + (.012 if j % 2 else 0), tick(8200, .010 if j != 2 else .024, k * 4 + j), v * .22, .25, .08)
-    for k in range(4, 24 + 4 * more, 2):
-        m.add(k * .5 + .5, tick(2300, .030, 90 + k), .28, -.1, .35)
+                m.add(t0 + j * .125 + (.012 if j % 2 else 0), tick(8200, .010 if j != 2 else .024, k * 4 + j), v * .22 * stay(t0), .25, .08)
+    for k in range(4, 36 + 4 * more, 2):
+        m.add(k * .5 + .5, tick(2300, .030, 90 + k), .28 * stay(k * .5) ** 1.5, -.1, .35)
     ch = [('D2', 'A3 C4 E4 F4'), ('Bb1', 'A3 D4 F4 C5'), ('G1', 'Bb3 D4 F4 A4'), ('A1', 'G3 C4 E4 B4'), ('D2', 'A3 C4 E4 F4 A4'), ('Bb1', 'A3 D4 F4 C5')]
     ch[2:2] = MORE[:more]
+    n = len(ch)
+    ch += [('G1', 'Bb3 D4 F4 A4'), ('A1', 'G3 C4 E4 A4'), ('D2', 'A3 C4 E4 F4 A4')] if end == 'A' else [('D2', 'A3 C4 E4 A4 C5')] * 3
     for i, (root, top) in enumerate(ch):
         t0, r = i * 2.0, midi(root)
-        if t0 < 12 + z:
-            for b, up, v in ((0, 0, .9), (.75, 0, .6), (1.0, 12, .55), (1.625, 7, .6)):
-                if t0 + b < 11.95 + z:
-                    m.add(t0 + b, P['bass'].note(r + up, .32, v), .72, 0, .06)
-            for b, v in ((.25, .55), (1.0, .42), (1.375, .50)):
-                if t0 + b < 11.95 + z:
-                    for j, q in enumerate(N(top)):
-                        m.add(t0 + b + j * .006, lowpass(P['piano'].note(q, .22, v, release=.18), 3400), .42, (j - 1.5) * .22, .42)
-        dur = 2.0
-        lift = .22 + .05 * i * 6 / (6 + more)
+        for b, up, v in ((0, 0, .9), (.75, 0, .6), (1.0, 12, .55), (1.625, 7, .6)):
+            m.add(t0 + b, P['bass'].note(r + up, .32, v), .72 * stay(t0 + b), 0, .06)
+        for b, v in ((.25, .55), (1.0, .42), (1.375, .50)):
+            for j, q in enumerate(N(top)):
+                m.add(t0 + b + j * .006, lowpass(P['piano'].note(q, .22, v, release=.18), 3400), .42 * stay(t0 + b), (j - 1.5) * .22, .42)
+        lift = .22 + .05 * min(i, n - 1) * 6 / (6 + more)
+        if end == 'B' and i >= n:        # one long chord under it, in the same place as the strings before it, coming in while they go
+            if i == n:
+                for q in N(top)[-2:]:
+                    m.add(t0 - .35, P['violins'].note(q + 12, 4.4, .5, attack=.9, release=1.2), lift * .85, .35, .7)
+                m.add(t0 - .35, P['cello'].note(r + 12, 4.4, .5, attack=.9, release=1.2), lift * 1.1, -.35, .5)
+            continue
+        slow = 1.0 if i == n - 1 and end == 'B' else .5
         for q in N(top)[-2:]:
-            m.add(t0, P['violins'].note(q + 12, dur, .5, attack=.5, release=.5), lift * .85, .35, .7)
-        m.add(t0, P['cello'].note(r + 12, dur, .5, attack=.35, release=.5), lift * 1.1, -.35, .5)
-    # The end. The last bar is played to its last beat; the home chord comes on the next one, with the name. Then the pulse walks away, softer each time.
-    e = 12 + z
-    m.add(e, boom(38, 1.9, .9), .85, 0, .25)
-    m.add(e, P['bass'].note(midi('D2'), 2.6, .8, release=.9), .62, 0, .2)
-    for j, q in enumerate(N('D2 A2 F3 C4 E4 A4')):
-        m.add(e + j * .018, lowpass(P['piano'].note(q, 3.6, .62, release=.9), 3600), .50, (j - 2.5) * .15, .8)
-    m.add(e, P['cello'].note(midi('D3'), 3.0, .5, attack=.12, release=1.0), .46, -.3, .8)
-    for q in N('A4 E5'):
-        m.add(e, P['violins'].note(q, 3.0, .5, attack=.25, release=1.0), .34, .35, .8)
-    for k in range(1, 7):
-        w = (1 - k / 7) ** 1.3
-        m.add(e + k * .5, boom(47, .42), .50 * w, 0, .05)
-        for j, v in enumerate((.35, .16, .8, .2)):
-            m.add(e + (k - 1) * .5 + j * .125 + (.012 if j % 2 else 0), tick(8200, .010 if j != 2 else .024, 300 + k * 4 + j), v * .22 * w, .25, .12)
-    for b, v in ((.75, .50), (1.375, .40), (2.25, .30), (2.875, .20)):      # the same plucks as in the beat, farther and farther
-        for j, q in enumerate(N('A3 C4 E4 A4')):
-            m.add(e + b + j * .006, lowpass(P['piano'].note(q, .30, .5, release=.3), 3000 - 500 * b), v, (j - 1.5) * .22, .7)
-    return m.out(3.2, 1.2, .42, .5, 2.6)
+            m.add(t0, P['violins'].note(q + 12, 2.0, .5, attack=.5, release=slow), lift * .85, .35, .7)
+        m.add(t0, P['cello'].note(r + 12, 2.0, .5, attack=.35, release=slow), lift * 1.1, -.35, .5)
+    walk = [(0, 0, 16000), (10, 0, 16000), (12, -3.5, 7000), (14, -9.5, 3000), (16, -19, 1300), (17.3, -34, 700), (17.95, -62, 500)] if end == 'A' else \
+           [(0, 0, 16000), (11.5, 0, 16000), (13.5, -2, 9000), (15.5, -9, 4000), (17, -23, 1800), (17.95, -60, 900)]
+    return m.out(2.8, 1.2, .42, .5, walk=[(t + (z if t else 0), d, c) for t, d, c in walk])
 
 
 def day(P):
@@ -255,8 +258,8 @@ if __name__ == '__main__':
     P = {k: Player(k, [p for p in allp if p.startswith(d)]) for k, d in INST.items()}
     import matplotlib; matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(4, 2, figsize=(16, 13))
-    for i, (n, f) in enumerate((('atelier', atelier), ('day', day), ('close', close), ('store', lambda P: atelier(P, 5)))):
+    fig, ax = plt.subplots(5, 2, figsize=(16, 16))
+    for i, (n, f) in enumerate((('atelier', atelier), ('atelier-B', lambda P: atelier(P, 0, 'B')), ('day', day), ('close', close), ('store', lambda P: atelier(P, 5)))):
         y = f(P)
         raw = os.path.join(OUT, n + '.raw')
         y.astype('<f4').tofile(raw)

@@ -79,7 +79,7 @@ def close(img, t, st):
 
 
 SAY = {'atelier': atelier, 'day': day, 'close': close}
-REST = {'atelier': 60, 'store': 60, 'wide': 60}      # the last card stands two seconds longer (the watch is still by then), so the music can end by itself
+REST = {'atelier': 90, 'store': 90, 'wide': 90}      # the last card stands three seconds longer (the watch is still by then), so the music can end by itself
 
 
 # ---------- the film of the store page: the watch, the phone app, the watch ----------
@@ -275,11 +275,11 @@ def frame(a):
     name, f, src = a
     if name == 'wide':
         img = T.grain(wide(f, src), f)
-        k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (f / FPS - 26.45) / .5))
+        k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (f / FPS - 26.7) / 1.2))
         return np.clip(img * k + .5, 0, 255).astype(np.uint8)
     if name == 'store':
         img = T.grain(store(f, src), f)
-        k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (f / FPS - 26.45) / .5))
+        k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (f / FPS - 26.7) / 1.2))
         return np.clip(img * k + .5, 0, 255).astype(np.uint8)
     q, last = min(f, shots.REELS[name][1] - 1), (shots.REELS[name][1] + REST.get(name, 0)) / FPS
     p = os.path.join(src, f'{name}-{q:04d}.png')
@@ -290,7 +290,7 @@ def frame(a):
     img = T.bloom(im.astype(np.float32))
     SAY[name](img, t, st)
     img = T.grain(img, f)
-    k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (t - last + .45) / .4))     # from black, to black
+    k = min(1, (f + 1) / 6) * (1 - ease(0, 1, (t - last + (1.3 if name in REST else .45)) / (1.2 if name in REST else .4)))     # from black, to black
     return np.clip(img * k + .5, 0, 255).astype(np.uint8)
 
 
@@ -316,7 +316,7 @@ def film(name, src, mus, out):
     if name == 'wide':      # YouTube: the upload tool takes at most 10 MB
         a, b = os.path.join(out, 'dialed-wide.mp4'), os.path.join(out, 'dialed-youtube.mp4')
         for k in (1, 2):
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a, '-c:v', 'libx265', '-preset', 'slow', '-b:v', '2550k', '-tag:v', 'hvc1', '-pix_fmt', 'yuv420p', '-x265-params', f'pass={k}:log-level=error']
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a, '-c:v', 'libx265', '-preset', 'slow', '-b:v', '2450k', '-tag:v', 'hvc1', '-pix_fmt', 'yuv420p', '-x265-params', f'pass={k}:log-level=error']
                            + (['-an', '-f', 'null', os.devnull] if k == 1 else ['-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', b]), check=True)
         print('youtube', os.path.getsize(b) / 1e6, 'MB')
         assert os.path.getsize(b) < 10e6
