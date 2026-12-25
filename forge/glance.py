@@ -79,7 +79,7 @@ class Sketch(Face):
         self.L, self.X, self.parts, self.made = d['L'], d.get('X', {}), {p['name']: p for p in d['parts']}, {}
         self.clock = 'DIGITAL' if digital else 'ANALOG'
         self.effort = 4  # these pictures are large and soft: 6 takes minutes and saves nothing
-        self.choice('look', 'Colors', [p['n'] for p in self.L])
+        self.choice('look', 'Colours', [p['n'] for p in self.L])
 
     def p(self, name):
         """A part, where the sketch drew it."""

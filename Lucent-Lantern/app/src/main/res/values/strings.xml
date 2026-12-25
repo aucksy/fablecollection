@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lucent · Lantern</string>
-    <string name="cfg_look">Colors</string>
+    <string name="cfg_look">Colours</string>
     <string name="look_0">Oil lamp</string>
     <string name="look_1">Moon lamp</string>
     <string name="look_2">Rose lamp</string>

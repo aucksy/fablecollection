@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lucent · Serpent</string>
-    <string name="cfg_look">Colors</string>
+    <string name="cfg_look">Colours</string>
     <string name="look_0">Emerald</string>
     <string name="look_1">Coral</string>
     <string name="look_2">Amethyst</string>
