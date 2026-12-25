@@ -70,14 +70,14 @@ def ad(img, lines, dark=True):
 
 
 SAY = {
-    'c1': lambda i: card(i, ['Forty-eight faces.', 'One watch.']),
+    'c1': lambda i: card(i, ['Sixty-four faces.', 'One watch.']),
     'c2': lambda i: card(i, ['Tilt it,', 'and the light moves.'], name=False),
     'c3': lambda i: card(i, ['A sky that follows', 'your hours.']),
     'c4': lambda i: card(i, ['Each hour, one more petal', 'takes its colour.'], size=74),
     'c5': lambda i: bright(i, ['Six are', 'free.'], ('Choose a face.', 'One tap puts it', 'on your watch.'), legal=True),
 }
 for k in ('land', 'square', 'tall'):
-    SAY['d1-' + k] = lambda i: ad(i, ['Forty-eight faces.', 'One watch.'])
+    SAY['d1-' + k] = lambda i: ad(i, ['Sixty-four faces.', 'One watch.'])
     SAY['d2-' + k] = (lambda i: ad(i, ['Dressed', 'for every day.'], False)) if k == 'land' else (lambda i: bright(i, ['Dressed', 'for every', 'day.'], size=96, y=158))
     SAY['d3-' + k] = lambda i: ad(i, ['The sky', 'of your hour.'])
 

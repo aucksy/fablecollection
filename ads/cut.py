@@ -54,7 +54,7 @@ def end(img, t, a, st):
 
 def atelier(img, t, st):
     say(img, t, 0.30, 3.75, 'One watch.', 392)
-    say(img, t, 4.00, 9.30, 'Forty-eight faces.', 392)
+    say(img, t, 4.00, 9.30, 'Sixty-four faces.', 392)
     end(img, t, 11.6, st)
 
 

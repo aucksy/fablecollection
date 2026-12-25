@@ -55,10 +55,10 @@ def low(end):
     return ((0.6, -5.0, 2.5), (0, -0.5, -0.1), (6.5, 1.8), (1.0, 0.96, 0.92), lerp(2.2, 0.3, end))
 
 
-# ---------- A: one watch, forty-eight faces. The face changes on the beat (120 a minute). ----------
-A = [(0.0, 'Soleil', {}, '#1d3f78'), (1.0, 'Overprint', {}, '#5a2350'), (2.0, 'Tourbillon', {}, '#27356e'), (3.0, 'Butterfly', {}, '#174a78'),
-     (4.0, 'Kintsugi', {}, '#5d7468'), (5.0, 'Filament', {}, '#7a3a14'), (6.0, 'Abyss', {}, '#0f5560'), (6.5, 'Bloc', {}, '#5a4a3c'),
-     (7.0, 'Ribbon', {}, '#5c4326'), (7.5, 'Horizon', {}, '#2a4d80'), (8.0, 'Sextant', {}, '#6b5222'), (8.5, 'Garden', {}, '#2c4a1e'), (9.0, 'Selene', {}, '#1b2c66')]
+# ---------- A: one watch, sixty-four faces. The face changes on the beat (120 a minute). ----------
+A = [(0.0, 'Soleil', {}, '#1d3f78'), (1.0, 'Swirl', {}, '#5a3350'), (2.0, 'Tourbillon', {}, '#27356e'), (3.0, 'Serpent', {}, '#0f5a48'),
+     (4.0, 'Kintsugi', {}, '#5d7468'), (5.0, 'Zip', {}, '#6b1a4e'), (6.0, 'Abyss', {}, '#0f5560'), (6.5, 'Weave', {}, '#5a3a5c'),
+     (7.0, 'Ribbon', {}, '#5c4326'), (7.5, 'Loop', {}, '#2a3a78'), (8.0, 'Raven', {}, '#2a2468'), (8.5, 'Garden', {}, '#2c4a1e'), (9.0, 'Selene', {}, '#1b2c66')]
 
 
 def atelier(f):
