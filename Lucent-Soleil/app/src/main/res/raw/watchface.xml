@@ -4,7 +4,7 @@
   <Metadata key="CLOCK_TYPE" value="ANALOG"/>
   <Metadata key="PREVIEW_TIME" value="10:08:36"/>
   <UserConfigurations>
-    <ColorConfiguration id="tone" displayName="@string/cfg_tone" defaultValue="0">
+    <ColorConfiguration id="tone" displayName="@string/cfg_tone" defaultValue="10">
       <ColorOption id="0" displayName="@string/tone_0" colors="#ff2f6fd0 #ff9cc8ff #ffffffff #ffffffff #ffe8edf3"/>
       <ColorOption id="1" displayName="@string/tone_1" colors="#ff14946c #ffa4f0cd #fffff0d6 #fffff0d6 #fff0e6cf"/>
       <ColorOption id="2" displayName="@string/tone_2" colors="#ffc1263f #ffffb0a8 #ffffd9c8 #ffffd9c8 #fff6ddd2"/>
@@ -15,6 +15,7 @@
       <ColorOption id="7" displayName="@string/tone_7" colors="#ffa5673a #ffffd9a8 #ffffe3b8 #ffffe3b8 #fff7e6cf"/>
       <ColorOption id="8" displayName="@string/tone_8" colors="#ff7c4497 #ffe6c0ff #ffffe6da #ffffe6da #fff0e2f4"/>
       <ColorOption id="9" displayName="@string/tone_9" colors="#ffdfe3e8 #ffffffff #ffffffff #ff3560cf #ff1c2026"/>
+      <ColorOption id="10" displayName="@string/tone_10" colors="#ff37322b #ffe9c27a #ffecc67f #ffecc67f #ffecdcb6"/>
     </ColorConfiguration>
     <ListConfiguration id="finish" displayName="@string/cfg_finish" defaultValue="0">
       <ListOption id="0" displayName="@string/finish_0"/>

@@ -26,6 +26,7 @@ TONES = [  # name, lacquer, sheen, markers, hands, ink
     ('Havana', '#a5673a', '#ffd9a8', '#ffe3b8', '#ffe3b8', '#f7e6cf'),
     ('Aubergine', '#7c4497', '#e6c0ff', '#ffe6da', '#ffe6da', '#f0e2f4'),
     ('Silver', '#dfe3e8', '#ffffff', '#ffffff', '#3560cf', '#1c2026'),
+    ('Black gold', '#37322b', '#e9c27a', '#ecc67f', '#ecc67f', '#ecdcb6'),  # the colours of Dialed itself: the look of a new watch
 ]
 LACQ, SHEEN, METAL, HANDS, INK = (cfg('tone', i) for i in range(5))
 argbs = lambda *c: ['#ff' + k[1:] for k in c]
@@ -147,7 +148,7 @@ over(t, fill(v, ring(v.x, v.y, 4.2, 1.7), '#ffffff'))
 capa = f.art('cap_aod', finish(t, tonemap=False), v)
 
 # ---------- settings ----------
-f.colors('tone', 'Colour', [(n, argbs(*c)) for n, *c in TONES])
+f.colors('tone', 'Colour', [(n, argbs(*c)) for n, *c in TONES], default=len(TONES) - 1)
 f.choice('finish', 'Finish', ['Fumé sunray', 'Clear sunray', 'Satin'])
 f.toggle('seconds', 'Seconds hand')
 f.toggle('light', 'Light follows the wrist')
@@ -178,4 +179,4 @@ sweep = lambda s, dx=0, dy=0, **k: tag('AnalogClock', a(x=dx, y=dy, width=480, h
     '<Sweep frequency="SYNC_TO_DEVICE"/>'))
 scene.append(group('seconds', fade(0.4), Face.when('seconds', group('sec', sweep(secs, 4, 8), sweep(sec, tintColor=HANDS)))))
 scene.append(group('capG', fade(0.8), sprite(cap, tintColor=HANDS)))
-f.write('\n'.join(scene))
+f.write('\n'.join(scene), tone=len(TONES) - 1)
