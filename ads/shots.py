@@ -175,3 +175,18 @@ for n, (W, H), d, sh in (('land', LAND, 11.6, (0.232, 0.0)), ('square', SQUARE, 
     STILLS['d1-' + n] = (hero('Tourbillon', '#27356e', at='10:09:22', az=-20, el=10, dist=d, shift=sh, case=GOLD, strap=NAVY), W, H)
     STILLS['d2-' + n] = (hero('GT', '#e2d6c6', at='10:08:34', az=16, el=12, dist=d, shift=sh if n == 'land' else (0.225, -0.10), strap=TAN, **{k: v for k, v in LIGHT.items() if k != 'halo'}, halo_k=0), W, H)
     STILLS['d3-' + n] = (hero('Horizon', '#5d3a70', at='19:05:10', az=18, el=8, dist=d, shift=sh), W, H)
+
+# ---------- the store page: 1080 x 1920 with room for words above, and the parts of the banner ----------
+PAGE = dict(dist=6.7, shift=(0, -0.13))
+for n, a, kw in (('s-swirl', ('Swirl', '#5a3350'), dict(az=-15, el=9, case=STEEL)),
+                 ('s-insomnia', ('Insomnia', '#3b2c5a'), dict(at='21:48:20', az=17, el=9, case=GRAPHITE)),
+                 ('s-zip', ('Zip', '#6b1a4e'), dict(at='10:24:20', az=-16, el=9, case=GRAPHITE)),
+                 ('s-serpent', ('Serpent', '#0f5a48'), dict(az=16, el=10, case=GRAPHITE)),
+                 ('s-tourbillon', ('Tourbillon', '#27356e'), dict(at='10:09:22', az=-20, el=10, case=GOLD, strap=NAVY)),
+                 ('s-beach', ('Beach', '#1d4a66'), dict(az=16, el=9, case=STEEL)),
+                 ('s-raven', ('Raven', '#2a2468'), dict(az=-16, el=9, case=GRAPHITE)),
+                 ('s-weave', ('Weave', '#5a3a5c'), dict(az=16, el=9, case=GOLD))):
+    STILLS[n] = (hero(*a, **PAGE, **kw), 1080, 1920)
+for n, face, halo, x, d, kw in (('b-mid', 'Tourbillon', '#27356e', .235, 15.6, dict(at='10:09:22', az=-14, case=GOLD, strap=NAVY)),
+                                ('b-left', 'Swirl', '#000000', .035, 21.0, dict(az=20, halo_k=0)), ('b-right', 'Serpent', '#000000', .435, 21.0, dict(az=-20, case=GRAPHITE, halo_k=0))):
+    STILLS[n] = (hero(face, halo, el=8, dist=d, shift=(x, 0), **kw), 2048, 1000)
