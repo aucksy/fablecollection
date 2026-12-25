@@ -1,0 +1,189 @@
+{
+"L": [
+{
+"n": "Coral and blue",
+"c": [
+"#ffd9c2",
+"#ff5a5a",
+"#ff9a3c"
+],
+"h": [
+"#d6fbff",
+"#3f9dff",
+"#8a6bff"
+]
+},
+{
+"n": "Violet and mint",
+"c": [
+"#ffd6ff",
+"#a04aff",
+"#ff5fc0"
+],
+"h": [
+"#e2ffe6",
+"#2fd6a0",
+"#9fe85f"
+]
+},
+{
+"n": "Gold",
+"c": [
+"#fff4d6",
+"#d99a3a",
+"#ffd98a"
+],
+"h": [
+"#ffffff",
+"#c8b8a0",
+"#fff0d0"
+]
+},
+{
+"n": "Sea",
+"c": [
+"#d6fff8",
+"#12b8c8",
+"#3f7bff"
+],
+"h": [
+"#ffe6f0",
+"#ff6fa0",
+"#ffb08a"
+]
+}
+],
+"n": "Betta",
+"s": "Two fish swim round and round. The large fish shows the minute, the small one the hour.",
+"X": {},
+"parts": [
+{
+"name": "ic_power",
+"x": 226,
+"y": 226,
+"w": 28,
+"h": 28,
+"webp": 0
+},
+{
+"name": "ic_steps",
+"x": 226,
+"y": 226,
+"w": 28,
+"h": 28,
+"webp": 0
+},
+{
+"name": "tail0",
+"x": -10,
+"y": 0,
+"w": 260,
+"h": 270,
+"webp": 90
+},
+{
+"name": "tail1",
+"x": -10,
+"y": 0,
+"w": 260,
+"h": 270,
+"webp": 90
+},
+{
+"name": "tail2",
+"x": -10,
+"y": 0,
+"w": 260,
+"h": 270,
+"webp": 90
+},
+{
+"name": "big0",
+"x": 140,
+"y": 60,
+"w": 110,
+"h": 60,
+"webp": 0
+},
+{
+"name": "small0",
+"x": 140,
+"y": 60,
+"w": 110,
+"h": 60,
+"webp": 0
+},
+{
+"name": "big1",
+"x": 140,
+"y": 60,
+"w": 110,
+"h": 60,
+"webp": 0
+},
+{
+"name": "small1",
+"x": 140,
+"y": 60,
+"w": 110,
+"h": 60,
+"webp": 0
+},
+{
+"name": "big2",
+"x": 140,
+"y": 60,
+"w": 110,
+"h": 60,
+"webp": 0
+},
+{
+"name": "small2",
+"x": 140,
+"y": 60,
+"w": 110,
+"h": 60,
+"webp": 0
+},
+{
+"name": "big3",
+"x": 140,
+"y": 60,
+"w": 110,
+"h": 60,
+"webp": 0
+},
+{
+"name": "small3",
+"x": 140,
+"y": 60,
+"w": 110,
+"h": 60,
+"webp": 0
+},
+{
+"name": "rest",
+"x": -10,
+"y": 0,
+"w": 260,
+"h": 270,
+"webp": 0
+},
+{
+"name": "glow",
+"x": 110,
+"y": 110,
+"w": 260,
+"h": 260,
+"webp": 0
+},
+{
+"name": "dots",
+"x": 0,
+"y": 0,
+"w": 480,
+"h": 480,
+"webp": 0
+}
+]
+}

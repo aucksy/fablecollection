@@ -123,8 +123,3 @@ const BAKE = {
     S.forEach((s, i) => { if (i > 2) return; const w = Math.ceil(46 * s), t = Math.ceil(48 * s), b = Math.ceil(76 * s); put('edge' + i, -w, -t, 2 * w, t + b, g => { g.scale(s, s); env(g, 1); g.lineWidth = 1.6; g.strokeStyle = W1; g.stroke(); g.strokeRect(-6, 62, 12, 9); }); put('hole' + i, -w, -t, 2 * w, t + b, g => { g.scale(s, s); env(g, 1); g.fillStyle = W1; g.fill(); }); });
   },
 };
-(async () => {
-  const k = new URLSearchParams(location.search).get('k'); await Promise.all([...document.fonts].map(f => f.load())); const pre = document.createElement('pre');
-  try { BAKE[k](F[k].L); pre.textContent = JSON.stringify({ L: F[k].L, n: F[k].n, s: F[k].s, X, parts: OUT }); } catch (e) { pre.textContent = JSON.stringify({ error: String(e.stack || e) }); }
-  document.body.append(pre);
-})();
